@@ -26,7 +26,6 @@
       --plen: #05a8b0;
       --wa: #03bf62;
       --ho: #5f58a1;
-      --alperia: #12a56b;
       --sorgenia: #e8410a;
 
       --text: #111827;
@@ -200,8 +199,6 @@
     .chip.sky { color: var(--sky); background: rgba(207, 1, 207, 0.12); }
     .chip.plen { color: var(--plen); background: rgba(5, 168, 176, 0.12); }
     .chip.ho { color: var(--ho); background: rgba(95, 88, 161, 0.12); }
-    .chip.tiscali { color: var(--tiscali); background: rgba(59, 39, 131, 0.12); }
-    .chip.alperia { color: var(--alperia); background: rgba(18, 165, 107, 0.12); }
     .chip.sorgenia { color: var(--sorgenia); background: rgba(232, 65, 10, 0.12); }
 
     .chip.active {
@@ -237,8 +234,6 @@
     .badge.sky { background: rgba(207, 1, 207, 0.12); border-color: rgba(207, 1, 207, 0.3); color: var(--sky); }
     .badge.plen { background: rgba(5, 168, 176, 0.12); border-color: rgba(5, 168, 176, 0.3); color: var(--plen); }
     .badge.ho { background: rgba(95, 88, 161, 0.12); border-color: rgba(95, 88, 161, 0.3); color: var(--ho); }
-    .badge.tiscali { background: rgba(59, 39, 131, 0.12); border-color: rgba(59, 39, 131, 0.3); color: var(--tiscali); }
-    .badge.alperia { background: rgba(18, 165, 107, 0.12); border-color: rgba(18, 165, 107, 0.3); color: var(--alperia); }
     .badge.sorgenia { background: rgba(232, 65, 10, 0.12); border-color: rgba(232, 65, 10, 0.3); color: var(--sorgenia); }
 
     .checkline {
@@ -429,24 +424,21 @@
         <div class="chip sky" data-brand="sky">SKY</div>
         <div class="chip fastweb" data-brand="fastweb">FASTWEB</div>
         <div class="chip ho" data-brand="ho">HO Mobile</div>
-        <div class="chip tiscali" data-brand="tiscali">TISCALI (fuori multibrand)</div>
-        <div class="chip alperia" data-brand="alperia">ALPERIA</div>
         <div class="chip sorgenia" data-brand="sorgenia">SORGENIA</div>
 
       </div>
 
       <p class="muted" style="margin-top: 8px;">
-        <b>Dicembre 2026 — Multibrand.</b> 9 prodotti in 3 categorie:<br />
-        • <b>ENERGIA</b> (4): ENI Plenitude · FW Energia · Sorgenia · Alperia<br />
+        <b>Dicembre 2026 — Multibrand.</b> 8 prodotti in 3 categorie:<br />
+        • <b>ENERGIA</b> (3): ENI Plenitude · FW Energia · Sorgenia<br />
         • <b>TELCO</b> (4): Fastweb (SIM+Fisso) · HO Mobile · Sky WiFi · Fibra Plenitude<br />
         • <b>INTRATTENIMENTO</b> (1): Sky 3P, TV e Glass<br />
-        <b>Tiscali</b> non fa più parte della multibrand (resta pagato nella sua gara).<br />
         <b>Accesso gara</b>: almeno <b>4 prodotti attivi</b> (bastano <b>2</b> se produci solo energia).
         L'energia è <b>sempre</b> necessaria.<br />
         <b>Punti per tipo offerta</b>: energia 1 · mobile 0,5 · fisso 1 · 3P/TV/Glass 2.
         <b>Extra energy dicembre</b> (Plenitude e Sorgenia con ≥10 contratti ciascuno)
         → energia 1,25 · mobile 0,75 · fisso 1,25 · 3P/TV/Glass 2.<br />
-        I 4 brand energia hanno soglie <b>UNIFICATE</b> (1/7/18/35/60) sul totale contratti energia.<br />
+        I 3 brand energia hanno soglie <b>UNIFICATE</b> (1/7/18/35/60) sul totale contratti energia.<br />
         Ogni prodotto è <b>attivo</b> con almeno 1 contratto.
       </p>
     </div>
@@ -464,7 +456,6 @@
         se il prodotto è selezionato).<br />
         <b>Dicembre 2026</b>: per accedere alla Multibrand servono <b>4 prodotti attivi</b>
         (2 se produci solo energia), quindi distribuisci le percentuali su almeno 4 voci.
-        Tiscali non conta fra i prodotti della multibrand.
       </p>
 
       <div id="percentualiBox" class="percentBox">
@@ -522,7 +513,7 @@
 
           <div class="noteBox">
             <b>Dicembre 2026</b>: ENI Plenitude sostituisce ACEA come prodotto <b>ENERGIA</b>.<br />
-            Residenziale a soglie unificate (Plenitude + FW Energia + Sorgenia + Alperia).
+            Residenziale a soglie unificate (Plenitude + FW Energia + Sorgenia).
             Business a <b>compenso fisso</b> per fascia, ma i contratti contano nella soglia energia.<br />
             Multibrand: attivo con ≥ <b>1 contratto</b> · <b>1 pt</b>/contratto.<br />
             Revoca della domiciliazione entro 6 mesi: malus di 32€ sul contratto (non incluso nel calcolo).
@@ -681,74 +672,6 @@
           </div>
         </div>
 
-        <!-- TISCALI -->
-        <div id="cfgTiscali" class="brand-box hidden">
-          <div class="brand-head">
-            <div style="font-weight: 900;">TISCALI</div>
-            <span class="badge tiscali">Fuori multibrand</span>
-          </div>
-
-          <label for="tiscMobileTipo">Mobile Tiscali</label>
-          <select id="tiscMobileTipo" class="field">
-            <option value="mobile_200" selected>Mobile 200</option>
-            <option value="mobile_150_5g">Mobile 150 5G</option>
-            <option value="mobile_250_5g">Mobile 250 5G</option>
-            <option value="mobile_350_5g">Mobile 350 5G</option>
-            <option value="smart_connect">Smart Connect</option>
-            <option value="smart_100_affari">Smart 100 Affari</option>
-            <option value="smart_250_affari">Smart 250 Affari</option>
-            <option value="smart_unlimited_affari">Smart Unlimited Affari</option>
-            <option value="mobile_300_pro_5g">Mobile 300 Pro 5G</option>
-            <option value="business_mobile_500_pro_5g">Business Mobile 500 Pro 5G</option>
-          </select>
-
-          <label for="tiscFissoTipo" style="margin-top: 10px;">Fisso Tiscali</label>
-          <select id="tiscFissoTipo" class="field">
-            <option value="res_fibra" selected>Residenziale Fibra</option>
-            <option value="res_fwa">Residenziale FWA</option>
-            <option value="business_power">Business Power / Ultrainternet Fibra</option>
-            <option value="affari_2_linee">Ultrainternet Affari 2 linee</option>
-            <option value="affari_premium">Ultrainternet Affari Premium</option>
-            <option value="affari_premium_2">Ultrainternet Affari Premium 2 linee</option>
-            <option value="business_5g_fwa">Business 5G FWA</option>
-          </select>
-
-          <div class="noteBox">
-            <b>Dicembre 2026</b>: TISCALI <b>non fa più parte della multibrand</b>.<br />
-            I contratti sono pagati nella gara Tiscali (mobile 1/5/10/20, fissi 1/3/5)
-            ma non attivano prodotti e non danno punti multibrand.
-          </div>
-        </div>
-
-        <!-- ALPERIA -->
-        <div id="cfgAlperia" class="brand-box hidden">
-          <div class="brand-head">
-            <div style="font-weight: 900;">ALPERIA</div>
-            <span class="badge alperia">Energia · compensi fissi</span>
-          </div>
-
-          <label for="alperiaTipo">Prodotto ALPERIA</label>
-          <select id="alperiaTipo" class="field">
-            <option value="premium" selected>Alperia Premium (RES) — 70€</option>
-            <option value="prime">Alperia Prime (RES) — 50€</option>
-            <option value="clear_pro">Alperia Clear e Pro (RES) — 50€</option>
-            <option value="standard_pure">Alperia Standard e Pure (RES) — 37€</option>
-            <option value="start">Alperia Start (RES) — 25€</option>
-            <option value="digital_safety">Alperia Digital / Safety / T.Tempo (RES) — 18€</option>
-            <option value="neves">Alperia Business Neves — 70€</option>
-            <option value="braies">Alperia Business Braies — 50€</option>
-            <option value="caldaro">Alperia Business Caldaro — 35€</option>
-          </select>
-
-          <div class="noteBox">
-            Compensi <b>flat one-shot</b>: non variano con la soglia.<br />
-            I contratti Alperia entrano nel <b>totale energia unificato</b>
-            (Plenitude + FW Energia + Sorgenia + Alperia) che determina la soglia comune
-            <b>1/7/18/35/60</b>.<br />
-            Prodotto ENERGIA in Multibrand: attivo con ≥ <b>1 contratto</b> · <b>1 pt</b>/contratto.
-          </div>
-        </div>
-
         <!-- SORGENIA -->
         <div id="cfgSorgenia" class="brand-box hidden">
           <div class="brand-head">
@@ -768,7 +691,7 @@
             applicata a tutto il mese (come nel portale gare). Business in 2 fasce con
             <b>+40€</b> a contratto già incluso.<br />
             Usa le <b>soglie energia unificate</b> (1/7/18/35/60) sul totale
-            Plenitude + FW Energia + Sorgenia + Alperia.<br />
+            Plenitude + FW Energia + Sorgenia.<br />
             PMI a consumo (L1–L6) non incluse nel calcolo.<br />
             Prodotto ENERGIA in Multibrand: attivo con ≥ <b>1 contratto</b> · <b>1 pt</b>/contratto.
           </div>
@@ -844,8 +767,8 @@
     //   ENERGIA 1,25 • MOBILE 0,75 • FISSO 1,25 • SKY 1,25
     //
     // 8 PRODOTTI in 3 CATEGORIE (attivi con ≥1 contratto):
-    //   ENERGIA (4): Acea • Fastweb Energia • Sorgenia • Alperia
-    //   TELCO   (3): Fastweb (SIM+Fisso) • HO Mobile • Tiscali (SIM+Fisso)
+    //   ENERGIA (3): Plenitude • Fastweb Energia • Sorgenia
+    //   TELCO   (4): Fastweb (SIM+Fisso) • HO Mobile • Sky WiFi • Fibra Plenitude
     //   INTRATT (1): Sky
     //
     // ACCESSO: ≥4 prodotti attivi (≥3 se si produce SOLO energia).
@@ -875,7 +798,7 @@
         boost_min_contratti: 10,
         boost_label: "Extra energy dicembre",
         note:
-          "Dicembre 2026 — 9 prodotti in 3 categorie. ENERGIA: ENI Plenitude, Fastweb Energia, Sorgenia, Alperia · TELCO: Fastweb (SIM+Fisso), HO Mobile, Sky WiFi, Fibra Plenitude · INTRATTENIMENTO: Sky 3P/TV/Glass. Tiscali fuori dalla multibrand. Punti: energia 1 · mobile 0,5 · fisso 1 · 3P/TV/Glass 2. Extra energy dicembre (Plenitude e Sorgenia ≥10 contratti ciascuno): energia 1,25 · mobile 0,75 · fisso 1,25 · 3P/TV/Glass 2. Accesso: ≥4 prodotti (≥2 se solo energia). Soglie 10/20/30/40/50/70/90/110/130 (10 solo colonna energia)."
+          "Dicembre 2026 — 8 prodotti in 3 categorie. ENERGIA: ENI Plenitude, Fastweb Energia, Sorgenia · TELCO: Fastweb (SIM+Fisso), HO Mobile, Sky WiFi, Fibra Plenitude · INTRATTENIMENTO: Sky 3P/TV/Glass. Tiscali e Alperia non più gestiti dal portale. Punti: energia 1 · mobile 0,5 · fisso 1 · 3P/TV/Glass 2. Extra energy dicembre (Plenitude e Sorgenia ≥10 contratti ciascuno): energia 1,25 · mobile 0,75 · fisso 1,25 · 3P/TV/Glass 2. Accesso: ≥4 prodotti (≥2 se solo energia). Soglie 10/20/30/40/50/70/90/110/130 (10 solo colonna energia)."
       }
     };
 
@@ -888,9 +811,6 @@
       plen: 1,
       sky: 1,
       ho: 0,
-      tiscMob: 1,
-      tiscFix: 0,
-      alperia: 1,
       sorgenia: 1,
       fwMobile: 1,
       fwFisso: 1,
@@ -920,7 +840,7 @@
       hotel4: { points: 0.5, values: [40, 40, 40, 40, 40, 40], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky Hotel da 4 camere (a camera)", group: "standby" }
     };
 
-    // Settembre 2026: soglie ENERGIA UNIFICATE (ACEA + FW Energy + Alperia): [1, 7, 18, 35, 60]
+    // Settembre 2026: soglie ENERGIA UNIFICATE (Plenitude + FW Energy + Sorgenia): [1, 7, 18, 35, 60]
     const ENERGY_THRESHOLDS = [1, 7, 18, 35, 60];
 
     // Dicembre 2026 — ENI PLENITUDE sostituisce ACEA (energia).
@@ -957,21 +877,6 @@
       thresholds: [0, 2, 4, 7, 10],
       values: [40, 50, 60, 70, 90],
       name: "Fibra Plenitude in convergenza"
-    };
-
-    // Settembre 2026 — NUOVO BRAND: ALPERIA (energia)
-    // Compensi FLAT (one-shot). Contribuiscono alle soglie energia unificate ma i loro
-    // compensi non variano con la soglia (sono gettoni one-shot fissi).
-    const ALPERIA_TABLE = {
-      premium:        { flat: 70, name: "Alperia Premium (RES)" },
-      prime:          { flat: 50, name: "Alperia Prime (RES)" },
-      clear_pro:      { flat: 50, name: "Alperia Clear e Pro (RES)" },
-      standard_pure:  { flat: 37, name: "Alperia Standard e Pure (RES)" },
-      start:          { flat: 25, name: "Alperia Start (RES)" },
-      digital_safety: { flat: 18, name: "Alperia Digital / Safety / T.Tempo (RES)" },
-      neves:          { flat: 70, name: "Alperia Business Neves" },
-      braies:         { flat: 50, name: "Alperia Business Braies" },
-      caldaro:        { flat: 35, name: "Alperia Business Caldaro" }
     };
 
     // Settembre 2026 — NUOVO BRAND: SORGENIA (energia)
@@ -1054,9 +959,9 @@
       small_2:        { thresholds: [0, 2], values: [200, 250], name: "Small 2 linee" }
     };
 
-    // Settembre 2026: soglie ENERGIA UNIFICATE [1, 7, 18, 35, 60] con ACEA + Alperia.
+    // Settembre 2026: soglie ENERGIA UNIFICATE [1, 7, 18, 35, 60] sui brand energia.
     // Rimosse le offerte DUAL. Gas FLEX residenziale interpretato a scaglioni (60/60/65/75/75).
-    // Dicembre 2026 — soglie energia unificate 1/7/18/35/60 (Plenitude + FW + Sorgenia + Alperia).
+    // Dicembre 2026 — soglie energia unificate 1/7/18/35/60 (Plenitude + FW + Sorgenia).
     // Luce FLAT 75→105, Luce FIX 50→80, nuovo Gas FLAT (stagionale / non stagionale),
     // Gas FLEX residenziale su celle unite (55 / 60 / 70).
     const FW_ENERGY = {
@@ -1068,102 +973,6 @@
       gas_flat_non:  { thresholds: ENERGY_THRESHOLDS, values: [85, 90, 97, 105, 115],  name: "GAS FLAT Non stagionale" },
       gas_flex:      { thresholds: ENERGY_THRESHOLDS, values: [55, 55, 60, 70, 70],    name: "GAS FLEX residenziale" },
       gas_flex_bus:  { thresholds: ENERGY_THRESHOLDS, values: [60, 70, 80, 90, 90],    name: "GAS FLEX Business" }
-    };
-
-    const TISC_MOBILE = {
-      mobile_150_5g: {
-        thresholds: [1, 5, 10, 20],
-        values: [16, 18, 20, 22],
-        name: "Mobile 150 5G"
-      },
-      mobile_200: {
-        thresholds: [1, 5, 10, 20],
-        values: [14, 16, 18, 20],
-        name: "Mobile 200"
-      },
-      mobile_250_5g: {
-        thresholds: [1, 5, 10, 20],
-        values: [22, 24, 26, 30],
-        name: "Mobile 250 5G"
-      },
-      mobile_350_5g: {
-        thresholds: [1, 5, 10, 20],
-        values: [30, 33, 36, 40],
-        name: "Mobile 350 5G"
-      },
-      smart_100_affari: {
-        thresholds: [1, 5, 10, 20],
-        values: [28, 30, 33, 36],
-        name: "Smart 100 Affari"
-      },
-      smart_250_affari: {
-        thresholds: [1, 5, 10, 20],
-        values: [32, 35, 38, 41],
-        name: "Smart 250 Affari"
-      },
-      smart_unlimited_affari: {
-        thresholds: [1, 5, 10, 20],
-        values: [50, 55, 60, 65],
-        name: "Smart Unlimited Affari"
-      },
-      mobile_300_pro_5g: {
-        thresholds: [1, 5, 10, 20],
-        values: [22, 24, 26, 30],
-        name: "Mobile 300 Pro 5G"
-      },
-      business_mobile_500_pro_5g: {
-        thresholds: [1, 5, 10, 20],
-        values: [31, 34, 37, 40],
-        name: "Business Mobile 500 Pro 5G"
-      },
-      smart_connect: {
-        thresholds: [1],
-        values: [6],
-        name: "Smart Connect"
-      }
-    };
-
-    const TISC_FIXED = {
-      res_fibra: {
-        flat: 70,
-        name: "Residenziale Fibra",
-        mbPointsPer: 0.5
-      },
-      res_fwa: {
-        flat: 55,
-        name: "Residenziale FWA",
-        mbPointsPer: 0.5
-      },
-      business_power: {
-        thresholds: [1, 3, 5],
-        values: [70, 80, 90],
-        name: "Business Power / Ultrainternet Fibra",
-        mbPointsPer: 0.5
-      },
-      affari_2_linee: {
-        thresholds: [1, 3, 5],
-        values: [75, 85, 95],
-        name: "Ultrainternet Affari 2 linee",
-        mbPointsPer: 0.5
-      },
-      affari_premium: {
-        thresholds: [1, 3, 5],
-        values: [80, 95, 105],
-        name: "Ultrainternet Affari Premium",
-        mbPointsPer: 0.5
-      },
-      affari_premium_2: {
-        thresholds: [1, 3, 5],
-        values: [100, 115, 130],
-        name: "Ultrainternet Affari Premium 2 linee",
-        mbPointsPer: 0.5
-      },
-      business_5g_fwa: {
-        thresholds: [1, 3, 5],
-        values: [65, 75, 85],
-        name: "Business 5G FWA",
-        mbPointsPer: 0.5
-      }
     };
 
     /****************************************************************
@@ -1181,8 +990,6 @@
       show("cfgSky", brandAttivi.includes("sky"));
       show("cfgFastweb", brandAttivi.includes("fastweb"));
       show("cfgHo", brandAttivi.includes("ho"));
-      show("cfgTiscali", brandAttivi.includes("tiscali"));
-      show("cfgAlperia", brandAttivi.includes("alperia"));
       show("cfgSorgenia", brandAttivi.includes("sorgenia"));
     }
 
@@ -1246,17 +1053,14 @@
      * PERCENTUALI PERSONALIZZATE
      ****************************************************************/
     const BRAND_PERCENT_CONFIG = {
-      plen: { label: "ENI PLENITUDE (Energia)", colorClass: "plen", default: 20 },
-      plenfibra: { label: "FIBRA PLENITUDE (Telco)", colorClass: "plen", default: 5 },
-      sky: { label: "SKY", colorClass: "sky", default: 15 },
-      fwsim: { label: "FASTWEB SIM (Mobile)", colorClass: "fastweb", default: 10 },
-      fwfisso: { label: "FASTWEB Fisso", colorClass: "fastweb", default: 5 },
-      fwenergy: { label: "FASTWEB Energia", colorClass: "fastweb", default: 10 },
-      ho: { label: "HO Mobile", colorClass: "ho", default: 10 },
-      tiscsim: { label: "TISCALI SIM (Mobile)", colorClass: "tiscali", default: 10 },
-      tiscfisso: { label: "TISCALI Fisso", colorClass: "tiscali", default: 5 },
-      alperia: { label: "ALPERIA (Energia)", colorClass: "alperia", default: 8 },
-      sorgenia: { label: "SORGENIA (Energia)", colorClass: "sorgenia", default: 8 }
+      plen: { label: "ENI PLENITUDE (Energia)", colorClass: "plen", default: 24 },
+      plenfibra: { label: "FIBRA PLENITUDE (Telco)", colorClass: "plen", default: 6 },
+      sky: { label: "SKY", colorClass: "sky", default: 18 },
+      fwsim: { label: "FASTWEB SIM (Mobile)", colorClass: "fastweb", default: 12 },
+      fwfisso: { label: "FASTWEB Fisso", colorClass: "fastweb", default: 6 },
+      fwenergy: { label: "FASTWEB Energia", colorClass: "fastweb", default: 12 },
+      ho: { label: "HO Mobile", colorClass: "ho", default: 12 },
+      sorgenia: { label: "SORGENIA (Energia)", colorClass: "sorgenia", default: 10 }
     };
 
     function getVirtualBrands() {
@@ -1266,9 +1070,6 @@
           out.push("fwsim");
           out.push("fwfisso");
           out.push("fwenergy");
-        } else if (b === "tiscali") {
-          out.push("tiscsim");
-          out.push("tiscfisso");
         } else {
           out.push(b);
         }
@@ -1409,9 +1210,6 @@
         fwEnergyTipo: document.getElementById("fwEnergyTipo")?.value || "lfm",
         hoMode: document.getElementById("hoMode")?.value || "auto",
         hoTier: document.getElementById("hoTier")?.value || "lt6MainMpd",
-        tiscMobileTipo: document.getElementById("tiscMobileTipo")?.value || "mobile_200",
-        tiscFissoTipo: document.getElementById("tiscFissoTipo")?.value || "res_fibra",
-        alperiaTipo: document.getElementById("alperiaTipo")?.value || "premium",
         sorgeniaTipo: document.getElementById("sorgeniaTipo")?.value || "fissa_variabile"
       };
     }
@@ -1442,7 +1240,7 @@
     }
 
     // La soglia Plenitude è quella del TOTALE ENERGIA UNIFICATO
-    // (Plenitude + FW Energy + Sorgenia + Alperia). Il business è a compenso fisso.
+    // (Plenitude + FW Energy + Sorgenia). Il business è a compenso fisso.
     // "bollettino" è mantenuto per compatibilità: il malus reale arriva da plenMinus(getCfg()).
     function plenUnitValue(n, tipo, bollettino, totalEnergy) {
       if (n <= 0) return 0;
@@ -1469,19 +1267,8 @@
       return n * plenUnitValue(n, tipo, bollettino, totalEnergy);
     }
 
-    // Settembre 2026: NUOVO BRAND — Alperia. Compensi FLAT (one-shot).
-    function alperiaUnitValue(tipo) {
-      const row = ALPERIA_TABLE[tipo] || ALPERIA_TABLE.premium;
-      return row.flat || 0;
-    }
-
-    function revenueAlperia(n, tipo) {
-      if (n <= 0) return 0;
-      return n * alperiaUnitValue(tipo);
-    }
-
     // Settembre 2026: i punti sono per TIPO OFFERTA (vedi getMBPointsTable).
-    // I contratti energia (Acea/FW Energy/Sorgenia/Alperia) valgono tutti "energia".
+    // I contratti energia (Plenitude/FW Energy/Sorgenia) valgono tutti "energia".
 
     // Settembre 2026: tier SIM determinato dai PUNTI complessivi
     // (FW SIM × 1 + HO SIM × 0,5). Soglie: 3 / 10 / 20 / 30 punti.
@@ -1554,7 +1341,7 @@
     }
 
     // Settembre 2026: la soglia FW Energy è determinata dal TOTALE ENERGIA UNIFICATO
-    // (ACEA + FW Energy + Alperia). Il parametro "totalEnergy" (opzionale) sostituisce
+    // (Plenitude + FW Energy + Sorgenia). Il parametro "totalEnergy" (opzionale) sostituisce
     // il tier basato solo su fe.
     function fwEnergyUnitValue(n, tipo, totalEnergy) {
       if (n <= 0) return 0;
@@ -1565,26 +1352,6 @@
 
     function revenueFastwebEnergy(n, tipo, totalEnergy) {
       return n * fwEnergyUnitValue(n, tipo, totalEnergy);
-    }
-
-    function tiscMobileUnitValue(n, tipo) {
-      if (n <= 0) return 0;
-      const row = TISC_MOBILE[tipo] || TISC_MOBILE.mobile_200;
-      return pickTierValue(n, row.thresholds, row.values);
-    }
-
-    function revenueTiscMobile(n, tipo) {
-      return n * tiscMobileUnitValue(n, tipo);
-    }
-
-    function tiscFixedUnitValue(n, tipo) {
-      if (n <= 0) return 0;
-      const row = TISC_FIXED[tipo] || TISC_FIXED.res_fibra;
-      return row.flat != null ? row.flat : pickTierValue(n, row.thresholds, row.values);
-    }
-
-    function revenueTiscFixed(n, tipo) {
-      return n * tiscFixedUnitValue(n, tipo);
     }
 
     /****************************************************************
@@ -1604,11 +1371,11 @@
 
     // Dicembre 2026 ("Extra energy dicembre"): maggiorazione solo se si produce SIA con
     // Plenitude SIA con Sorgenia (energia), con almeno 10 contratti ciascuno.
-    function isMBBoostActive(qtyPlen, qtyFwEnergy, qtySorgenia, qtyAlperia) {
+    function isMBBoostActive(qtyPlen, qtyFwEnergy, qtySorgenia) {
       const mb = COMPENSI.multibrand;
       const minC = mb.boost_min_contratti || 10;
       const q = { plen: qtyPlen || 0, fwenergy: qtyFwEnergy || 0,
-                  sorgenia: qtySorgenia || 0, alperia: qtyAlperia || 0 };
+                  sorgenia: qtySorgenia || 0 };
       const brands = mb.boost_brands || ["plen", "sorgenia"];
       return brands.every((b) => (q[b] || 0) >= minC);
     }
@@ -1706,9 +1473,6 @@
         fwfisso: flags.hasFw ? (candidate.ff || 0) : 0,
         fwenergy: flags.hasFw ? (candidate.fe || 0) : 0,
         ho: flags.hasHo ? (candidate.ho || 0) : 0,
-        tiscsim: flags.hasTisc ? (candidate.tmob || 0) : 0,
-        tiscfisso: flags.hasTisc ? (candidate.tfix || 0) : 0,
-        alperia: flags.hasAlperia ? (candidate.alperia || 0) : 0,
         sorgenia: flags.hasSorgenia ? (candidate.sorgenia || 0) : 0
       };
 
@@ -1825,20 +1589,16 @@
       // prodotto e venivano scartati dal Pareto, rovinando l'aderenza alle percentuali.
       const T = _mbTargets;
       for (const st of states) {
-        const alperia = st.alperia || 0;
         const sorgenia = st.sorgenia || 0;
         const pfib = st.pfib || 0;
-        const sum = st.plen + st.sky + st.ho + st.tmob + st.tfix + alperia + sorgenia + pfib;
+        const sum = st.plen + st.sky + st.ho + sorgenia + pfib;
 
         const key = [
           tgtBucket(st.plen, sum, T.plen),
           tgtBucket(pfib, sum, T.plenfibra),
-          tgtBucket(alperia, sum, T.alperia),
           tgtBucket(sorgenia, sum, T.sorgenia),
           tgtBucket(st.sky, sum, T.sky),
           tgtBucket(st.ho, sum, T.ho),
-          tgtBucket(st.tmob, sum, T.tiscsim),
-          tgtBucket(st.tfix, sum, T.tiscfisso),
           st.mask
         ].join("|");
 
@@ -1860,16 +1620,13 @@
      * COSTRUZIONE STATI REST
      ****************************************************************/
     function buildRestBySum(maxTotal, cfg, flags) {
-      const { hasPlen, hasPlenFibra, hasSky, hasHo, hasTisc, hasAlperia, hasSorgenia, target } = flags;
+      const { hasPlen, hasPlenFibra, hasSky, hasHo, hasSorgenia, target } = flags;
 
       // Settembre 2026: un contratto minimo per prodotto solo se il prodotto è
       // selezionato e ha percentuale > 0. Nessun vincolo incrociato fra prodotti.
       const minPlen = flags.wantPlen ? 1 : 0;
       const minSky = flags.wantSky ? 1 : 0;
       const minHo = flags.wantHo ? 1 : 0;
-      const minTMob = flags.wantTMob ? 1 : 0;
-      const minTFix = flags.wantTFix ? 1 : 0;
-      const minAlperia = flags.wantAlp ? 1 : 0;
 
       // Settembre 2026 — PERFORMANCE: ogni dimensione è limitata anche da maxTotal
       // (non può superarlo) e dalla soglia energia massima (60). Con 9 dimensioni
@@ -1878,15 +1635,6 @@
       const maxPlen = hasPlen ? dimCap(Math.min(70, minPlen + Math.ceil(target / 60) + 15)) : 0;
       const maxSky = hasSky ? dimCap(Math.min(60, minSky + Math.ceil(target / 70) + 15)) : 0;
       const maxHo = hasHo ? dimCap(Math.min(60, 1 + Math.ceil(target / 20) + 15)) : 0;
-      const maxTMob = hasTisc ? dimCap(Math.min(60, 1 + Math.ceil(target / 18) + 15)) : 0;
-      const maxTFix = hasTisc ? dimCap(Math.min(40, 1 + Math.ceil(target / 60) + 10)) : 0;
-      // Settembre 2026: alperiaFlat può essere alto (fino a 70€ flat), quindi non serve iterare
-      // fino a 120. Soglia energia unificata al max = 60 → maxAlperia ≥ 60 è sufficiente
-      // (oltre non porta benefici tier). Bound stretto per contenere l'esplosione di stati.
-      const alperiaFlat = ALPERIA_TABLE[cfg.alperiaTipo]?.flat || 25;
-      const maxAlperia = hasAlperia
-        ? dimCap(Math.min(50, minAlperia + Math.ceil(target / Math.max(alperiaFlat, 35)) + 10))
-        : 0;
       // Settembre 2026: NUOVO brand Sorgenia (energia, tier unificato)
       const minSorgenia = flags.wantSor ? 1 : 0;
       const maxSorgenia = hasSorgenia
@@ -1924,22 +1672,6 @@
         hoRev[n] = n * hoBaseUnit;
       }
 
-      const tMobRev = new Array(maxTMob + 1).fill(0);
-      for (let n = 0; n <= maxTMob; n++) {
-        tMobRev[n] = revenueTiscMobile(n, cfg.tiscMobileTipo);
-      }
-
-      const tFixRev = new Array(maxTFix + 1).fill(0);
-      for (let n = 0; n <= maxTFix; n++) {
-        tFixRev[n] = revenueTiscFixed(n, cfg.tiscFissoTipo);
-      }
-
-      // Settembre 2026: Alperia — compensi FLAT (non variano con la soglia).
-      const alperiaRev = new Array(maxAlperia + 1).fill(0);
-      for (let n = 0; n <= maxAlperia; n++) {
-        alperiaRev[n] = revenueAlperia(n, cfg.alperiaTipo);
-      }
-
       // Settembre 2026: Sorgenia — rev al "base tier" (t1); upgrade al tier UNIFICATO
       // calcolato nel main loop.
       const sorgeniaRow = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
@@ -1962,9 +1694,6 @@
         plen: 0,
         sky: 0,
         ho: 0,
-        tmob: 0,
-        tfix: 0,
-        alperia: 0,
         sorgenia: 0,
         pfib: 0
       });
@@ -1975,8 +1704,7 @@
         return {
           rev: st.rev, punti: st.punti, mask: st.mask,
           plen: st.plen, sky: st.sky, ho: st.ho,
-          tmob: st.tmob, tfix: st.tfix,
-          alperia: st.alperia, sorgenia: st.sorgenia,
+          sorgenia: st.sorgenia,
           pfib: st.pfib
         };
       }
@@ -2039,32 +1767,6 @@
         return o;
       });
 
-      dp = addVar(dp, minTMob, maxTMob, (st, n) => {
-        const o = cloneState(st);
-        o.tmob = n;
-        o.rev += tMobRev[n];   // dicembre 2026: Tiscali fuori dalla multibrand → 0 punti
-        return o;
-      });
-
-      dp = addVar(dp, minTFix, maxTFix, (st, n) => {
-        const o = cloneState(st);
-        o.tfix = n;
-        if (n > 0 && st.tmob > 0) o.mask |= 4;
-        o.rev += tFixRev[n];   // dicembre 2026: Tiscali fuori dalla multibrand → 0 punti
-        return o;
-      });
-
-      // Settembre 2026: Alperia (energia). I punti sono calcolati nel main loop
-      // in base al TIPO OFFERTA (energia), non più per brand.
-      dp = addVar(dp, minAlperia, maxAlperia, (st, n) => {
-        const o = cloneState(st);
-        o.alperia = n;
-        if (n > 0) o.mask |= 16;
-        o.rev += alperiaRev[n];
-        o.punti += n;
-        return o;
-      });
-
       // Settembre 2026: NUOVO BRAND — Sorgenia (energia). Mask bit 32.
       dp = addVar(dp, minSorgenia, maxSorgenia, (st, n) => {
         const o = cloneState(st);
@@ -2112,8 +1814,6 @@
       const hasSky = brandAttivi.includes("sky");
       const hasFw = brandAttivi.includes("fastweb");
       const hasHo = brandAttivi.includes("ho");
-      const hasTisc = brandAttivi.includes("tiscali");
-      const hasAlperia = brandAttivi.includes("alperia");
       const hasSorgenia = brandAttivi.includes("sorgenia");
       const hasPlenFibra = brandAttivi.includes("plenfibra");
       // Settembre 2026 — ogni prodotto è indipendente: produco il minimo di 1 contratto
@@ -2127,9 +1827,6 @@
       const wantHo  = hasHo && (TN.ho || 0) > 0;
       const wantPlen = hasPlen && (TN.plen || 0) > 0;
       const wantSky = hasSky && (TN.sky || 0) > 0;
-      const wantTMob = hasTisc && (TN.tiscsim || 0) > 0;
-      const wantTFix = hasTisc && (TN.tiscfisso || 0) > 0;
-      const wantAlp = hasAlperia && (TN.alperia || 0) > 0;
       const wantSor = hasSorgenia && (TN.sorgenia || 0) > 0;
       const wantPfib = hasPlenFibra && (TN.plenfibra || 0) > 0;
 
@@ -2137,11 +1834,8 @@
       const minTotal =
         (wantPlen ? 1 : 0) +
         (wantSky ? 1 : 0) +
-        (wantTMob ? 1 : 0) +
-        (wantTFix ? 1 : 0) +
         (wantFm ? 1 : 0) + (wantFf ? 1 : 0) + (wantFe ? 1 : 0) +
         (wantHo ? 1 : 0) +
-        (wantAlp ? 1 : 0) +
         (wantSor ? 1 : 0) +
         (wantPfib ? 1 : 0);
 
@@ -2167,8 +1861,6 @@
         hasSky,
         hasFw,
         hasHo,
-        hasTisc,
-        hasAlperia,
         hasSorgenia,
         hasPlenFibra
       };
@@ -2182,7 +1874,7 @@
       const fwMobileRowGlobal = FW_MOBILE_AUTO[cfg.fwMobilePiano] || FW_MOBILE_AUTO["9.95"];
       const fmBaseUnit = fwMobileRowGlobal.values[0] || 0;
       // Settembre 2026: FW Energy rev al "base tier" (t1); upgrade al tier UNIFICATO
-      // (basato sul totale ACEA + FW Energy + Alperia) viene calcolato in main loop.
+      // (basato sul totale Plenitude + FW Energy + Sorgenia) viene calcolato in main loop.
       const fwEnergyRowGlobal = FW_ENERGY[cfg.fwEnergyTipo] || FW_ENERGY.lfm;
       const feBaseUnit = fwEnergyRowGlobal.values?.[0] || 0;
 
@@ -2234,11 +1926,9 @@
         hasPlen,
         hasSky,
         hasHo,
-        hasTisc,
-        hasAlperia,
         hasSorgenia,
         hasPlenFibra,
-        wantPlen, wantSky, wantHo, wantTMob, wantTFix, wantAlp, wantSor, wantPfib,
+        wantPlen, wantSky, wantHo, wantSor, wantPfib,
         target: targetRev
       });
 
@@ -2252,8 +1942,8 @@
       function evaluateCombo(q) {
         const qPlen = q.plen || 0, qSky = q.sky || 0;
         const qFm = q.fm || 0, qFf = q.ff || 0, qFe = q.fe || 0;
-        const qHo = q.ho || 0, qTmob = q.tmob || 0, qTfix = q.tfix || 0;
-        const qAlp = q.alperia || 0, qSor = q.sorgenia || 0;
+        const qHo = q.ho || 0;
+        const qSor = q.sorgenia || 0;
         const qPfib = q.pfib || 0;
 
         // Dicembre 2026: Sky entra nella multibrand in base al prodotto scelto.
@@ -2266,9 +1956,7 @@
         if (hasPlen && qPlen >= 1) nEnergia++;
         if (hasFw && qFe >= 1) nEnergia++;
         if (hasSorgenia && qSor >= 1) nEnergia++;
-        if (hasAlperia && qAlp >= 1) nEnergia++;
         // TELCO: Fastweb SIM+Fisso · HO Mobile · Sky WiFi · Fibra Plenitude.
-        // Tiscali dicembre 2026: FUORI dalla multibrand (pagato solo nella sua gara).
         let nTelco = 0;
         if (hasFw && (qFm + qFf) >= 1) nTelco++;
         if (hasHo && qHo >= 1) nTelco++;
@@ -2288,10 +1976,10 @@
         else colonna = "e1";
 
         // --- Punti per tipo offerta (+ eventuale maggiorazione) ---
-        const boostActive = isMBBoostActive(qPlen, qFe, qSor, qAlp);
+        const boostActive = isMBBoostActive(qPlen, qFe, qSor);
         const ptTable = getMBPointsTable(boostActive);
-        const qEnergiaTot = qPlen + qFe + qSor + qAlp;
-        const qMobileTot = qFm + qHo;                 // Tiscali escluso
+        const qEnergiaTot = qPlen + qFe + qSor;
+        const qMobileTot = qFm + qHo;
         const qFissoTot = qFf + qPfib + skyTelco;     // fissi FW + fibra Plenitude + Sky WiFi
         const puntiMB =
           qEnergiaTot * ptTable.energia +
@@ -2325,26 +2013,22 @@
         const rFf = hasFw ? revenueFastwebFisso(qFf, cfg.fwFissoTipo) : 0;
         const rFe = hasFw ? qFe * feTierUnit : 0;
         const rHo = hasHo ? qHo * hoTierUnit : 0;
-        const rTMob = hasTisc ? revenueTiscMobile(qTmob, cfg.tiscMobileTipo) : 0;
-        const rTFix = hasTisc ? revenueTiscFixed(qTfix, cfg.tiscFissoTipo) : 0;
         const rPfib = hasPlenFibra ? revenuePlenFibra(qPfib) : 0;
-        const rAlperia = hasAlperia ? revenueAlperia(qAlp, cfg.alperiaTipo) : 0;
         const rSorgenia = hasSorgenia ? qSor * sorgTierUnit : 0;
 
         const mb = bonusMultibrand(puntiMB, colonna, jenio);
-        const totRev = rPlen + rSky + rFm + rFf + rFe + rHo + rTMob + rTFix +
-                       rAlperia + rSorgenia + rPfib + mb.total;
+        const totRev = rPlen + rSky + rFm + rFf + rFe + rHo +
+                       rSorgenia + rPfib + mb.total;
         if (totRev < targetRev) return null;
 
-        const totContratti = qPlen + qSky + qFm + qFf + qFe + qHo + qTmob + qTfix +
-                             qAlp + qSor + qPfib;
+        const totContratti = qPlen + qSky + qFm + qFf + qFe + qHo + qSor + qPfib;
 
         const candidate = {
           totContratti,
-          plen: qPlen, sky: qSky, tmob: qTmob, tfix: qTfix,
-          alperia: qAlp, sorgenia: qSor, pfib: qPfib,
+          plen: qPlen, sky: qSky,
+          sorgenia: qSor, pfib: qPfib,
           fm: qFm, ff: qFf, fe: qFe, ho: qHo,
-          rPlen, rSky, rTMob, rTFix, rAlperia, rSorgenia, rPfib, rFm, rFf, rFe, rHo,
+          rPlen, rSky, rSorgenia, rPfib, rFm, rFf, rFe, rHo,
           skyGroup: skyGroupCached, skyIntratt, skyTelco,
           puntiMB,
           bonusMB: mb.base, bonusSkyExtra: 0, bonusTotal: mb.total,
@@ -2400,7 +2084,7 @@
       const fmTierDelta = Math.max(0, fmTierMaxVal - fmBaseUnit);
       const hoTierDelta = Math.max(0, hoTierMaxVal - hoBaseUnitMain);
 
-      // Settembre 2026: soglie ENERGIA UNIFICATE (1/7/18/35/60) su totale ACEA + FW Energy + Alperia.
+      // Settembre 2026: soglie ENERGIA UNIFICATE (1/7/18/35/60) su totale Plenitude + FW Energy + Sorgenia.
       // Precompute valori ACEA e FW Energy per ogni tier (indice 0..4).
       const plenRowMain = PLEN_TABLE[cfg.plenTipo] || PLEN_TABLE.fv;
       const plenBaseUnitMain = Math.max(0,
@@ -2497,8 +2181,7 @@
       const FIELD_OF = {
         plen: "plen", sky: "sky",
         fwsim: "fm", fwfisso: "ff", fwenergy: "fe",
-        ho: "ho", tiscsim: "tmob", tiscfisso: "tfix",
-        alperia: "alperia", sorgenia: "sorgenia",
+        ho: "ho", sorgenia: "sorgenia",
         plenfibra: "pfib"
       };
 
@@ -2510,17 +2193,13 @@
         if (wantHo) q.ho = Math.max(1, q.ho);
         if (wantPlen) q.plen = Math.max(1, q.plen);
         if (wantSky) q.sky = Math.max(1, q.sky);
-        if (wantTMob) q.tmob = Math.max(1, q.tmob);
-        if (wantTFix) q.tfix = Math.max(1, q.tfix);
-        if (wantAlp) q.alperia = Math.max(1, q.alperia);
         if (wantSor) q.sorgenia = Math.max(1, q.sorgenia);
         if (wantPfib) q.pfib = Math.max(1, q.pfib);
         return q;
       }
 
       function allocateByTargets(N) {
-        const q = { plen:0, pfib:0, sky:0, fm:0, ff:0, fe:0, ho:0, tmob:0, tfix:0,
-                    alperia:0, sorgenia:0 };
+        const q = { plen:0, pfib:0, sky:0, fm:0, ff:0, fe:0, ho:0, sorgenia:0 };
         const vb = getVirtualBrands();
         const items = vb.map((k) => {
           const exact = N * (brandTargets.normalized[k] || 0);
@@ -2538,7 +2217,7 @@
       function refineCombo(q0, c0) {
         let bq = Object.assign({}, q0);
         let bc = c0;
-        const fields = ["plen","pfib","sky","fm","ff","fe","ho","tmob","tfix","alperia","sorgenia"];
+        const fields = ["plen","pfib","sky","fm","ff","fe","ho","sorgenia"];
         for (let iter = 0; iter < 60; iter++) {
           let improved = false;
           for (const f of fields) {
@@ -2644,8 +2323,7 @@
               const cand = evaluateCombo({
                 plen: rs.plen, sky: rs.sky,
                 fm: fw.fm, ff: fw.ff, fe: fw.fe,
-                ho: rs.ho, tmob: rs.tmob, tfix: rs.tfix,
-                alperia: rs.alperia, sorgenia: rs.sorgenia, pfib: rs.pfib
+                ho: rs.ho, sorgenia: rs.sorgenia, pfib: rs.pfib
               });
               if (cand && isBetter(cand, best)) best = cand;
             }
@@ -2677,8 +2355,7 @@
       if (best) {
         const bq = {
           plen: best.plen, sky: best.sky, fm: best.fm, ff: best.ff, fe: best.fe,
-          ho: best.ho, tmob: best.tmob, tfix: best.tfix,
-          alperia: best.alperia, sorgenia: best.sorgenia, pfib: best.pfib
+          ho: best.ho, sorgenia: best.sorgenia, pfib: best.pfib
         };
         const r = refineCombo(bq, best);
         if (isBetter(r, best)) best = r;
@@ -2714,7 +2391,7 @@
           `- riduci i costi o la marginalità\n` +
           `- attiva più brand principali\n` +
           `- rivedi le percentuali obiettivo per prodotto\n` +
-          `- usa una combinazione più remunerativa su SKY / FASTWEB / TISCALI`;
+          `- usa una combinazione più remunerativa su SKY / FASTWEB / PLENITUDE`;
 
         out.classList.remove("hidden");
         btnDett.classList.add("hidden");
@@ -2730,17 +2407,14 @@
       const hasSky = brandAttivi.includes("sky");
       const hasFw = brandAttivi.includes("fastweb");
       const hasHo = brandAttivi.includes("ho");
-      const hasTisc = brandAttivi.includes("tiscali");
-      const hasAlperia = brandAttivi.includes("alperia");
       const hasSorgenia = brandAttivi.includes("sorgenia");
       const hasPlenFibra = brandAttivi.includes("plenfibra");
 
-      // Dicembre 2026: prodotti attivi (9 in 3 categorie, Tiscali fuori)
+      // Dicembre 2026: prodotti attivi (8 in 3 categorie)
       const prodEnergia = [];
       if (hasPlen && best.plen >= 1) prodEnergia.push("ENI PLENITUDE");
       if (hasFw && best.fe >= 1) prodEnergia.push("FW Energia");
       if (hasSorgenia && (best.sorgenia || 0) >= 1) prodEnergia.push("SORGENIA");
-      if (hasAlperia && (best.alperia || 0) >= 1) prodEnergia.push("ALPERIA");
       const prodTelco = [];
       if (hasFw && (best.fm + best.ff) >= 1) prodTelco.push("FASTWEB");
       if (hasHo && best.ho >= 1) prodTelco.push("HO Mobile");
@@ -2850,27 +2524,6 @@
         txt += ` - provvigioni: €${best.rHo}\n\n`;
       }
 
-      if (hasTisc) {
-        txt += `• *TISCALI Mobile (${(TISC_MOBILE[cfg.tiscMobileTipo] || TISC_MOBILE.mobile_200).name})* → ${best.tmob} contratti\n`;
-        txt += ` - €/contratto: €${tiscMobileUnitValue(best.tmob, cfg.tiscMobileTipo)}\n`;
-        txt += ` - provvigioni: €${best.rTMob}\n`;
-
-        txt += `• *TISCALI Fisso (${(TISC_FIXED[cfg.tiscFissoTipo] || TISC_FIXED.res_fibra).name})* → ${best.tfix} contratti\n`;
-        txt += ` - €/contratto: €${tiscFixedUnitValue(best.tfix, cfg.tiscFissoTipo)}\n`;
-        txt += ` - provvigioni: €${best.rTFix}\n`;
-
-        txt += ` 👉 Totale TISCALI: €${best.rTMob + best.rTFix}\n`;
-        txt += ` 👉 Tiscali è fuori dalla multibrand: nessun punto MB\n\n`;
-      }
-
-      if (hasAlperia) {
-        const alpName = (ALPERIA_TABLE[cfg.alperiaTipo] || ALPERIA_TABLE.premium).name;
-        txt += `• *ALPERIA (${alpName})* → ${best.alperia} contratti\n`;
-        txt += ` - €/contratto (FLAT): €${alperiaUnitValue(cfg.alperiaTipo)}\n`;
-        txt += ` - provvigioni: €${best.rAlperia}\n`;
-        txt += ` - punti MB (energia): ${(best.alperia * (best.boostActive ? 1.25 : 1)).toFixed(2)}\n\n`;
-      }
-
       if (hasSorgenia) {
         const sorgName = (SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile).name;
         txt += `• *SORGENIA (${sorgName})* → ${best.sorgenia} contratti\n`;
@@ -2886,10 +2539,10 @@
         txt += ` - punti MB (fisso): ${((best.pfib || 0) * (best.boostActive ? 1.25 : 1)).toFixed(2)}\n\n`;
       }
 
-      if (hasPlen || hasFw || hasAlperia || hasSorgenia) {
+      if (hasPlen || hasFw || hasSorgenia) {
         const totE = best.totalEnergy || 0;
         const tierLabels = ["t1 (1)", "t7 (7)", "t18 (18)", "t35 (35)", "t60 (60)"];
-        txt += `*⚡ Tier ENERGIA unificato* (Plenitude + FW Energia + Sorgenia + Alperia): ${totE} contratti → *${tierLabels[best.energyTierIdx || 0]}*\n\n`;
+        txt += `*⚡ Tier ENERGIA unificato* (Plenitude + FW Energia + Sorgenia): ${totE} contratti → *${tierLabels[best.energyTierIdx || 0]}*\n\n`;
       }
 
       txt += `*🔥 Punti Multibrand totali*: ${best.puntiMB.toFixed(2)}\n`;
@@ -3044,31 +2697,6 @@
         d += `- punti MB/SIM (mobile): ${best.boostActive ? "0,75" : "0,5"}\n\n`;
       }
 
-      if (brandAttivi.includes("tiscali")) {
-        if (best.tmob > 0) {
-          d += `• TISCALI Mobile — ${(TISC_MOBILE[cfg.tiscMobileTipo] || TISC_MOBILE.mobile_200).name}\n`;
-          d += `- contratti: ${best.tmob}\n`;
-          d += `- €/contratto: €${tiscMobileUnitValue(best.tmob, cfg.tiscMobileTipo).toFixed(2)}\n`;
-          d += `- punti MB/contratto (mobile): ${best.boostActive ? "0,75" : "0,5"}\n\n`;
-        }
-
-        if (best.tfix > 0) {
-          const row = TISC_FIXED[cfg.tiscFissoTipo] || TISC_FIXED.res_fibra;
-          d += `• TISCALI Fisso — ${row.name}\n`;
-          d += `- contratti: ${best.tfix}\n`;
-          d += `- €/contratto: €${tiscFixedUnitValue(best.tfix, cfg.tiscFissoTipo).toFixed(2)}\n`;
-          d += `- punti MB/contratto (fisso): ${best.boostActive ? "1,25" : "1"}\n\n`;
-        }
-      }
-
-      if (brandAttivi.includes("alperia") && best.alperia > 0) {
-        const alpRow = ALPERIA_TABLE[cfg.alperiaTipo] || ALPERIA_TABLE.premium;
-        d += `• ALPERIA — ${alpRow.name}\n`;
-        d += `- contratti: ${best.alperia}\n`;
-        d += `- €/contratto (FLAT): €${alperiaUnitValue(cfg.alperiaTipo).toFixed(2)}\n`;
-        d += `- punti MB/contratto (energia): ${best.boostActive ? "1,25" : "1"}\n\n`;
-      }
-
       if (brandAttivi.includes("sorgenia") && best.sorgenia > 0) {
         const sr = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
         d += `• SORGENIA — ${sr.name}\n`;
@@ -3135,8 +2763,6 @@
         sky: "#cf01cf",
         fastweb: "#e4b002",
         ho: "#5f58a1",
-        tiscali: "#3b2783",
-        alperia: "#12a56b",
         sorgenia: "#e8410a"
       };
 
@@ -3148,9 +2774,6 @@
         fwfisso: "#e4b002",
         fwenergy: "#e4b002",
         ho: "#5f58a1",
-        tiscsim: "#3b2783",
-        tiscfisso: "#3b2783",
-        alperia: "#12a56b",
         sorgenia: "#e8410a"
       };
 
@@ -3160,17 +2783,14 @@
       const hasSky = brandAttivi.includes("sky");
       const hasFw = brandAttivi.includes("fastweb");
       const hasHo = brandAttivi.includes("ho");
-      const hasTisc = brandAttivi.includes("tiscali");
-      const hasAlperia = brandAttivi.includes("alperia");
       const hasSorgenia = brandAttivi.includes("sorgenia");
       const hasPlenFibra = brandAttivi.includes("plenfibra");
 
-      // Dicembre 2026: prodotti attivi (9 in 3 categorie, Tiscali fuori)
+      // Dicembre 2026: prodotti attivi (8 in 3 categorie)
       const mbBrandList = [];
       if (hasPlen && best.plen >= 1) mbBrandList.push("ENI PLENITUDE");
       if (hasFw && best.fe >= 1) mbBrandList.push("FW Energia");
       if (hasSorgenia && (best.sorgenia || 0) >= 1) mbBrandList.push("SORGENIA");
-      if (hasAlperia && (best.alperia || 0) >= 1) mbBrandList.push("ALPERIA");
       if (hasFw && (best.fm + best.ff) >= 1) mbBrandList.push("FASTWEB");
       if (hasHo && best.ho >= 1) mbBrandList.push("HO Mobile");
       if ((best.skyTelco || 0) >= 1) mbBrandList.push("SKY WiFi");
@@ -3278,44 +2898,6 @@
         });
       }
 
-      if (hasTisc) {
-        const tFissoRow = TISC_FIXED[cfg.tiscFissoTipo] || TISC_FIXED.res_fibra;
-        prodRows.push({
-          color: BRAND_COLOR.tiscali,
-          brand: "TISCALI Mobile",
-          subtitle: (TISC_MOBILE[cfg.tiscMobileTipo] || TISC_MOBILE.mobile_200).name,
-          qty: best.tmob,
-          qtyLabel: "contratti",
-          unit: tiscMobileUnitValue(best.tmob, cfg.tiscMobileTipo),
-          totale: best.rTMob,
-          punti: 0   // dicembre 2026: Tiscali fuori dalla multibrand
-        });
-        prodRows.push({
-          color: BRAND_COLOR.tiscali,
-          brand: "TISCALI Fisso",
-          subtitle: tFissoRow.name,
-          qty: best.tfix,
-          qtyLabel: "contratti",
-          unit: tiscFixedUnitValue(best.tfix, cfg.tiscFissoTipo),
-          totale: best.rTFix,
-          punti: 0
-        });
-      }
-
-      if (hasAlperia) {
-        const alpRow = ALPERIA_TABLE[cfg.alperiaTipo] || ALPERIA_TABLE.premium;
-        prodRows.push({
-          color: BRAND_COLOR.alperia,
-          brand: "ALPERIA",
-          subtitle: alpRow.name + " · FLAT",
-          qty: best.alperia || 0,
-          qtyLabel: "contratti",
-          unit: alperiaUnitValue(cfg.alperiaTipo),
-          totale: best.rAlperia,
-          punti: (best.alperia || 0) * ptEnePdf
-        });
-      }
-
       if (hasSorgenia) {
         const sorgRow = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
         prodRows.push({
@@ -3364,8 +2946,8 @@
       // Sub-totals
       const totaleProvvigioni =
         (best.rPlen || 0) + (best.rSky || 0) + (best.rFm || 0) + (best.rFf || 0) +
-        (best.rFe || 0) + (best.rHo || 0) + (best.rTMob || 0) + (best.rTFix || 0) +
-        (best.rAlperia || 0) + (best.rSorgenia || 0) + (best.rPfib || 0);
+        (best.rFe || 0) + (best.rHo || 0) +
+        (best.rSorgenia || 0) + (best.rPfib || 0);
 
       const html = `<!doctype html>
 <html lang="it">

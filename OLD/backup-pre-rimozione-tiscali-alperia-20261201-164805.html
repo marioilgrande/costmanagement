@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+  />
+  <title>GESTIONE COSTI – DICEMBRE 2026</title>
+  <meta name="theme-color" content="#d6006b" />
+  <link rel="icon" href="icons/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cost E2K" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <style>
+    :root {
+      --base: #d6006b;
+      --fastweb: #e4b002;
+      --tiscali: #3b2783;
+      --sky: #cf01cf;
+      --plen: #05a8b0;
+      --wa: #03bf62;
+      --ho: #5f58a1;
+      --alperia: #12a56b;
+      --sorgenia: #e8410a;
+
+      --text: #111827;
+      --muted: #6b7280;
+      --radius: 16px;
+
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+      --g-body: linear-gradient(180deg, #f9fafb, #ffffff);
+      --g-nav: linear-gradient(90deg, var(--base), var(--tiscali));
+      --g-card: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color: var(--text);
+      background: var(--g-body);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--g-nav);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      font-size: 26px;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+
+    .section {
+      background: #ffffffcc;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #111, #6b7280);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hr {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.06);
+      margin: 16px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .field {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      transition: 0.2s;
+      background: linear-gradient(90deg, var(--base), var(--tiscali));
+      box-shadow: 0 8px 18px rgba(214, 0, 107, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.wa {
+      background: var(--wa);
+      box-shadow: 0 8px 18px rgba(3, 191, 98, 0.25);
+    }
+
+    .btn.detail {
+      background: #374151;
+      box-shadow: 0 8px 18px rgba(55, 65, 81, 0.25);
+      font-size: 14px;
+    }
+
+    .chip {
+      display: inline-block;
+      margin: 6px 6px 0 0;
+      padding: 10px 16px;
+      border-radius: 22px;
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chip.fastweb { color: var(--fastweb); background: rgba(228, 176, 2, 0.12); }
+    .chip.sky { color: var(--sky); background: rgba(207, 1, 207, 0.12); }
+    .chip.plen { color: var(--plen); background: rgba(5, 168, 176, 0.12); }
+    .chip.ho { color: var(--ho); background: rgba(95, 88, 161, 0.12); }
+    .chip.tiscali { color: var(--tiscali); background: rgba(59, 39, 131, 0.12); }
+    .chip.alperia { color: var(--alperia); background: rgba(18, 165, 107, 0.12); }
+    .chip.sorgenia { color: var(--sorgenia); background: rgba(232, 65, 10, 0.12); }
+
+    .chip.active {
+      border: 2px solid currentColor;
+    }
+
+    .brand-box {
+      background: #fff;
+      border: 1px solid #e9e9ee;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+    }
+
+    .badge.fastweb { background: rgba(228, 176, 2, 0.12); border-color: rgba(228, 176, 2, 0.3); color: var(--fastweb); }
+    .badge.sky { background: rgba(207, 1, 207, 0.12); border-color: rgba(207, 1, 207, 0.3); color: var(--sky); }
+    .badge.plen { background: rgba(5, 168, 176, 0.12); border-color: rgba(5, 168, 176, 0.3); color: var(--plen); }
+    .badge.ho { background: rgba(95, 88, 161, 0.12); border-color: rgba(95, 88, 161, 0.3); color: var(--ho); }
+    .badge.tiscali { background: rgba(59, 39, 131, 0.12); border-color: rgba(59, 39, 131, 0.3); color: var(--tiscali); }
+    .badge.alperia { background: rgba(18, 165, 107, 0.12); border-color: rgba(18, 165, 107, 0.3); color: var(--alperia); }
+    .badge.sorgenia { background: rgba(232, 65, 10, 0.12); border-color: rgba(232, 65, 10, 0.3); color: var(--sorgenia); }
+
+    .checkline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .checkline input {
+      margin-top: 0;
+    }
+
+    #compensiPanel {
+      display: none;
+      margin-top: 10px;
+    }
+
+    #compensiPanel textarea {
+      width: 100%;
+      height: 260px;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      font-family: monospace;
+      white-space: pre;
+    }
+
+    .resultCard {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--g-card);
+      border-left: 6px solid var(--base);
+      box-shadow: var(--shadow-soft);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    #dettaglioPanel {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f3f4ff;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .smallPct {
+      max-width: 120px;
+    }
+
+    .noteBox {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      font-size: 13px;
+    }
+
+    .percentBox {
+      background: #fff;
+      border: 1px solid #e9e9ee;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .percentRow {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+
+    .percentRow:last-child {
+      margin-bottom: 0;
+    }
+
+    .sumBadge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      background: #eef2ff;
+      color: #312e81;
+    }
+
+    .sumBadge.ok {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .sumBadge.warn {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">Cost Management - Dealer E2K • Dicembre 2026</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- NEGOZIO -->
+    <div class="section">
+      <h2>Negozio</h2>
+
+      <label for="nomeNegozio">Nome negozio / punto vendita</label>
+      <input
+        id="nomeNegozio"
+        type="text"
+        class="field"
+        placeholder="Es. E2K Milano Centrale"
+        autocomplete="off"
+      />
+
+      <div class="checkline" style="margin-top: 12px;">
+        <input id="shopJenio" type="checkbox" />
+        <label for="shopJenio" style="font-weight: 900; margin: 0;">
+          Negozio convenzionato JENIO
+        </label>
+      </div>
+
+      <div class="noteBox">
+        I negozi <b>JENIO</b> usano una tabella gettoni dedicata: soglie punti più basse
+        (<b>15/25/40/50/70/90/110</b> invece di 20/30/40/50/70/90/110) e gettoni più alti
+        (fino a <b>1.300€</b> invece di 1.100€).
+      </div>
+    </div>
+
+    <!-- COSTI -->
+    <div class="section">
+      <h2>Costi mensili</h2>
+
+      <div class="grid-2">
+        <div>
+          <label for="affitto">Affitto (€)</label>
+          <input id="affitto" type="number" class="field" placeholder="0" />
+        </div>
+
+        <div>
+          <label for="personale">Personale totale (€)</label>
+          <input id="personale" type="number" class="field" placeholder="0" />
+        </div>
+
+        <div>
+          <label for="utenze">Utenze (€)</label>
+          <input id="utenze" type="number" class="field" placeholder="0" />
+        </div>
+
+        <div>
+          <label for="altro">Altri costi (€)</label>
+          <input id="altro" type="number" class="field" placeholder="0" />
+        </div>
+      </div>
+
+      <div id="totCosti" style="font-weight: 800; font-size: 16px; margin-top: 10px;">
+        Totale: €0
+      </div>
+    </div>
+
+    <!-- BRAND -->
+    <div class="section">
+      <h2>Prodotti attivi</h2>
+
+      <div id="brandContainer">
+        <div class="chip plen" data-brand="plen">ENI PLENITUDE</div>
+        <div class="chip plen" data-brand="plenfibra">FIBRA PLENITUDE</div>
+        <div class="chip sky" data-brand="sky">SKY</div>
+        <div class="chip fastweb" data-brand="fastweb">FASTWEB</div>
+        <div class="chip ho" data-brand="ho">HO Mobile</div>
+        <div class="chip tiscali" data-brand="tiscali">TISCALI (fuori multibrand)</div>
+        <div class="chip alperia" data-brand="alperia">ALPERIA</div>
+        <div class="chip sorgenia" data-brand="sorgenia">SORGENIA</div>
+
+      </div>
+
+      <p class="muted" style="margin-top: 8px;">
+        <b>Dicembre 2026 — Multibrand.</b> 9 prodotti in 3 categorie:<br />
+        • <b>ENERGIA</b> (4): ENI Plenitude · FW Energia · Sorgenia · Alperia<br />
+        • <b>TELCO</b> (4): Fastweb (SIM+Fisso) · HO Mobile · Sky WiFi · Fibra Plenitude<br />
+        • <b>INTRATTENIMENTO</b> (1): Sky 3P, TV e Glass<br />
+        <b>Tiscali</b> non fa più parte della multibrand (resta pagato nella sua gara).<br />
+        <b>Accesso gara</b>: almeno <b>4 prodotti attivi</b> (bastano <b>2</b> se produci solo energia).
+        L'energia è <b>sempre</b> necessaria.<br />
+        <b>Punti per tipo offerta</b>: energia 1 · mobile 0,5 · fisso 1 · 3P/TV/Glass 2.
+        <b>Extra energy dicembre</b> (Plenitude e Sorgenia con ≥10 contratti ciascuno)
+        → energia 1,25 · mobile 0,75 · fisso 1,25 · 3P/TV/Glass 2.<br />
+        I 4 brand energia hanno soglie <b>UNIFICATE</b> (1/7/18/35/60) sul totale contratti energia.<br />
+        Ogni prodotto è <b>attivo</b> con almeno 1 contratto.
+      </p>
+    </div>
+
+    <!-- PERCENTUALI -->
+    <div class="section">
+      <h2>Distribuzione personalizzata per prodotto</h2>
+
+      <p class="muted" style="margin-bottom: 12px;">
+        Inserisci la percentuale di produzione desiderata per ogni prodotto attivo.
+        Il sistema userà queste percentuali come riferimento del calcolo.
+        Se il totale non è 100%, verrà normalizzato automaticamente.<br />
+        Puoi impostare <b>0%</b> su un prodotto: il sistema rispetterà la tua scelta
+        e non spingerà la produzione su quel prodotto (resta il minimo di 1 contratto
+        se il prodotto è selezionato).<br />
+        <b>Dicembre 2026</b>: per accedere alla Multibrand servono <b>4 prodotti attivi</b>
+        (2 se produci solo energia), quindi distribuisci le percentuali su almeno 4 voci.
+        Tiscali non conta fra i prodotti della multibrand.
+      </p>
+
+      <div id="percentualiBox" class="percentBox">
+        <div class="muted">Seleziona almeno un prodotto per configurare le percentuali.</div>
+      </div>
+
+      <div id="percentualiSomma" class="sumBadge warn">Totale percentuali: 0%</div>
+    </div>
+
+    <!-- CONFIGURAZIONE -->
+    <div class="section">
+      <div class="grid-3">
+        <!-- ENI PLENITUDE -->
+        <div id="cfgPlen" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">ENI PLENITUDE</div>
+            <span class="badge plen">Energia · 1 / 7 / 18 / 35 / 60</span>
+          </div>
+
+          <label for="plenTipo">Tipo produzione</label>
+          <select id="plenTipo" class="field">
+            <optgroup label="Residenziale (a soglie)">
+              <option value="fv" selected>Fissa &amp; Variabile</option>
+              <option value="fv_pannello">Fissa &amp; Variabile + Pannello</option>
+            </optgroup>
+            <optgroup label="Business luce (compenso fisso)">
+              <option value="bus_luce3">Luce 0–3 kW — 60€</option>
+              <option value="bus_luce6">Luce 3,1–6 kW — 100€</option>
+              <option value="bus_luce10">Luce 6,1–10 kW — 120€</option>
+              <option value="bus_luce15">Luce 10,1–15 kW — 135€</option>
+              <option value="bus_luce_over">Luce oltre 15 kW — 160€</option>
+            </optgroup>
+            <optgroup label="Business gas (compenso fisso)">
+              <option value="bus_gas100">Gas 0–100 Smc — 35€</option>
+              <option value="bus_gas400">Gas 101–400 Smc — 45€</option>
+              <option value="bus_gas800">Gas 401–800 Smc — 63€</option>
+              <option value="bus_gas1700">Gas 801–1700 Smc — 74€</option>
+              <option value="bus_gas5000">Gas 1701–5000 Smc — 108€</option>
+              <option value="bus_gas_over">Gas oltre 5000 Smc — 180€</option>
+            </optgroup>
+          </select>
+
+          <div class="checkline">
+            <input id="plenBollettino" type="checkbox" />
+            <label for="plenBollettino" style="font-weight: 700; margin: 0;">
+              Pagamento con bollettino (−20€)
+            </label>
+          </div>
+          <div class="checkline">
+            <input id="plenCartacea" type="checkbox" />
+            <label for="plenCartacea" style="font-weight: 700; margin: 0;">
+              Firma cartacea oltre il 20% della produzione (−30€)
+            </label>
+          </div>
+
+          <div class="noteBox">
+            <b>Dicembre 2026</b>: ENI Plenitude sostituisce ACEA come prodotto <b>ENERGIA</b>.<br />
+            Residenziale a soglie unificate (Plenitude + FW Energia + Sorgenia + Alperia).
+            Business a <b>compenso fisso</b> per fascia, ma i contratti contano nella soglia energia.<br />
+            Multibrand: attivo con ≥ <b>1 contratto</b> · <b>1 pt</b>/contratto.<br />
+            Revoca della domiciliazione entro 6 mesi: malus di 32€ sul contratto (non incluso nel calcolo).
+          </div>
+        </div>
+
+        <!-- FIBRA PLENITUDE -->
+        <div id="cfgPlenFibra" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">FIBRA PLENITUDE</div>
+            <span class="badge plen">Telco · base / 2 / 4 / 7 / 10</span>
+          </div>
+
+          <div class="noteBox">
+            <b>Dicembre 2026 — nuovo prodotto TELCO</b>: fibra Plenitude in convergenza.<br />
+            Compenso per fibra: <b>40€</b> sotto le 2 fibre, poi <b>50 / 60 / 70 / 90€</b>
+            da 2 / 4 / 7 / 10 fibre nel mese.<br />
+            Gara fissi <b>separata</b> da Fastweb (le soglie contano solo le fibre Plenitude).<br />
+            Multibrand: punti come un fisso (<b>1</b>, 1,25 con l'Extra energy).
+          </div>
+        </div>
+
+        <!-- SKY -->
+        <div id="cfgSky" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">SKY</div>
+            <span class="badge sky">Gara a punti</span>
+          </div>
+
+          <label for="skyTipo">Prodotto Sky considerato</label>
+          <select id="skyTipo" class="field">
+            <optgroup label="Intrattenimento (multibrand 2 punti)">
+              <option value="3p" selected>3P e 3P + Glass</option>
+              <option value="3p_promo">3P 27,90 / 29,90€</option>
+              <option value="tv">Sky TV</option>
+              <option value="tv1499">Sky TV 14,99 / 15,99 / 17,99€</option>
+              <option value="glass_new">Sky Glass nuovo cliente</option>
+            </optgroup>
+            <optgroup label="Telco (multibrand come fisso)">
+              <option value="wifi">Sky WiFi</option>
+              <option value="wifi_business">Sky WiFi Business</option>
+            </optgroup>
+            <optgroup label="Fuori multibrand (solo gara Sky)">
+              <option value="wifi_prova_conv">Sky WiFi + Prova (conv.)</option>
+              <option value="prova_conv">Prova TV (convertito)</option>
+              <option value="skybar">Sky Bar — 400€</option>
+              <option value="prova_skybar">Prova Sky Bar — 60€</option>
+              <option value="prova_skybar_conv">Prova Sky Bar convertito — 300€</option>
+              <option value="skybus">Sky Bus negozi e uffici — 120€</option>
+              <option value="hotel3">Sky Hotel fino a 3 camere (a camera)</option>
+              <option value="hotel4">Sky Hotel da 4 camere (a camera)</option>
+            </optgroup>
+          </select>
+
+          <div class="noteBox">
+            <b>Dicembre 2026</b>: Sky vale in multibrand in base al prodotto.<br />
+            • <b>3P, TV e Glass</b> → INTRATTENIMENTO, <b>2 punti</b> a contratto<br />
+            • <b>Sky WiFi</b> → prodotto TELCO, punti come un fisso<br />
+            • Sky Bar, Bus negozi, Hotel e prove → solo gara Sky, fuori multibrand.<br />
+            La soglia €/contratto usa i punti della <b>gara Sky</b> (3P = 4 punti).
+          </div>
+        </div>
+
+        <!-- FASTWEB -->
+        <div id="cfgFastweb" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">FASTWEB</div>
+            <span class="badge fastweb">Mobile + Fisso + Energy</span>
+          </div>
+
+          <label for="fwMobilePiano">Mobile FW (AUTO) – piano</label>
+          <select id="fwMobilePiano" class="field">
+            <option value="9.95" selected>9,95 AUTO</option>
+            <option value="11.95">11,95 AUTO</option>
+            <option value="19.95">19,95 AUTO</option>
+          </select>
+
+          <div class="noteBox">
+            <b>Protect non incluso</b> nel calcolo SIM Fastweb.<br />
+            Se vendi Protect, aggiungi <b>+15€</b> per ogni Protect inserita.
+          </div>
+
+          <div class="hr"></div>
+
+          <label for="fwFissoTipo">Wireline FW – profilo</label>
+          <select id="fwFissoTipo" class="field">
+            <option value="casa_start" selected>Casa Start / FWA</option>
+            <option value="casa_pro">Casa Pro</option>
+            <option value="casa_ultra">Casa Ultra</option>
+            <option value="business_light">Business Light</option>
+            <option value="business">Business</option>
+            <option value="business_pro">Business+ / Pro</option>
+            <option value="web">WEB</option>
+            <option value="small_2">Small 2 linee</option>
+          </select>
+
+          <div class="hr"></div>
+
+          <label for="fwEnergyTipo">Energy FW (Luce e Gas)</label>
+          <select id="fwEnergyTipo" class="field">
+            <option value="lfm" selected>LUCE FLAT (pacchetti)</option>
+            <option value="flex">LUCE FLEX</option>
+            <option value="fix">LUCE FIX</option>
+            <option value="business">LUCE BUSINESS (FLEX & FIX)</option>
+            <option value="gas_flat_stag">GAS FLAT Stagionale</option>
+            <option value="gas_flat_non">GAS FLAT Non stagionale</option>
+            <option value="gas_flex">GAS FLEX residenziale</option>
+            <option value="gas_flex_bus">GAS FLEX Business</option>
+          </select>
+
+          <div class="noteBox">
+            FASTWEB conta come <b>2 prodotti separati</b> in Multibrand:<br />
+            • <b>Fastweb SIM + Fisso</b> (categoria TELCO) → attivo con ≥1 SIM <i>oppure</i> ≥1 fisso<br />
+            • <b>Fastweb Energia</b> (categoria ENERGIA) → attivo con ≥1 contratto energia<br />
+            I due sono <b>indipendenti</b>: non serve più produrre mobile + fisso + energia
+            insieme per "validare" Fastweb.<br /><br />
+            <b>Fissi</b> (dicembre 2026): soglie <b>2 / 4 / 8 / 15 / 20</b>; sotto i 2 fissi
+            vale il compenso base contrattuale. Residenziali e business fanno gara unica.<br /><br />
+            <b>Tier €/SIM in PUNTI</b>: FW SIM × 1 + HO SIM × 0,5 → soglie
+            <b>3 / 10 / 20 / 30 punti</b>.<br />
+            Sotto i <b>3 punti</b> si applica il compenso base contrattuale: <b>5€ a SIM</b>.<br />
+            Le soglie <b>t20</b> e <b>t30</b> sono riservate ai <b>DEALER ENERGY</b>: servono
+            almeno <b>2 contratti FW Energia</b> nel mese, altrimenti il compenso scala a t10.
+          </div>
+        </div>
+
+        <!-- HO -->
+        <div id="cfgHo" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">HO Mobile</div>
+            <span class="badge ho">Prodotto TELCO a sé</span>
+          </div>
+
+          <label for="hoMode">Modalità</label>
+          <select id="hoMode" class="field">
+            <option value="auto" selected>AUTORICARICA</option>
+            <option value="pura">PURA</option>
+          </select>
+
+          <label for="hoTier" style="margin-top: 10px;">Fascia offerta HO</label>
+          <select id="hoTier" class="field">
+            <option value="lt6MainMpd" selected>&lt; 6€ da virtuali + MAIN MPD</option>
+            <option value="gt6">&gt; 6€ da virtuali</option>
+          </select>
+
+          <div class="noteBox">
+            <b>HO Mobile è un prodotto SLEGATO da Fastweb.</b><br />
+            È uno dei <b>4 prodotti TELCO</b> (con Fastweb SIM+Fisso, Sky WiFi e Fibra Plenitude) e si attiva
+            da solo con ≥ <b>1 SIM HO</b>: non richiede alcun contratto Fastweb.<br />
+            Punti Multibrand: <b>0,5 pt</b> per SIM (0,75 con la maggiorazione energia).<br /><br />
+            <b>Unica cosa condivisa con Fastweb</b> (come da tabella di gara): la
+            <b>soglia €/SIM</b>, calcolata sui punti mobile totali
+            (FW SIM × 1 + HO SIM × 0,5 → 3/10/20/30) e il cap <b>DEALER ENERGY</b> su
+            t20/t30, che richiede ≥2 contratti Fastweb Energia. Sotto i 3 punti vale il
+            base contrattuale di <b>5€/SIM</b>.
+          </div>
+        </div>
+
+        <!-- TISCALI -->
+        <div id="cfgTiscali" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">TISCALI</div>
+            <span class="badge tiscali">Fuori multibrand</span>
+          </div>
+
+          <label for="tiscMobileTipo">Mobile Tiscali</label>
+          <select id="tiscMobileTipo" class="field">
+            <option value="mobile_200" selected>Mobile 200</option>
+            <option value="mobile_150_5g">Mobile 150 5G</option>
+            <option value="mobile_250_5g">Mobile 250 5G</option>
+            <option value="mobile_350_5g">Mobile 350 5G</option>
+            <option value="smart_connect">Smart Connect</option>
+            <option value="smart_100_affari">Smart 100 Affari</option>
+            <option value="smart_250_affari">Smart 250 Affari</option>
+            <option value="smart_unlimited_affari">Smart Unlimited Affari</option>
+            <option value="mobile_300_pro_5g">Mobile 300 Pro 5G</option>
+            <option value="business_mobile_500_pro_5g">Business Mobile 500 Pro 5G</option>
+          </select>
+
+          <label for="tiscFissoTipo" style="margin-top: 10px;">Fisso Tiscali</label>
+          <select id="tiscFissoTipo" class="field">
+            <option value="res_fibra" selected>Residenziale Fibra</option>
+            <option value="res_fwa">Residenziale FWA</option>
+            <option value="business_power">Business Power / Ultrainternet Fibra</option>
+            <option value="affari_2_linee">Ultrainternet Affari 2 linee</option>
+            <option value="affari_premium">Ultrainternet Affari Premium</option>
+            <option value="affari_premium_2">Ultrainternet Affari Premium 2 linee</option>
+            <option value="business_5g_fwa">Business 5G FWA</option>
+          </select>
+
+          <div class="noteBox">
+            <b>Dicembre 2026</b>: TISCALI <b>non fa più parte della multibrand</b>.<br />
+            I contratti sono pagati nella gara Tiscali (mobile 1/5/10/20, fissi 1/3/5)
+            ma non attivano prodotti e non danno punti multibrand.
+          </div>
+        </div>
+
+        <!-- ALPERIA -->
+        <div id="cfgAlperia" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">ALPERIA</div>
+            <span class="badge alperia">Energia · compensi fissi</span>
+          </div>
+
+          <label for="alperiaTipo">Prodotto ALPERIA</label>
+          <select id="alperiaTipo" class="field">
+            <option value="premium" selected>Alperia Premium (RES) — 70€</option>
+            <option value="prime">Alperia Prime (RES) — 50€</option>
+            <option value="clear_pro">Alperia Clear e Pro (RES) — 50€</option>
+            <option value="standard_pure">Alperia Standard e Pure (RES) — 37€</option>
+            <option value="start">Alperia Start (RES) — 25€</option>
+            <option value="digital_safety">Alperia Digital / Safety / T.Tempo (RES) — 18€</option>
+            <option value="neves">Alperia Business Neves — 70€</option>
+            <option value="braies">Alperia Business Braies — 50€</option>
+            <option value="caldaro">Alperia Business Caldaro — 35€</option>
+          </select>
+
+          <div class="noteBox">
+            Compensi <b>flat one-shot</b>: non variano con la soglia.<br />
+            I contratti Alperia entrano nel <b>totale energia unificato</b>
+            (Plenitude + FW Energia + Sorgenia + Alperia) che determina la soglia comune
+            <b>1/7/18/35/60</b>.<br />
+            Prodotto ENERGIA in Multibrand: attivo con ≥ <b>1 contratto</b> · <b>1 pt</b>/contratto.
+          </div>
+        </div>
+
+        <!-- SORGENIA -->
+        <div id="cfgSorgenia" class="brand-box hidden">
+          <div class="brand-head">
+            <div style="font-weight: 900;">SORGENIA</div>
+            <span class="badge sorgenia">Energia · 1 / 7 / 18 / 35 / 60</span>
+          </div>
+
+          <label for="sorgeniaTipo">Prodotto SORGENIA</label>
+          <select id="sorgeniaTipo" class="field">
+            <option value="fissa_variabile" selected>Sorgenia Fissa &amp; Variabile (RES)</option>
+            <option value="business_low">Business &lt; 6 kW / &lt; 1000 Smc (+40€ incluso)</option>
+            <option value="business_high">Business &gt; 6 kW / &gt; 1000 Smc (+40€ incluso)</option>
+          </select>
+
+          <div class="noteBox">
+            <b>Dicembre 2026</b>: residenziale con la promo <b>85 / 95 / 100 / 110 / 115€</b>
+            applicata a tutto il mese (come nel portale gare). Business in 2 fasce con
+            <b>+40€</b> a contratto già incluso.<br />
+            Usa le <b>soglie energia unificate</b> (1/7/18/35/60) sul totale
+            Plenitude + FW Energia + Sorgenia + Alperia.<br />
+            PMI a consumo (L1–L6) non incluse nel calcolo.<br />
+            Prodotto ENERGIA in Multibrand: attivo con ≥ <b>1 contratto</b> · <b>1 pt</b>/contratto.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CALCOLO -->
+    <div class="section">
+      <h2>Calcolo contratti necessari</h2>
+
+      <div class="checkline" style="margin-bottom: 10px;">
+        <input id="useMarg" type="checkbox" />
+        <label for="useMarg" style="font-weight: 900; margin: 0;">MARGINALITÀ</label>
+        <input
+          id="margPct"
+          type="number"
+          class="field smallPct"
+          value="20"
+          min="20"
+          max="100"
+          step="5"
+          placeholder="20-100"
+        />
+        <span class="muted" style="font-weight: 800;">%</span>
+        <span class="muted">Target ricavi = costi + % scelta (20–100)</span>
+      </div>
+
+      <button class="btn" onclick="calcola()">CALCOLA</button>
+
+      <div id="output" class="resultCard hidden"></div>
+
+      <button
+        id="btnDettaglio"
+        class="btn detail hidden"
+        onclick="toggleDettaglio()"
+      >
+        🔍 Dettaglio provvigioni e punti
+      </button>
+
+      <div id="dettaglioPanel"></div>
+
+      <button id="waBtn" class="btn wa hidden" onclick="whatsapp()">
+        Invia su WhatsApp
+      </button>
+
+      <button id="pdfBtn" class="btn hidden" onclick="stampaPdf()">
+        🖨 Stampa / Salva PDF
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /****************************************************************
+     * STATO UI
+     ****************************************************************/
+    let brandAttivi = [];
+    let _bestDettaglio = null;
+    // Settembre 2026: target normalizzati per prodotto, usati anche dal pruning
+    // per preservare la diversità lungo l'asse che ci interessa (aderenza alle %).
+    let _mbTargets = {};
+
+    /****************************************************************
+     * CONFIGURAZIONE MULTIBRAND
+     ****************************************************************/
+    // ============================================================
+    // SETTEMBRE 2026 — GARA MULTIBRAND COMPLETAMENTE RISCRITTA
+    // ============================================================
+    // I punti NON dipendono più dal brand ma dal TIPO DI OFFERTA:
+    //   ENERGIA (luce/gas) 1 • MOBILE 0,5 • FISSO 1 • SKY 1
+    // Maggiorazione "3 prodotti energy attivi con ≥5 contratti":
+    //   ENERGIA 1,25 • MOBILE 0,75 • FISSO 1,25 • SKY 1,25
+    //
+    // 8 PRODOTTI in 3 CATEGORIE (attivi con ≥1 contratto):
+    //   ENERGIA (4): Acea • Fastweb Energia • Sorgenia • Alperia
+    //   TELCO   (3): Fastweb (SIM+Fisso) • HO Mobile • Tiscali (SIM+Fisso)
+    //   INTRATT (1): Sky
+    //
+    // ACCESSO: ≥4 prodotti attivi (≥3 se si produce SOLO energia).
+    // COLONNA GETTONE (energia sempre necessaria):
+    //   e1 = solo ENERGIA • e2 = ENERGIA + TELCO/SKY • e3 = ENERGIA + TELCO + SKY
+    // Dicembre 2026 — tabella a 9 soglie. Lo scaglione da 10 punti esiste solo per la
+    // colonna ENERGIA (null = scaglione non previsto: "/" nel PDF).
+    const COMPENSI_DEFAULT = {
+      multibrand: {
+        soglie: [10, 20, 30, 40, 50, 70, 90, 110, 130],
+        bonus_e1: [50, 75, 115, 180, 260, 340, 415, 525, 675],
+        bonus_e2: [null, 100, 150, 250, 350, 450, 550, 700, 900],
+        bonus_e3: [null, 150, 225, 375, 525, 675, 825, 1100, 1350],
+        e1_label: "Energia startup ott–dic",
+        // Tabella riservata ai negozi convenzionati JENIO.
+        soglie_jenio: [10, 15, 25, 40, 50, 70, 90, 110, 130],
+        bonus_e1_jenio: [60, 90, 225, 325, 400, 490, 575, 700, 800],
+        bonus_e2_jenio: [null, 120, 300, 450, 550, 650, 750, 900, 1000],
+        bonus_e3_jenio: [null, 180, 450, 600, 850, 950, 1100, 1300, 1450],
+        // Punti per TIPO DI OFFERTA. "sky" = 3P, TV e Glass (2 punti anche con la maggiorazione).
+        punti: { energia: 1, mobile: 0.5, fisso: 1, sky: 2 },
+        punti_boost: { energia: 1.25, mobile: 0.75, fisso: 1.25, sky: 2 },
+        min_prodotti: 4,
+        min_prodotti_energia: 2,
+        // "Extra energy dicembre": servono SIA Plenitude SIA Sorgenia con ≥10 contratti ciascuno.
+        boost_brands: ["plen", "sorgenia"],
+        boost_min_contratti: 10,
+        boost_label: "Extra energy dicembre",
+        note:
+          "Dicembre 2026 — 9 prodotti in 3 categorie. ENERGIA: ENI Plenitude, Fastweb Energia, Sorgenia, Alperia · TELCO: Fastweb (SIM+Fisso), HO Mobile, Sky WiFi, Fibra Plenitude · INTRATTENIMENTO: Sky 3P/TV/Glass. Tiscali fuori dalla multibrand. Punti: energia 1 · mobile 0,5 · fisso 1 · 3P/TV/Glass 2. Extra energy dicembre (Plenitude e Sorgenia ≥10 contratti ciascuno): energia 1,25 · mobile 0,75 · fisso 1,25 · 3P/TV/Glass 2. Accesso: ≥4 prodotti (≥2 se solo energia). Soglie 10/20/30/40/50/70/90/110/130 (10 solo colonna energia)."
+      }
+    };
+
+    let COMPENSI = JSON.parse(JSON.stringify(COMPENSI_DEFAULT));
+
+    /****************************************************************
+     * TABELLE COMPENSI / REGOLE BRAND
+     ****************************************************************/
+    const MINIMI = {
+      plen: 1,
+      sky: 1,
+      ho: 0,
+      tiscMob: 1,
+      tiscFix: 0,
+      alperia: 1,
+      sorgenia: 1,
+      fwMobile: 1,
+      fwFisso: 1,
+      fwEnergy: 1
+    };
+
+    // Dicembre 2026 — "group" è la categoria multibrand del prodotto:
+    //   intratt = 3P, TV e Glass (INTRATTENIMENTO, 2 punti multibrand)
+    //   telco   = Sky WiFi e WiFi Business (prodotto TELCO, punti come FISSO)
+    //   standby = pagati nella gara Sky ma fuori dalla multibrand
+    // "points" sono i punti della GARA SKY (servono per la soglia €/contratto).
+    const SKY_PRODUCTS = {
+      "3p": { points: 4, values: [130, 140, 160, 185, 215, 235], thresholds: [0, 5, 10, 15, 25, 50], name: "3P e 3P + Glass", group: "intratt" },
+      "3p_promo": { points: 4, values: [100, 110, 130, 150, 180, 200], thresholds: [0, 5, 10, 15, 25, 50], name: "3P 27,90 / 29,90€", group: "intratt" },
+      tv: { points: 2, values: [90, 100, 110, 125, 145, 150], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky TV", group: "intratt" },
+      tv1499: { points: 2, values: [50, 55, 65, 75, 85, 110], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky TV 14,99 / 15,99 / 17,99€", group: "intratt" },
+      glass_new: { points: 2, values: [90, 100, 110, 130, 145, 155], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky Glass nuovo cliente", group: "intratt" },
+      wifi: { points: 1, values: [70, 75, 75, 80, 85, 95], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky WiFi", group: "telco" },
+      wifi_business: { points: 1, values: [90, 100, 100, 120, 120, 130], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky WiFi Business", group: "telco" },
+      wifi_prova_conv: { points: 1.5, values: [105, 115, 130, 150, 175, 185], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky WiFi + Prova (conv.)", group: "standby" },
+      prova_conv: { points: 0.5, values: [60, 60, 60, 60, 60, 60], thresholds: [0, 5, 10, 15, 25, 50], name: "Prova TV (convertito)", group: "standby" },
+      skybar: { points: 4, values: [400, 400, 400, 400, 400, 400], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky Bar", group: "standby" },
+      prova_skybar: { points: 0, values: [60, 60, 60, 60, 60, 60], thresholds: [0, 5, 10, 15, 25, 50], name: "Prova Sky Bar", group: "standby" },
+      prova_skybar_conv: { points: 0, values: [300, 300, 300, 300, 300, 300], thresholds: [0, 5, 10, 15, 25, 50], name: "Prova Sky Bar convertito", group: "standby" },
+      skybus: { points: 2, values: [120, 120, 120, 120, 120, 120], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky Bus negozi e uffici (promo Smart)", group: "standby" },
+      hotel3: { points: 0.5, values: [10, 10, 10, 10, 10, 10], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky Hotel fino a 3 camere (a camera)", group: "standby" },
+      hotel4: { points: 0.5, values: [40, 40, 40, 40, 40, 40], thresholds: [0, 5, 10, 15, 25, 50], name: "Sky Hotel da 4 camere (a camera)", group: "standby" }
+    };
+
+    // Settembre 2026: soglie ENERGIA UNIFICATE (ACEA + FW Energy + Alperia): [1, 7, 18, 35, 60]
+    const ENERGY_THRESHOLDS = [1, 7, 18, 35, 60];
+
+    // Dicembre 2026 — ENI PLENITUDE sostituisce ACEA (energia).
+    // Residenziale a soglie (soglia energia unificata); business a compenso FISSO per
+    // fascia di potenza/consumo, indipendente dalla soglia (conta comunque nel totale energia).
+    const PLEN_TABLE = {
+      fv: {
+        thresholds: ENERGY_THRESHOLDS,
+        values: [60, 70, 75, 85, 90],
+        name: "Fissa & Variabile (RES)"
+      },
+      fv_pannello: {
+        thresholds: ENERGY_THRESHOLDS,
+        values: [65, 75, 80, 90, 95],
+        name: "Fissa & Variabile + Pannello (RES)"
+      },
+      bus_luce3:     { flat: 60,  name: "Business Luce 0–3 kW" },
+      bus_luce6:     { flat: 100, name: "Business Luce 3,1–6 kW" },
+      bus_luce10:    { flat: 120, name: "Business Luce 6,1–10 kW" },
+      bus_luce15:    { flat: 135, name: "Business Luce 10,1–15 kW" },
+      bus_luce_over: { flat: 160, name: "Business Luce oltre 15 kW" },
+      bus_gas100:    { flat: 35,  name: "Business Gas 0–100 Smc" },
+      bus_gas400:    { flat: 45,  name: "Business Gas 101–400 Smc" },
+      bus_gas800:    { flat: 63,  name: "Business Gas 401–800 Smc" },
+      bus_gas1700:   { flat: 74,  name: "Business Gas 801–1700 Smc" },
+      bus_gas5000:   { flat: 108, name: "Business Gas 1701–5000 Smc" },
+      bus_gas_over:  { flat: 180, name: "Business Gas oltre 5000 Smc" }
+    };
+
+    // Dicembre 2026 — NUOVO PRODOTTO: Fibra Plenitude in convergenza (TELCO).
+    // Gara fissi SEPARATA da Fastweb, a soglie sul numero di fibre Plenitude:
+    // base (sotto 2) / 2 / 4 / 7 / 10.
+    const PLEN_FIBRA = {
+      thresholds: [0, 2, 4, 7, 10],
+      values: [40, 50, 60, 70, 90],
+      name: "Fibra Plenitude in convergenza"
+    };
+
+    // Settembre 2026 — NUOVO BRAND: ALPERIA (energia)
+    // Compensi FLAT (one-shot). Contribuiscono alle soglie energia unificate ma i loro
+    // compensi non variano con la soglia (sono gettoni one-shot fissi).
+    const ALPERIA_TABLE = {
+      premium:        { flat: 70, name: "Alperia Premium (RES)" },
+      prime:          { flat: 50, name: "Alperia Prime (RES)" },
+      clear_pro:      { flat: 50, name: "Alperia Clear e Pro (RES)" },
+      standard_pure:  { flat: 37, name: "Alperia Standard e Pure (RES)" },
+      start:          { flat: 25, name: "Alperia Start (RES)" },
+      digital_safety: { flat: 18, name: "Alperia Digital / Safety / T.Tempo (RES)" },
+      neves:          { flat: 70, name: "Alperia Business Neves" },
+      braies:         { flat: 50, name: "Alperia Business Braies" },
+      caldaro:        { flat: 35, name: "Alperia Business Caldaro" }
+    };
+
+    // Settembre 2026 — NUOVO BRAND: SORGENIA (energia)
+    // Contribuisce alle soglie energia unificate (1/7/18/35/60) e usa il tier unificato.
+    // Dicembre 2026: residenziale con la promo "dal 1 al 14 dicembre" applicata a tutto il
+    // mese (come nel portale gare). Business diviso in 2 fasce, con +40€ a contratto già
+    // incluso nei valori. Il malus bollettino non si applica: a dicembre i contratti con
+    // bollettino non sono attivabili.
+    const SORGENIA_BUS_EXTRA = 40;
+    const SORGENIA_TABLE = {
+      fissa_variabile: {
+        thresholds: ENERGY_THRESHOLDS,
+        values: [85, 95, 100, 110, 115],
+        name: "Sorgenia Fissa & Variabile (RES)"
+      },
+      business_low: {
+        thresholds: ENERGY_THRESHOLDS,
+        values: [60, 65, 70, 75, 80].map((v) => v + SORGENIA_BUS_EXTRA),
+        name: "Sorgenia Business < 6 kW / < 1000 Smc"
+      },
+      business_high: {
+        thresholds: ENERGY_THRESHOLDS,
+        values: [90, 100, 110, 120, 130].map((v) => v + SORGENIA_BUS_EXTRA),
+        name: "Sorgenia Business > 6 kW / > 1000 Smc"
+      }
+    };
+
+    // Settembre 2026 — NUOVE SOGLIE SIM in PUNTI: 3 / 10 / 20 / 30
+    // (FW SIM × 1 + HO SIM × 0,5). Sotto i 3 punti si applica il base contrattuale.
+    // t20 e t30 = "DEALER ENERGY": richiedono ≥2 contratti FW Energia, altrimenti
+    // il compenso scala a t10 (vedi applyDealerEnergyCap).
+    const SIM_THRESHOLDS = [3, 10, 20, 30];
+
+    // Settembre 2026: sotto i 3 punti il compenso è il base contrattuale (5€ a SIM)
+    const FW_MOBILE_BASE_PAY = 5;
+    const DEALER_ENERGY_MIN_CONTRACTS = 2;
+
+    const HO_TABLES = {
+      auto: {
+        gt6:        { thresholds: SIM_THRESHOLDS, values: [20, 25, 29, 32] },
+        lt6MainMpd: { thresholds: SIM_THRESHOLDS, values: [18, 20, 23, 25] }
+      },
+      pura: {
+        gt6:        { thresholds: SIM_THRESHOLDS, values: [10, 15, 19, 22] },
+        lt6MainMpd: { thresholds: SIM_THRESHOLDS, values: [8, 10, 13, 15] }
+      }
+    };
+
+    // Settembre 2026 — compensi RESIDENZIALI aumentati
+    // Dicembre 2026: il piano 14,95 non è più nella tabella di gara.
+    const FW_MOBILE_AUTO = {
+      "9.95":  { thresholds: SIM_THRESHOLDS, values: [20, 33, 43, 49] },
+      "11.95": { thresholds: SIM_THRESHOLDS, values: [24, 38, 45, 56] },
+      "19.95": { thresholds: SIM_THRESHOLDS, values: [30, 55, 68, 76] }
+    };
+
+    // Dicembre 2026 — residenziali: soglie 2 / 4 / 8 / 15 / 20; sotto i 2 fissi si applica
+    // il compenso base contrattuale (55 / 70 / 100). Business: base / da 2.
+    // Fissi residenziali e business fanno gara unica (conteggio insieme).
+    const FW_FISSO = {
+      casa_start: {
+        thresholds: [0, 2, 4, 8, 15, 20],
+        values: [55, 70, 80, 90, 100, 120],
+        name: "Casa Start / FWA"
+      },
+      casa_pro: {
+        thresholds: [0, 2, 4, 8, 15, 20],
+        values: [70, 80, 90, 100, 110, 130],
+        name: "Casa Pro"
+      },
+      casa_ultra: {
+        thresholds: [0, 2, 4, 8, 15, 20],
+        values: [100, 105, 110, 120, 130, 150],
+        name: "Casa Ultra"
+      },
+      business_light: { thresholds: [0, 2], values: [100, 140], name: "Business Light" },
+      business:       { thresholds: [0, 2], values: [150, 190], name: "Business" },
+      business_pro:   { thresholds: [0, 2], values: [170, 220], name: "Business+ / Pro" },
+      web:            { thresholds: [0, 2], values: [150, 220], name: "WEB" },
+      small_2:        { thresholds: [0, 2], values: [200, 250], name: "Small 2 linee" }
+    };
+
+    // Settembre 2026: soglie ENERGIA UNIFICATE [1, 7, 18, 35, 60] con ACEA + Alperia.
+    // Rimosse le offerte DUAL. Gas FLEX residenziale interpretato a scaglioni (60/60/65/75/75).
+    // Dicembre 2026 — soglie energia unificate 1/7/18/35/60 (Plenitude + FW + Sorgenia + Alperia).
+    // Luce FLAT 75→105, Luce FIX 50→80, nuovo Gas FLAT (stagionale / non stagionale),
+    // Gas FLEX residenziale su celle unite (55 / 60 / 70).
+    const FW_ENERGY = {
+      lfm:           { thresholds: ENERGY_THRESHOLDS, values: [75, 80, 85, 95, 105],   name: "LUCE FLAT (pacchetti)" },
+      flex:          { thresholds: ENERGY_THRESHOLDS, values: [60, 70, 75, 85, 90],    name: "LUCE FLEX" },
+      fix:           { thresholds: ENERGY_THRESHOLDS, values: [50, 60, 70, 75, 80],    name: "LUCE FIX" },
+      business:      { thresholds: ENERGY_THRESHOLDS, values: [100, 105, 110, 115, 125], name: "LUCE BUSINESS (FLEX & FIX)" },
+      gas_flat_stag: { thresholds: ENERGY_THRESHOLDS, values: [85, 90, 97, 105, 115],  name: "GAS FLAT Stagionale" },
+      gas_flat_non:  { thresholds: ENERGY_THRESHOLDS, values: [85, 90, 97, 105, 115],  name: "GAS FLAT Non stagionale" },
+      gas_flex:      { thresholds: ENERGY_THRESHOLDS, values: [55, 55, 60, 70, 70],    name: "GAS FLEX residenziale" },
+      gas_flex_bus:  { thresholds: ENERGY_THRESHOLDS, values: [60, 70, 80, 90, 90],    name: "GAS FLEX Business" }
+    };
+
+    const TISC_MOBILE = {
+      mobile_150_5g: {
+        thresholds: [1, 5, 10, 20],
+        values: [16, 18, 20, 22],
+        name: "Mobile 150 5G"
+      },
+      mobile_200: {
+        thresholds: [1, 5, 10, 20],
+        values: [14, 16, 18, 20],
+        name: "Mobile 200"
+      },
+      mobile_250_5g: {
+        thresholds: [1, 5, 10, 20],
+        values: [22, 24, 26, 30],
+        name: "Mobile 250 5G"
+      },
+      mobile_350_5g: {
+        thresholds: [1, 5, 10, 20],
+        values: [30, 33, 36, 40],
+        name: "Mobile 350 5G"
+      },
+      smart_100_affari: {
+        thresholds: [1, 5, 10, 20],
+        values: [28, 30, 33, 36],
+        name: "Smart 100 Affari"
+      },
+      smart_250_affari: {
+        thresholds: [1, 5, 10, 20],
+        values: [32, 35, 38, 41],
+        name: "Smart 250 Affari"
+      },
+      smart_unlimited_affari: {
+        thresholds: [1, 5, 10, 20],
+        values: [50, 55, 60, 65],
+        name: "Smart Unlimited Affari"
+      },
+      mobile_300_pro_5g: {
+        thresholds: [1, 5, 10, 20],
+        values: [22, 24, 26, 30],
+        name: "Mobile 300 Pro 5G"
+      },
+      business_mobile_500_pro_5g: {
+        thresholds: [1, 5, 10, 20],
+        values: [31, 34, 37, 40],
+        name: "Business Mobile 500 Pro 5G"
+      },
+      smart_connect: {
+        thresholds: [1],
+        values: [6],
+        name: "Smart Connect"
+      }
+    };
+
+    const TISC_FIXED = {
+      res_fibra: {
+        flat: 70,
+        name: "Residenziale Fibra",
+        mbPointsPer: 0.5
+      },
+      res_fwa: {
+        flat: 55,
+        name: "Residenziale FWA",
+        mbPointsPer: 0.5
+      },
+      business_power: {
+        thresholds: [1, 3, 5],
+        values: [70, 80, 90],
+        name: "Business Power / Ultrainternet Fibra",
+        mbPointsPer: 0.5
+      },
+      affari_2_linee: {
+        thresholds: [1, 3, 5],
+        values: [75, 85, 95],
+        name: "Ultrainternet Affari 2 linee",
+        mbPointsPer: 0.5
+      },
+      affari_premium: {
+        thresholds: [1, 3, 5],
+        values: [80, 95, 105],
+        name: "Ultrainternet Affari Premium",
+        mbPointsPer: 0.5
+      },
+      affari_premium_2: {
+        thresholds: [1, 3, 5],
+        values: [100, 115, 130],
+        name: "Ultrainternet Affari Premium 2 linee",
+        mbPointsPer: 0.5
+      },
+      business_5g_fwa: {
+        thresholds: [1, 3, 5],
+        values: [65, 75, 85],
+        name: "Business 5G FWA",
+        mbPointsPer: 0.5
+      }
+    };
+
+    /****************************************************************
+     * FUNZIONI UI
+     ****************************************************************/
+    function refreshConfigVisibility() {
+      const show = (id, on) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle("hidden", !on);
+      };
+
+      show("cfgPlen", brandAttivi.includes("plen"));
+      show("cfgPlenFibra", brandAttivi.includes("plenfibra"));
+      show("cfgSky", brandAttivi.includes("sky"));
+      show("cfgFastweb", brandAttivi.includes("fastweb"));
+      show("cfgHo", brandAttivi.includes("ho"));
+      show("cfgTiscali", brandAttivi.includes("tiscali"));
+      show("cfgAlperia", brandAttivi.includes("alperia"));
+      show("cfgSorgenia", brandAttivi.includes("sorgenia"));
+    }
+
+    function initBrandEvents() {
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const brand = chip.dataset.brand;
+
+          if (brandAttivi.includes(brand)) {
+            brandAttivi = brandAttivi.filter((b) => b !== brand);
+            chip.classList.remove("active");
+          } else {
+            brandAttivi.push(brand);
+            chip.classList.add("active");
+          }
+
+          refreshConfigVisibility();
+          renderPercentualiInputs();
+        });
+      });
+    }
+
+    function initCompensi() {
+      const area = document.getElementById("jsonCompensi");
+      if (area) area.value = JSON.stringify(COMPENSI, null, 2);
+    }
+
+    function toggleCompensi() {
+      const panel = document.getElementById("compensiPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    function salvaCompensi() {
+      try {
+        COMPENSI = JSON.parse(document.getElementById("jsonCompensi").value);
+        alert("✔️ Compensi aggiornati correttamente!");
+      } catch (e) {
+        alert("❌ Errore nel JSON. Controlla la sintassi.");
+      }
+    }
+
+    function calcolaTotaleCosti() {
+      const aff = Number(document.getElementById("affitto").value || 0);
+      const per = Number(document.getElementById("personale").value || 0);
+      const ute = Number(document.getElementById("utenze").value || 0);
+      const alt = Number(document.getElementById("altro").value || 0);
+
+      const totale = aff + per + ute + alt;
+      document.getElementById("totCosti").innerText = "Totale: €" + totale;
+      return totale;
+    }
+
+    function initCostEvents() {
+      ["affitto", "personale", "utenze", "altro"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", calcolaTotaleCosti);
+      });
+    }
+
+    /****************************************************************
+     * PERCENTUALI PERSONALIZZATE
+     ****************************************************************/
+    const BRAND_PERCENT_CONFIG = {
+      plen: { label: "ENI PLENITUDE (Energia)", colorClass: "plen", default: 20 },
+      plenfibra: { label: "FIBRA PLENITUDE (Telco)", colorClass: "plen", default: 5 },
+      sky: { label: "SKY", colorClass: "sky", default: 15 },
+      fwsim: { label: "FASTWEB SIM (Mobile)", colorClass: "fastweb", default: 10 },
+      fwfisso: { label: "FASTWEB Fisso", colorClass: "fastweb", default: 5 },
+      fwenergy: { label: "FASTWEB Energia", colorClass: "fastweb", default: 10 },
+      ho: { label: "HO Mobile", colorClass: "ho", default: 10 },
+      tiscsim: { label: "TISCALI SIM (Mobile)", colorClass: "tiscali", default: 10 },
+      tiscfisso: { label: "TISCALI Fisso", colorClass: "tiscali", default: 5 },
+      alperia: { label: "ALPERIA (Energia)", colorClass: "alperia", default: 8 },
+      sorgenia: { label: "SORGENIA (Energia)", colorClass: "sorgenia", default: 8 }
+    };
+
+    function getVirtualBrands() {
+      const out = [];
+      for (const b of brandAttivi) {
+        if (b === "fastweb") {
+          out.push("fwsim");
+          out.push("fwfisso");
+          out.push("fwenergy");
+        } else if (b === "tiscali") {
+          out.push("tiscsim");
+          out.push("tiscfisso");
+        } else {
+          out.push(b);
+        }
+      }
+      return out;
+    }
+
+    function renderPercentualiInputs() {
+      const box = document.getElementById("percentualiBox");
+      if (!box) return;
+
+      if (brandAttivi.length === 0) {
+        box.innerHTML = `<div class="muted">Seleziona almeno un prodotto per configurare le percentuali.</div>`;
+        updatePercentualiSomma();
+        return;
+      }
+
+      const virtualBrands = getVirtualBrands();
+
+      box.innerHTML = virtualBrands
+        .map((brand) => {
+          const cfg = BRAND_PERCENT_CONFIG[brand];
+          const inputId = `pct_${brand}`;
+          const existing = document.getElementById(inputId);
+          const value = existing ? existing.value : cfg.default;
+
+          return `
+            <div class="percentRow">
+              <div>
+                <label for="${inputId}">${cfg.label}</label>
+                <div class="muted">Percentuale obiettivo per questo brand</div>
+              </div>
+              <div>
+                <input
+                  id="${inputId}"
+                  type="number"
+                  class="field"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="${value}"
+                />
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      virtualBrands.forEach((brand) => {
+        const input = document.getElementById(`pct_${brand}`);
+        if (input) {
+          input.addEventListener("input", updatePercentualiSomma);
+        }
+      });
+
+      updatePercentualiSomma();
+    }
+
+    function updatePercentualiSomma() {
+      const el = document.getElementById("percentualiSomma");
+      if (!el) return;
+
+      const virtualBrands = getVirtualBrands();
+      const sum = virtualBrands.reduce((acc, brand) => {
+        return acc + Number(document.getElementById(`pct_${brand}`)?.value || 0);
+      }, 0);
+
+      el.textContent = `Totale percentuali: ${sum}%`;
+
+      el.classList.remove("ok", "warn");
+      if (sum === 100) {
+        el.classList.add("ok");
+      } else {
+        el.classList.add("warn");
+      }
+    }
+
+    function getBrandTargetPercents() {
+      const virtualBrands = getVirtualBrands();
+      const raw = {};
+      for (const brand of virtualBrands) {
+        // Legge anche stringhe vuote come 0 (così l'utente può lasciare il campo a 0).
+        const el = document.getElementById(`pct_${brand}`);
+        const v = el ? Number(el.value) : 0;
+        raw[brand] = Math.max(0, Number.isFinite(v) ? v : 0);
+      }
+
+      const sum = Object.values(raw).reduce((a, b) => a + b, 0);
+
+      // Se l'utente mette 0 su tutto, NON forziamo una distribuzione equa:
+      // rispettiamo l'input (target 0 per ogni brand → nessun vincolo di distribuzione).
+      if (sum <= 0) {
+        const zeros = {};
+        virtualBrands.forEach((b) => (zeros[b] = 0));
+        return { raw, normalized: zeros, sum };
+      }
+
+      const normalized = {};
+      for (const k in raw) normalized[k] = raw[k] / sum;
+
+      return { raw, normalized, sum };
+    }
+
+    /****************************************************************
+     * UTILITIES
+     ****************************************************************/
+    function pickTierValue(n, thresholds, values) {
+      let v = 0;
+      for (let i = 0; i < thresholds.length; i++) {
+        if (n >= thresholds[i]) v = values[i];
+      }
+      return v;
+    }
+
+    function paretoMinRevMaxPoints(list) {
+      const sorted = list.slice().sort((a, b) => (a.rev - b.rev) || (b.punti - a.punti));
+      const out = [];
+      let bestP = -Infinity;
+
+      for (const x of sorted) {
+        if (x.punti > bestP + 1e-9) {
+          out.push(x);
+          bestP = x.punti;
+        }
+      }
+
+      return out;
+    }
+
+    function getCfg() {
+      return {
+        plenTipo: document.getElementById("plenTipo")?.value || "fv",
+        plenBollettino: !!document.getElementById("plenBollettino")?.checked,
+        plenCartacea: !!document.getElementById("plenCartacea")?.checked,
+        skyTipo: document.getElementById("skyTipo")?.value || "3p",
+        fwMobilePiano: document.getElementById("fwMobilePiano")?.value || "9.95",
+        fwFissoTipo: document.getElementById("fwFissoTipo")?.value || "casa_start",
+        fwEnergyTipo: document.getElementById("fwEnergyTipo")?.value || "lfm",
+        hoMode: document.getElementById("hoMode")?.value || "auto",
+        hoTier: document.getElementById("hoTier")?.value || "lt6MainMpd",
+        tiscMobileTipo: document.getElementById("tiscMobileTipo")?.value || "mobile_200",
+        tiscFissoTipo: document.getElementById("tiscFissoTipo")?.value || "res_fibra",
+        alperiaTipo: document.getElementById("alperiaTipo")?.value || "premium",
+        sorgeniaTipo: document.getElementById("sorgeniaTipo")?.value || "fissa_variabile"
+      };
+    }
+
+    /****************************************************************
+     * FUNZIONI DI RICAVO
+     ****************************************************************/
+    function skyUnitValue(n, type) {
+      if (n <= 0) return 0;
+      const row = SKY_PRODUCTS[type] || SKY_PRODUCTS["3p"];
+      const totalPoints = n * row.points;
+      return pickTierValue(totalPoints, row.thresholds, row.values);
+    }
+
+    function revenueSky(n, type) {
+      if (n <= 0) return 0;
+
+      // Bonus extra Aprile (+10€ su 3P/3P promo con n>=4) rimosso a Maggio 2026
+      const unit = skyUnitValue(n, type);
+
+      return n * unit;
+    }
+
+    // Dicembre 2026 — malus ENI Plenitude a contratto:
+    //   bollettino postale −20€ · firma cartacea oltre il 20% della produzione −30€
+    function plenMinus(cfg) {
+      return (cfg.plenBollettino ? 20 : 0) + (cfg.plenCartacea ? 30 : 0);
+    }
+
+    // La soglia Plenitude è quella del TOTALE ENERGIA UNIFICATO
+    // (Plenitude + FW Energy + Sorgenia + Alperia). Il business è a compenso fisso.
+    // "bollettino" è mantenuto per compatibilità: il malus reale arriva da plenMinus(getCfg()).
+    function plenUnitValue(n, tipo, bollettino, totalEnergy) {
+      if (n <= 0) return 0;
+
+      const row = PLEN_TABLE[tipo] || PLEN_TABLE.fv;
+      const tierN = (totalEnergy != null) ? totalEnergy : n;
+      const v = row.flat != null ? row.flat : pickTierValue(tierN, row.thresholds, row.values);
+
+      return Math.max(0, v - plenMinus(getCfg()));
+    }
+
+    // Dicembre 2026 — Fibra Plenitude in convergenza: soglie sul proprio numero di fibre
+    // (gara fissi separata da Fastweb). Sotto le 2 fibre vale il compenso base (40€).
+    function plenFibraUnitValue(n) {
+      if (n <= 0) return 0;
+      return pickTierValue(n, PLEN_FIBRA.thresholds, PLEN_FIBRA.values);
+    }
+
+    function revenuePlenFibra(n) {
+      return n * plenFibraUnitValue(n);
+    }
+
+    function revenuePlen(n, tipo, bollettino, totalEnergy) {
+      return n * plenUnitValue(n, tipo, bollettino, totalEnergy);
+    }
+
+    // Settembre 2026: NUOVO BRAND — Alperia. Compensi FLAT (one-shot).
+    function alperiaUnitValue(tipo) {
+      const row = ALPERIA_TABLE[tipo] || ALPERIA_TABLE.premium;
+      return row.flat || 0;
+    }
+
+    function revenueAlperia(n, tipo) {
+      if (n <= 0) return 0;
+      return n * alperiaUnitValue(tipo);
+    }
+
+    // Settembre 2026: i punti sono per TIPO OFFERTA (vedi getMBPointsTable).
+    // I contratti energia (Acea/FW Energy/Sorgenia/Alperia) valgono tutti "energia".
+
+    // Settembre 2026: tier SIM determinato dai PUNTI complessivi
+    // (FW SIM × 1 + HO SIM × 0,5). Soglie: 3 / 10 / 20 / 30 punti.
+    function combinedFwHoPunti(fmCount, hoCount) {
+      return (Number(fmCount) || 0) * 1 + (Number(hoCount) || 0) * 0.5;
+    }
+
+    // Settembre 2026: indice tier SIM (-1 = sotto soglia 3 → base contrattuale)
+    function simTierIdx(punti, fwEnergyCount) {
+      let idx = -1;
+      if (punti >= 30) idx = 3;
+      else if (punti >= 20) idx = 2;
+      else if (punti >= 10) idx = 1;
+      else if (punti >= 3) idx = 0;
+      // DEALER ENERGY: t20/t30 richiedono ≥2 contratti FW Energia, altrimenti scalano a t10
+      const isDealerEnergy = (Number(fwEnergyCount) || 0) >= DEALER_ENERGY_MIN_CONTRACTS;
+      if (!isDealerEnergy && idx >= 2) idx = 1;
+      return idx;
+    }
+
+    function hoUnitValue(fmCount, hoCount, mode, tier, fwEnergyCount) {
+      if ((Number(hoCount) || 0) <= 0) return 0;
+      const row = (HO_TABLES[mode] || HO_TABLES.auto)[tier] || HO_TABLES.auto.lt6MainMpd;
+      const punti = combinedFwHoPunti(fmCount, hoCount);
+      const idx = simTierIdx(punti, fwEnergyCount);
+      // Settembre 2026: sotto 3 punti → base contrattuale (5€ a SIM)
+      return idx < 0 ? FW_MOBILE_BASE_PAY : (row.values[idx] || 0);
+    }
+
+    function revenueHo(fmCount, hoCount, mode, tier, fwEnergyCount) {
+      const n = Number(hoCount) || 0;
+      return n * hoUnitValue(fmCount, hoCount, mode, tier, fwEnergyCount);
+    }
+
+    function fwMobileUnitValue(fmCount, hoCount, piano, fwEnergyCount) {
+      if ((Number(fmCount) || 0) <= 0) return 0;
+      const row = FW_MOBILE_AUTO[piano] || FW_MOBILE_AUTO["9.95"];
+      // Settembre 2026: tier in PUNTI (FW × 1 + HO × 0,5). Protect +15€/SIM NON incluso.
+      const punti = combinedFwHoPunti(fmCount, hoCount);
+      const idx = simTierIdx(punti, fwEnergyCount);
+      // Settembre 2026: sotto 3 punti → base contrattuale (5€ a SIM)
+      return idx < 0 ? FW_MOBILE_BASE_PAY : (row.values[idx] || 0);
+    }
+
+    function revenueFastwebMobile(fmCount, hoCount, piano, fwEnergyCount) {
+      const n = Number(fmCount) || 0;
+      return n * fwMobileUnitValue(fmCount, hoCount, piano, fwEnergyCount);
+    }
+
+    // Settembre 2026: NUOVO BRAND — Sorgenia (energia, tier unificato)
+    function sorgeniaUnitValue(n, tipo, totalEnergy) {
+      if (n <= 0) return 0;
+      const row = SORGENIA_TABLE[tipo] || SORGENIA_TABLE.fissa_variabile;
+      const tierN = (totalEnergy != null) ? totalEnergy : n;
+      return pickTierValue(tierN, row.thresholds, row.values);
+    }
+
+    function revenueSorgenia(n, tipo, totalEnergy) {
+      return n * sorgeniaUnitValue(n, tipo, totalEnergy);
+    }
+
+    function fwFissoUnitValue(n, tipo) {
+      if (n <= 0) return 0;
+      const row = FW_FISSO[tipo] || FW_FISSO.casa_start;
+      return pickTierValue(n, row.thresholds, row.values);
+    }
+
+    function revenueFastwebFisso(n, tipo) {
+      return n * fwFissoUnitValue(n, tipo);
+    }
+
+    // Settembre 2026: la soglia FW Energy è determinata dal TOTALE ENERGIA UNIFICATO
+    // (ACEA + FW Energy + Alperia). Il parametro "totalEnergy" (opzionale) sostituisce
+    // il tier basato solo su fe.
+    function fwEnergyUnitValue(n, tipo, totalEnergy) {
+      if (n <= 0) return 0;
+      const row = FW_ENERGY[tipo] || FW_ENERGY.lfm;
+      const tierN = (totalEnergy != null) ? totalEnergy : n;
+      return pickTierValue(tierN, row.thresholds, row.values);
+    }
+
+    function revenueFastwebEnergy(n, tipo, totalEnergy) {
+      return n * fwEnergyUnitValue(n, tipo, totalEnergy);
+    }
+
+    function tiscMobileUnitValue(n, tipo) {
+      if (n <= 0) return 0;
+      const row = TISC_MOBILE[tipo] || TISC_MOBILE.mobile_200;
+      return pickTierValue(n, row.thresholds, row.values);
+    }
+
+    function revenueTiscMobile(n, tipo) {
+      return n * tiscMobileUnitValue(n, tipo);
+    }
+
+    function tiscFixedUnitValue(n, tipo) {
+      if (n <= 0) return 0;
+      const row = TISC_FIXED[tipo] || TISC_FIXED.res_fibra;
+      return row.flat != null ? row.flat : pickTierValue(n, row.thresholds, row.values);
+    }
+
+    function revenueTiscFixed(n, tipo) {
+      return n * tiscFixedUnitValue(n, tipo);
+    }
+
+    /****************************************************************
+     * FUNZIONI PUNTI
+     ****************************************************************/
+    // ============================================================
+    // SETTEMBRE 2026 — PUNTI MULTIBRAND PER TIPO DI OFFERTA
+    // ============================================================
+    // ENERGIA (luce/gas) 1 · MOBILE 0,5 · FISSO 1 · SKY 1
+    // Con maggiorazione: ENERGIA 1,25 · MOBILE 0,75 · FISSO 1,25 · SKY 1,25
+    function getMBPointsTable(boostActive) {
+      const mb = COMPENSI.multibrand;
+      return boostActive
+        ? (mb.punti_boost || { energia: 1.25, mobile: 0.75, fisso: 1.25, sky: 1.25 })
+        : (mb.punti || { energia: 1, mobile: 0.5, fisso: 1, sky: 1 });
+    }
+
+    // Dicembre 2026 ("Extra energy dicembre"): maggiorazione solo se si produce SIA con
+    // Plenitude SIA con Sorgenia (energia), con almeno 10 contratti ciascuno.
+    function isMBBoostActive(qtyPlen, qtyFwEnergy, qtySorgenia, qtyAlperia) {
+      const mb = COMPENSI.multibrand;
+      const minC = mb.boost_min_contratti || 10;
+      const q = { plen: qtyPlen || 0, fwenergy: qtyFwEnergy || 0,
+                  sorgenia: qtySorgenia || 0, alperia: qtyAlperia || 0 };
+      const brands = mb.boost_brands || ["plen", "sorgenia"];
+      return brands.every((b) => (q[b] || 0) >= minC);
+    }
+
+    // Dicembre 2026: categoria multibrand del prodotto Sky selezionato.
+    function skyGroup(type) {
+      return (SKY_PRODUCTS[type] || SKY_PRODUCTS["3p"]).group || "standby";
+    }
+
+    // Punti multibrand BASE di n contratti Sky (senza maggiorazione).
+    // 3P/TV/Glass = 2 · WiFi = come un fisso (1) · stand-by = 0.
+    function puntiSkyMB(n, type) {
+      const g = skyGroup(type);
+      const pt = COMPENSI.multibrand.punti || {};
+      if (g === "intratt") return n * (pt.sky || 2);
+      if (g === "telco") return n * (pt.fisso || 1);
+      return 0;
+    }
+
+    // Punti multibrand Sky di una soluzione (per gli output): 3P/TV/Glass a 2 punti,
+    // WiFi come un fisso (maggiorato se c'è l'Extra energy), stand-by a 0.
+    function skyPuntiSoluzione(best) {
+      const pt = getMBPointsTable(!!best.boostActive);
+      return (best.skyIntratt || 0) * pt.sky + (best.skyTelco || 0) * pt.fisso;
+    }
+
+    function skyCategoriaLabel(type) {
+      const g = skyGroup(type);
+      return g === "intratt" ? "Intrattenimento" : g === "telco" ? "Telco (Sky WiFi)" : "fuori multibrand";
+    }
+
+    /****************************************************************
+     * MULTIBRAND
+     ****************************************************************/
+    // Settembre 2026: i negozi JENIO usano soglie e gettoni propri.
+    function isJenio() {
+      return !!document.getElementById("shopJenio")?.checked;
+    }
+
+    function getMBSoglie(jenio) {
+      const mb = COMPENSI.multibrand;
+      return (jenio ? mb.soglie_jenio : mb.soglie) || mb.soglie || [];
+    }
+
+    function getMBColumn(colonna, jenio) {
+      const mb = COMPENSI.multibrand;
+      const k = "bonus_" + colonna;
+      return (jenio ? (mb[k + "_jenio"] || mb[k]) : mb[k]) || [];
+    }
+
+    // Dicembre 2026: lo scaglione deve esistere per la colonna (null = non previsto).
+    function getMBLevel(puntiTot, jenio, colonna) {
+      const soglie = getMBSoglie(jenio);
+      const col = colonna ? getMBColumn(colonna, jenio) : null;
+      let idx = -1;
+
+      for (let i = 0; i < soglie.length; i++) {
+        if (col && typeof col[i] !== "number") continue;
+        if (puntiTot >= soglie[i]) idx = i;
+      }
+
+      return idx;
+    }
+
+    // Punti minimi per prendere un gettone nella colonna indicata.
+    function getMBMinPoints(jenio, colonna) {
+      const soglie = getMBSoglie(jenio);
+      const col = getMBColumn(colonna, jenio);
+      for (let i = 0; i < soglie.length; i++) if (typeof col[i] === "number") return soglie[i];
+      return soglie[0] || 0;
+    }
+
+    // Settembre 2026: il gettone dipende dalla COLONNA (e1/e2/e3), non più dal n. brand.
+    //   e1 = solo ENERGIA · e2 = ENERGIA + TELCO/SKY · e3 = ENERGIA + TELCO + SKY
+    function bonusMultibrand(puntiTot, colonna, jenio) {
+      const level = colonna ? getMBLevel(puntiTot, jenio, colonna) : -1;
+      if (level < 0 || !colonna) {
+        return { base: 0, skyExtra: 0, total: 0, level: -1, colonna: colonna || null };
+      }
+
+      const base = getMBColumn(colonna, jenio)[level] || 0;
+
+      return { base, skyExtra: 0, total: base, level, colonna, jenio: !!jenio };
+    }
+
+    /****************************************************************
+     * DISTRIBUZIONE PERSONALIZZATA PER BRAND
+     ****************************************************************/
+    function computeBrandStats(candidate, flags) {
+      const stats = {
+        plen: flags.hasPlen ? (candidate.plen || 0) : 0,
+        plenfibra: flags.hasPlenFibra ? (candidate.pfib || 0) : 0,
+        sky: flags.hasSky ? (candidate.sky || 0) : 0,
+        fwsim: flags.hasFw ? (candidate.fm || 0) : 0,
+        fwfisso: flags.hasFw ? (candidate.ff || 0) : 0,
+        fwenergy: flags.hasFw ? (candidate.fe || 0) : 0,
+        ho: flags.hasHo ? (candidate.ho || 0) : 0,
+        tiscsim: flags.hasTisc ? (candidate.tmob || 0) : 0,
+        tiscfisso: flags.hasTisc ? (candidate.tfix || 0) : 0,
+        alperia: flags.hasAlperia ? (candidate.alperia || 0) : 0,
+        sorgenia: flags.hasSorgenia ? (candidate.sorgenia || 0) : 0
+      };
+
+      const total = Object.values(stats).reduce((a, b) => a + b, 0);
+      const shares = {};
+
+      for (const k in stats) {
+        shares[k] = total ? stats[k] / total : 0;
+      }
+
+      return { stats, shares, total };
+    }
+
+    function computePreference(candidate, targetRev, flags, targetBrandPercents) {
+      const overshoot = candidate.totRev - targetRev;
+      const overshootNorm = overshoot / Math.max(1, targetRev);
+
+      const { stats, shares, total } = computeBrandStats(candidate, flags);
+
+      let dist = 0;
+      let shortfall = 0;
+
+      const virtualBrands = getVirtualBrands();
+      for (const brand of virtualBrands) {
+        const tgt = targetBrandPercents[brand] || 0;
+        const act = shares[brand] || 0;
+        dist += Math.abs(act - tgt);
+
+        let minWanted = 0;
+        if (total > 0 && tgt > 0) {
+          if (total < 12) {
+            minWanted = 1;
+          } else {
+            minWanted = Math.max(1, Math.round(total * tgt * 0.4));
+          }
+        }
+
+        const actUnits = stats[brand] || 0;
+        if (actUnits < minWanted) {
+          shortfall += (minWanted - actUnits) / Math.max(1, minWanted);
+        }
+      }
+
+      // Settembre 2026 — il vincolo "totRev >= targetRev" è già hard, quindi l'overshoot
+      // è secondario: il peso principale va sull'aderenza alle percentuali richieste.
+      const objective =
+        overshootNorm * 1.0 +
+        dist * 6.0 +
+        shortfall * 2.5 +
+        (candidate.totContratti || 0) / 600;
+
+      return {
+        objective,
+        overshootNorm,
+        dist,
+        shortfall,
+        brandStats: stats,
+        brandShares: shares,
+        brandTotal: total
+      };
+    }
+
+    /****************************************************************
+     * PRUNING STATI
+     ****************************************************************/
+    function pruneFwStates(states) {
+      const buckets = new Map();
+
+      const T = _mbTargets;
+      for (const st of states) {
+        const sum = st.fm + st.ff + st.fe;
+        // Settembre 2026: bucket rispetto ai target di fwsim / fwfisso / fwenergy
+        const k1 = tgtBucket(st.fe, sum, T.fwenergy);
+        const k2 = tgtBucket(st.ff, sum, T.fwfisso);
+        const k3 = tgtBucket(st.fm, sum, T.fwsim);
+        const key = `${k1}|${k2}|${k3}`;
+
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push(st);
+      }
+
+      const out = [];
+      for (const arr of buckets.values()) {
+        for (const x of paretoMinRevMaxPoints(arr).slice(0, 5)) {
+          out.push(x);
+        }
+      }
+
+      return out;
+    }
+
+    // Settembre 2026 — quantizza la quota di un prodotto RISPETTO AL SUO TARGET.
+    // Il Pareto tiene gli stati a ricavo minimo per punti: senza questa chiave i
+    // prodotti più remunerativi (es. SKY) venivano sempre dominati e spariti dal mix.
+    function tgtBucket(qty, sum, tgt) {
+      if (sum <= 0) return 0;
+      const act = qty / sum;
+      if (!tgt || tgt <= 0) return act > 0.02 ? 5 : 0;
+      const r = act / tgt;
+      if (r < 0.4) return 0;
+      if (r < 0.75) return 1;
+      if (r < 1.15) return 2;
+      if (r < 1.7) return 3;
+      if (r < 2.6) return 4;
+      return 5;
+    }
+
+    function pruneRestStates(states) {
+      const buckets = new Map();
+
+      // Settembre 2026 — la chiave di bucketing distingue OGNI PRODOTTO, non più le
+      // macro-categorie. Con la vecchia chiave (energia aggregata) gli stati ben
+      // distribuiti finivano nello stesso bucket di quelli concentrati su un solo
+      // prodotto e venivano scartati dal Pareto, rovinando l'aderenza alle percentuali.
+      const T = _mbTargets;
+      for (const st of states) {
+        const alperia = st.alperia || 0;
+        const sorgenia = st.sorgenia || 0;
+        const pfib = st.pfib || 0;
+        const sum = st.plen + st.sky + st.ho + st.tmob + st.tfix + alperia + sorgenia + pfib;
+
+        const key = [
+          tgtBucket(st.plen, sum, T.plen),
+          tgtBucket(pfib, sum, T.plenfibra),
+          tgtBucket(alperia, sum, T.alperia),
+          tgtBucket(sorgenia, sum, T.sorgenia),
+          tgtBucket(st.sky, sum, T.sky),
+          tgtBucket(st.ho, sum, T.ho),
+          tgtBucket(st.tmob, sum, T.tiscsim),
+          tgtBucket(st.tfix, sum, T.tiscfisso),
+          st.mask
+        ].join("|");
+
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push(st);
+      }
+
+      const out = [];
+      for (const arr of buckets.values()) {
+        for (const x of paretoMinRevMaxPoints(arr).slice(0, 3)) {
+          out.push(x);
+        }
+      }
+
+      return out;
+    }
+
+    /****************************************************************
+     * COSTRUZIONE STATI REST
+     ****************************************************************/
+    function buildRestBySum(maxTotal, cfg, flags) {
+      const { hasPlen, hasPlenFibra, hasSky, hasHo, hasTisc, hasAlperia, hasSorgenia, target } = flags;
+
+      // Settembre 2026: un contratto minimo per prodotto solo se il prodotto è
+      // selezionato e ha percentuale > 0. Nessun vincolo incrociato fra prodotti.
+      const minPlen = flags.wantPlen ? 1 : 0;
+      const minSky = flags.wantSky ? 1 : 0;
+      const minHo = flags.wantHo ? 1 : 0;
+      const minTMob = flags.wantTMob ? 1 : 0;
+      const minTFix = flags.wantTFix ? 1 : 0;
+      const minAlperia = flags.wantAlp ? 1 : 0;
+
+      // Settembre 2026 — PERFORMANCE: ogni dimensione è limitata anche da maxTotal
+      // (non può superarlo) e dalla soglia energia massima (60). Con 9 dimensioni
+      // il costo del DP cresce col prodotto dei range: bound stretti sono essenziali.
+      const dimCap = (v) => Math.max(0, Math.min(v, maxTotal));
+      const maxPlen = hasPlen ? dimCap(Math.min(70, minPlen + Math.ceil(target / 60) + 15)) : 0;
+      const maxSky = hasSky ? dimCap(Math.min(60, minSky + Math.ceil(target / 70) + 15)) : 0;
+      const maxHo = hasHo ? dimCap(Math.min(60, 1 + Math.ceil(target / 20) + 15)) : 0;
+      const maxTMob = hasTisc ? dimCap(Math.min(60, 1 + Math.ceil(target / 18) + 15)) : 0;
+      const maxTFix = hasTisc ? dimCap(Math.min(40, 1 + Math.ceil(target / 60) + 10)) : 0;
+      // Settembre 2026: alperiaFlat può essere alto (fino a 70€ flat), quindi non serve iterare
+      // fino a 120. Soglia energia unificata al max = 60 → maxAlperia ≥ 60 è sufficiente
+      // (oltre non porta benefici tier). Bound stretto per contenere l'esplosione di stati.
+      const alperiaFlat = ALPERIA_TABLE[cfg.alperiaTipo]?.flat || 25;
+      const maxAlperia = hasAlperia
+        ? dimCap(Math.min(50, minAlperia + Math.ceil(target / Math.max(alperiaFlat, 35)) + 10))
+        : 0;
+      // Settembre 2026: NUOVO brand Sorgenia (energia, tier unificato)
+      const minSorgenia = flags.wantSor ? 1 : 0;
+      const maxSorgenia = hasSorgenia
+        ? dimCap(Math.min(50, minSorgenia + Math.ceil(target / 70) + 10))
+        : 0;
+      // Dicembre 2026: Fibra Plenitude (TELCO). Ultima soglia a 10 fibre.
+      const minPfib = flags.wantPfib ? 1 : 0;
+      const maxPfib = hasPlenFibra
+        ? dimCap(Math.min(30, minPfib + Math.ceil(target / 60) + 8))
+        : 0;
+
+
+      // Plenitude: ricavo al "base tier" (t1); l'upgrade al tier reale (totale energia
+      // unificato) viene calcolato nel main loop. Il business è a compenso fisso.
+      const plenRow = PLEN_TABLE[cfg.plenTipo] || PLEN_TABLE.fv;
+      const plenBaseUnit = Math.max(0,
+        (plenRow.flat != null ? plenRow.flat : (plenRow.values?.[0] || 0)) - plenMinus(cfg));
+      const plenRev = new Array(maxPlen + 1).fill(0);
+      for (let n = 0; n <= maxPlen; n++) {
+        plenRev[n] = n * plenBaseUnit;
+      }
+
+      const skyRev = new Array(maxSky + 1).fill(0);
+      for (let n = 0; n <= maxSky; n++) {
+        skyRev[n] = revenueSky(n, cfg.skyTipo);
+      }
+
+      // Giugno 2026: HO ricavo dipende dal tier COMBINATO (FW+HO punti).
+      // Memorizziamo solo il ricavo "base" (tier base = values[0]) nel DP;
+      // l'upgrade al tier reale verrà calcolato nel main loop quando fm è noto.
+      const hoBaseUnit =
+        (HO_TABLES[cfg.hoMode] || HO_TABLES.auto)[cfg.hoTier]?.values?.[0] || 0;
+      const hoRev = new Array(maxHo + 1).fill(0);
+      for (let n = 0; n <= maxHo; n++) {
+        hoRev[n] = n * hoBaseUnit;
+      }
+
+      const tMobRev = new Array(maxTMob + 1).fill(0);
+      for (let n = 0; n <= maxTMob; n++) {
+        tMobRev[n] = revenueTiscMobile(n, cfg.tiscMobileTipo);
+      }
+
+      const tFixRev = new Array(maxTFix + 1).fill(0);
+      for (let n = 0; n <= maxTFix; n++) {
+        tFixRev[n] = revenueTiscFixed(n, cfg.tiscFissoTipo);
+      }
+
+      // Settembre 2026: Alperia — compensi FLAT (non variano con la soglia).
+      const alperiaRev = new Array(maxAlperia + 1).fill(0);
+      for (let n = 0; n <= maxAlperia; n++) {
+        alperiaRev[n] = revenueAlperia(n, cfg.alperiaTipo);
+      }
+
+      // Settembre 2026: Sorgenia — rev al "base tier" (t1); upgrade al tier UNIFICATO
+      // calcolato nel main loop.
+      const sorgeniaRow = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
+      const sorgeniaBaseUnit = sorgeniaRow.values?.[0] || 0;
+      const sorgeniaRev = new Array(maxSorgenia + 1).fill(0);
+      for (let n = 0; n <= maxSorgenia; n++) {
+        sorgeniaRev[n] = n * sorgeniaBaseUnit;
+      }
+
+      const pfibRev = new Array(maxPfib + 1).fill(0);
+      for (let n = 0; n <= maxPfib; n++) {
+        pfibRev[n] = revenuePlenFibra(n);
+      }
+
+      let dp = Array.from({ length: maxTotal + 1 }, () => []);
+      dp[0].push({
+        rev: 0,
+        punti: 0,
+        mask: 0,
+        plen: 0,
+        sky: 0,
+        ho: 0,
+        tmob: 0,
+        tfix: 0,
+        alperia: 0,
+        sorgenia: 0,
+        pfib: 0
+      });
+
+      // PERFORMANCE: costruisco lo stato con una lista esplicita di proprietà invece
+      // dello spread ({...st}). Con 11 campi e milioni di stati la differenza è netta.
+      function cloneState(st) {
+        return {
+          rev: st.rev, punti: st.punti, mask: st.mask,
+          plen: st.plen, sky: st.sky, ho: st.ho,
+          tmob: st.tmob, tfix: st.tfix,
+          alperia: st.alperia, sorgenia: st.sorgenia,
+          pfib: st.pfib
+        };
+      }
+
+      function addVar(dpIn, minN, maxN, applyFn) {
+        const dpOut = Array.from({ length: maxTotal + 1 }, () => []);
+
+        for (let sum = 0; sum <= maxTotal; sum++) {
+          const list = dpIn[sum];
+          if (!list || list.length === 0) continue;
+
+          for (const st of list) {
+            for (let n = minN; n <= maxN; n++) {
+              const newSum = sum + n;
+              if (newSum > maxTotal) break;
+              dpOut[newSum].push(applyFn(st, n));
+            }
+          }
+        }
+
+        for (let s = 0; s <= maxTotal; s++) {
+          if (dpOut[s].length > 0) {
+            dpOut[s] = pruneRestStates(dpOut[s]);
+            // Settembre 2026 — PERFORMANCE: con 9 dimensioni il cap dev'essere basso.
+            // Il pruning Pareto per bucket preserva le combinazioni migliori.
+            if (dpOut[s].length > 32) dpOut[s] = dpOut[s].slice(0, 32);
+          }
+        }
+
+        return dpOut;
+      }
+
+      // Settembre 2026: punti BASE per tipo offerta (ENERGIA 1 · MOBILE 0,5 · FISSO 1 · SKY 1).
+      // Il boost (×1,25 / ×1,5 su mobile) viene applicato nel main loop.
+      dp = addVar(dp, minPlen, maxPlen, (st, n) => {
+        const o = cloneState(st);
+        o.plen = n;
+        if (n > 0) o.mask |= 1;
+        o.rev += plenRev[n];
+        o.punti += n;
+        return o;
+      });
+
+      const skyRowDP = SKY_PRODUCTS[cfg.skyTipo] || SKY_PRODUCTS["3p"];
+      const skyPtsPer = puntiSkyMB(1, cfg.skyTipo);
+      dp = addVar(dp, minSky, maxSky, (st, n) => {
+        const o = cloneState(st);
+        o.sky = n;
+        if (n > 0 && skyRowDP.group !== "standby") o.mask |= 2;
+        o.rev += skyRev[n];
+        o.punti += n * skyPtsPer;
+        return o;
+      });
+
+      dp = addVar(dp, minHo, maxHo, (st, n) => {
+        const o = cloneState(st);
+        o.ho = n;
+        o.rev += hoRev[n];
+        o.punti += n * 0.5;
+        return o;
+      });
+
+      dp = addVar(dp, minTMob, maxTMob, (st, n) => {
+        const o = cloneState(st);
+        o.tmob = n;
+        o.rev += tMobRev[n];   // dicembre 2026: Tiscali fuori dalla multibrand → 0 punti
+        return o;
+      });
+
+      dp = addVar(dp, minTFix, maxTFix, (st, n) => {
+        const o = cloneState(st);
+        o.tfix = n;
+        if (n > 0 && st.tmob > 0) o.mask |= 4;
+        o.rev += tFixRev[n];   // dicembre 2026: Tiscali fuori dalla multibrand → 0 punti
+        return o;
+      });
+
+      // Settembre 2026: Alperia (energia). I punti sono calcolati nel main loop
+      // in base al TIPO OFFERTA (energia), non più per brand.
+      dp = addVar(dp, minAlperia, maxAlperia, (st, n) => {
+        const o = cloneState(st);
+        o.alperia = n;
+        if (n > 0) o.mask |= 16;
+        o.rev += alperiaRev[n];
+        o.punti += n;
+        return o;
+      });
+
+      // Settembre 2026: NUOVO BRAND — Sorgenia (energia). Mask bit 32.
+      dp = addVar(dp, minSorgenia, maxSorgenia, (st, n) => {
+        const o = cloneState(st);
+        o.sorgenia = n;
+        if (n > 0) o.mask |= 32;
+        o.rev += sorgeniaRev[n];
+        o.punti += n;
+        return o;
+      });
+
+      // Dicembre 2026: NUOVO PRODOTTO — Fibra Plenitude (TELCO, punti come un fisso). Mask bit 64.
+      dp = addVar(dp, minPfib, maxPfib, (st, n) => {
+        const o = cloneState(st);
+        o.pfib = n;
+        if (n > 0) o.mask |= 64;
+        o.rev += pfibRev[n];
+        o.punti += n;
+        return o;
+      });
+
+      return dp;
+    }
+
+    /****************************************************************
+     * CALCOLO PRINCIPALE
+     ****************************************************************/
+    function calcola() {
+      const costi = calcolaTotaleCosti();
+      if (costi <= 0) return alert("Inserisci i costi.");
+      if (brandAttivi.length === 0) return alert("Seleziona almeno un prodotto.");
+
+      const useMarg = !!document.getElementById("useMarg")?.checked;
+      let pct = Number(document.getElementById("margPct")?.value || 20);
+      pct = Math.max(20, Math.min(100, pct || 20));
+      document.getElementById("margPct").value = pct;
+
+      const targetRev = useMarg ? Math.ceil(costi * (1 + pct / 100)) : costi;
+      const cfg = getCfg();
+      const brandTargets = getBrandTargetPercents();
+      _mbTargets = brandTargets.normalized || {};
+      const jenio = isJenio();
+
+
+      const hasPlen = brandAttivi.includes("plen");
+      const hasSky = brandAttivi.includes("sky");
+      const hasFw = brandAttivi.includes("fastweb");
+      const hasHo = brandAttivi.includes("ho");
+      const hasTisc = brandAttivi.includes("tiscali");
+      const hasAlperia = brandAttivi.includes("alperia");
+      const hasSorgenia = brandAttivi.includes("sorgenia");
+      const hasPlenFibra = brandAttivi.includes("plenfibra");
+      // Settembre 2026 — ogni prodotto è indipendente: produco il minimo di 1 contratto
+      // solo se il prodotto è selezionato E ha una percentuale obiettivo > 0.
+      // (Prima Fastweb forzava mobile+fisso+energia insieme: era la vecchia regola del
+      //  brand accoppiato Fastweb+HO, non più valida a settembre.)
+      const TN = brandTargets.normalized || {};
+      const wantFm  = hasFw && (TN.fwsim || 0) > 0;
+      const wantFf  = hasFw && (TN.fwfisso || 0) > 0;
+      const wantFe  = hasFw && (TN.fwenergy || 0) > 0;
+      const wantHo  = hasHo && (TN.ho || 0) > 0;
+      const wantPlen = hasPlen && (TN.plen || 0) > 0;
+      const wantSky = hasSky && (TN.sky || 0) > 0;
+      const wantTMob = hasTisc && (TN.tiscsim || 0) > 0;
+      const wantTFix = hasTisc && (TN.tiscfisso || 0) > 0;
+      const wantAlp = hasAlperia && (TN.alperia || 0) > 0;
+      const wantSor = hasSorgenia && (TN.sorgenia || 0) > 0;
+      const wantPfib = hasPlenFibra && (TN.plenfibra || 0) > 0;
+
+      // Settembre 2026: minimi per attivare i prodotti selezionati
+      const minTotal =
+        (wantPlen ? 1 : 0) +
+        (wantSky ? 1 : 0) +
+        (wantTMob ? 1 : 0) +
+        (wantTFix ? 1 : 0) +
+        (wantFm ? 1 : 0) + (wantFf ? 1 : 0) + (wantFe ? 1 : 0) +
+        (wantHo ? 1 : 0) +
+        (wantAlp ? 1 : 0) +
+        (wantSor ? 1 : 0) +
+        (wantPfib ? 1 : 0);
+
+      // Settembre 2026 — PERFORMANCE: maxTotal calcolato dal target reale invece di
+      // una costante larga. Stimo il compenso medio più basso fra i brand attivi e
+      // aggiungo un margine di sicurezza. Il DP e il main loop scalano con maxTotal².
+      const minUnitEstimate = 20;   // compenso più basso plausibile per contratto
+      const maxTotal = Math.max(
+        minTotal + 6,
+        Math.min(160, minTotal + Math.ceil(targetRev / minUnitEstimate) + 10)
+      );
+
+      // Dicembre 2026: 9 prodotti in 3 categorie. Accesso alla gara MB:
+      //   ≥4 prodotti attivi (≥2 se si produce SOLO energia). Energia sempre necessaria.
+      const MB_MIN_PRODOTTI = COMPENSI.multibrand.min_prodotti || 4;
+      const MB_MIN_PRODOTTI_ENERGIA = COMPENSI.multibrand.min_prodotti_energia || 2;
+      // Punti minimi = prima soglia della tabella
+      const requiredPoints = (getMBSoglie(jenio) || [20])[0] || 20;
+      const requireMBAccess = true;
+
+      const flagsForCalc = {
+        hasPlen,
+        hasSky,
+        hasFw,
+        hasHo,
+        hasTisc,
+        hasAlperia,
+        hasSorgenia,
+        hasPlenFibra
+      };
+
+      /****************************
+       * STATI FASTWEB / HO
+       ****************************/
+      const fwBySum = new Map();
+
+      // Settembre 2026: FW Mobile rev al "base tier" (values[0]); upgrade tier in main loop
+      const fwMobileRowGlobal = FW_MOBILE_AUTO[cfg.fwMobilePiano] || FW_MOBILE_AUTO["9.95"];
+      const fmBaseUnit = fwMobileRowGlobal.values[0] || 0;
+      // Settembre 2026: FW Energy rev al "base tier" (t1); upgrade al tier UNIFICATO
+      // (basato sul totale ACEA + FW Energy + Alperia) viene calcolato in main loop.
+      const fwEnergyRowGlobal = FW_ENERGY[cfg.fwEnergyTipo] || FW_ENERGY.lfm;
+      const feBaseUnit = fwEnergyRowGlobal.values?.[0] || 0;
+
+      if (hasFw) {
+        // Settembre 2026: Fastweb sono DUE prodotti distinti (Telco SIM+Fisso ed Energia)
+        // e HO è un terzo prodotto a sé. Nessuno dei tre obbliga gli altri.
+        const minFm = wantFm ? 1 : 0;
+        const minFf = wantFf ? 1 : 0;
+        const minFe = wantFe ? 1 : 0;
+
+        // Settembre 2026: soglia energia unificata max=60 → maxFe cap 90; SIM soglie 40→ maxFm 90
+        const maxFm = Math.min(90, minFm + Math.ceil(targetRev / 30) + 25);
+        const maxFf = Math.min(50, minFf + Math.ceil(targetRev / 60) + 15);
+        const maxFe = Math.min(90, minFe + Math.ceil(targetRev / 70) + 25);
+
+        for (let fm = minFm; fm <= maxFm && fm <= maxTotal; fm++) {
+          for (let ff = minFf; ff <= maxFf && fm + ff <= maxTotal; ff++) {
+            for (let fe = minFe; fe <= maxFe; fe++) {
+              const sum = fm + ff + fe;
+              if (sum > maxTotal) break;
+
+              const rev =
+                fm * fmBaseUnit +
+                revenueFastwebFisso(ff, cfg.fwFissoTipo) +
+                fe * feBaseUnit;
+
+              // Settembre 2026: punti BASE per tipo offerta (MOBILE 0,5 · FISSO 1 · ENERGIA 1)
+              const punti = fm * 0.5 + ff * 1 + fe * 1;
+
+              if (!fwBySum.has(sum)) fwBySum.set(sum, []);
+              fwBySum.get(sum).push({ fm, ff, fe, ho: 0, rev, punti });
+            }
+          }
+        }
+
+        for (const [sum, list] of fwBySum.entries()) {
+          const p = pruneFwStates(list);
+          // Settembre 2026 — PERFORMANCE: cap ridotto a 48.
+          fwBySum.set(sum, p.length > 40 ? p.slice(0, 40) : p);
+        }
+      } else {
+        fwBySum.set(0, [{ fm: 0, ff: 0, fe: 0, ho: 0, rev: 0, punti: 0 }]);
+      }
+
+      /****************************
+       * STATI RESTO BRAND
+       ****************************/
+      const restBySum = buildRestBySum(maxTotal, cfg, {
+        hasPlen,
+        hasSky,
+        hasHo,
+        hasTisc,
+        hasAlperia,
+        hasSorgenia,
+        hasPlenFibra,
+        wantPlen, wantSky, wantHo, wantTMob, wantTFix, wantAlp, wantSor, wantPfib,
+        target: targetRev
+      });
+
+      /****************************
+       * VALUTAZIONE COMBINAZIONE (condivisa)
+       ****************************/
+      // Settembre 2026 — un'unica funzione valuta una combinazione completa di quantità
+      // e restituisce il candidato (o null se non valida). La usano sia la ricerca DP
+      // sia la costruzione guidata dalle percentuali richieste, così i due percorsi
+      // non possono divergere nei calcoli.
+      function evaluateCombo(q) {
+        const qPlen = q.plen || 0, qSky = q.sky || 0;
+        const qFm = q.fm || 0, qFf = q.ff || 0, qFe = q.fe || 0;
+        const qHo = q.ho || 0, qTmob = q.tmob || 0, qTfix = q.tfix || 0;
+        const qAlp = q.alperia || 0, qSor = q.sorgenia || 0;
+        const qPfib = q.pfib || 0;
+
+        // Dicembre 2026: Sky entra nella multibrand in base al prodotto scelto.
+        //   3P/TV/Glass → INTRATTENIMENTO · WiFi → TELCO (punti come fisso) · altri → fuori
+        const skyIntratt = (hasSky && skyGroupCached === "intratt") ? qSky : 0;
+        const skyTelco = (hasSky && skyGroupCached === "telco") ? qSky : 0;
+
+        // --- Prodotti attivi (9 in 3 categorie) ---
+        let nEnergia = 0;
+        if (hasPlen && qPlen >= 1) nEnergia++;
+        if (hasFw && qFe >= 1) nEnergia++;
+        if (hasSorgenia && qSor >= 1) nEnergia++;
+        if (hasAlperia && qAlp >= 1) nEnergia++;
+        // TELCO: Fastweb SIM+Fisso · HO Mobile · Sky WiFi · Fibra Plenitude.
+        // Tiscali dicembre 2026: FUORI dalla multibrand (pagato solo nella sua gara).
+        let nTelco = 0;
+        if (hasFw && (qFm + qFf) >= 1) nTelco++;
+        if (hasHo && qHo >= 1) nTelco++;
+        if (skyTelco >= 1) nTelco++;
+        if (hasPlenFibra && qPfib >= 1) nTelco++;
+        const nIntratt = skyIntratt >= 1 ? 1 : 0;
+
+        const nProdotti = nEnergia + nTelco + nIntratt;
+        const hasEnergia = nEnergia >= 1;
+        const soloEnergia = hasEnergia && nTelco === 0 && nIntratt === 0;
+        const minRichiesti = soloEnergia ? MB_MIN_PRODOTTI_ENERGIA : MB_MIN_PRODOTTI;
+        if (!hasEnergia || nProdotti < minRichiesti) return null;
+
+        let colonna;
+        if (nTelco >= 1 && nIntratt >= 1) colonna = "e3";
+        else if (nTelco >= 1 || nIntratt >= 1) colonna = "e2";
+        else colonna = "e1";
+
+        // --- Punti per tipo offerta (+ eventuale maggiorazione) ---
+        const boostActive = isMBBoostActive(qPlen, qFe, qSor, qAlp);
+        const ptTable = getMBPointsTable(boostActive);
+        const qEnergiaTot = qPlen + qFe + qSor + qAlp;
+        const qMobileTot = qFm + qHo;                 // Tiscali escluso
+        const qFissoTot = qFf + qPfib + skyTelco;     // fissi FW + fibra Plenitude + Sky WiFi
+        const puntiMB =
+          qEnergiaTot * ptTable.energia +
+          qMobileTot * ptTable.mobile +
+          qFissoTot * ptTable.fisso +
+          skyIntratt * ptTable.sky;
+        if (puntiMB + 1e-9 < requiredPoints) return null;
+
+        // --- Tier energia unificato ---
+        let energyTierIdx = 0;
+        if (qEnergiaTot >= 60) energyTierIdx = 4;
+        else if (qEnergiaTot >= 35) energyTierIdx = 3;
+        else if (qEnergiaTot >= 18) energyTierIdx = 2;
+        else if (qEnergiaTot >= 7) energyTierIdx = 1;
+
+        const plenTierUnit = hasPlen ? plenValByTier[energyTierIdx] : 0;
+        const feTierUnit = hasFw ? feValByTier[energyTierIdx] : 0;
+        const sorgTierUnit = hasSorgenia ? sorgeniaValByTier[energyTierIdx] : 0;
+
+        // --- Tier SIM (punti 3/10/20/30, cap DEALER ENERGY) ---
+        const simIdx = simTierIdx(qFm * 1 + qHo * 0.5, qFe);
+        const fmTierUnit = hasFw
+          ? (simIdx < 0 ? FW_MOBILE_BASE_PAY : (fwMobileRowGlobal.values[simIdx] || 0)) : 0;
+        const hoTierUnit = hasHo
+          ? (simIdx < 0 ? FW_MOBILE_BASE_PAY : (hoRowGlobal.values[simIdx] || 0)) : 0;
+
+        // --- Ricavi ---
+        const rPlen = hasPlen ? qPlen * plenTierUnit : 0;
+        const rSky = hasSky ? revenueSky(qSky, cfg.skyTipo) : 0;
+        const rFm = hasFw ? qFm * fmTierUnit : 0;
+        const rFf = hasFw ? revenueFastwebFisso(qFf, cfg.fwFissoTipo) : 0;
+        const rFe = hasFw ? qFe * feTierUnit : 0;
+        const rHo = hasHo ? qHo * hoTierUnit : 0;
+        const rTMob = hasTisc ? revenueTiscMobile(qTmob, cfg.tiscMobileTipo) : 0;
+        const rTFix = hasTisc ? revenueTiscFixed(qTfix, cfg.tiscFissoTipo) : 0;
+        const rPfib = hasPlenFibra ? revenuePlenFibra(qPfib) : 0;
+        const rAlperia = hasAlperia ? revenueAlperia(qAlp, cfg.alperiaTipo) : 0;
+        const rSorgenia = hasSorgenia ? qSor * sorgTierUnit : 0;
+
+        const mb = bonusMultibrand(puntiMB, colonna, jenio);
+        const totRev = rPlen + rSky + rFm + rFf + rFe + rHo + rTMob + rTFix +
+                       rAlperia + rSorgenia + rPfib + mb.total;
+        if (totRev < targetRev) return null;
+
+        const totContratti = qPlen + qSky + qFm + qFf + qFe + qHo + qTmob + qTfix +
+                             qAlp + qSor + qPfib;
+
+        const candidate = {
+          totContratti,
+          plen: qPlen, sky: qSky, tmob: qTmob, tfix: qTfix,
+          alperia: qAlp, sorgenia: qSor, pfib: qPfib,
+          fm: qFm, ff: qFf, fe: qFe, ho: qHo,
+          rPlen, rSky, rTMob, rTFix, rAlperia, rSorgenia, rPfib, rFm, rFf, rFe, rHo,
+          skyGroup: skyGroupCached, skyIntratt, skyTelco,
+          puntiMB,
+          bonusMB: mb.base, bonusSkyExtra: 0, bonusTotal: mb.total,
+          totRev, totalEnergy: qEnergiaTot, energyTierIdx,
+          colonna, boostActive, jenio,
+          nEnergia, nTelco, nIntratt, nProdotti, minRichiesti, soloEnergia,
+          simTierIdxUsed: simIdx,
+          isDealerEnergy: qFe >= DEALER_ENERGY_MIN_CONTRACTS,
+          unitFm: fmTierUnit, unitHo: hoTierUnit,
+          unitPlen: plenTierUnit, unitFe: feTierUnit, unitSorgenia: sorgTierUnit,
+          marginVsCosti: totRev - costi,
+          marginVsTarget: totRev - targetRev
+        };
+
+        const pref = computePreference(candidate, targetRev, flagsForCalc, brandTargets.normalized);
+        candidate.objective = pref.objective;
+        candidate.brandStats = pref.brandStats;
+        candidate.brandShares = pref.brandShares;
+        candidate.brandTotal = pref.brandTotal;
+        candidate.dist = pref.dist;
+        candidate.shortfall = pref.shortfall;
+        candidate.overshootNorm = pref.overshootNorm;
+        return candidate;
+      }
+
+      function isBetter(cand, cur) {
+        if (!cur) return true;
+        if (cand.objective < cur.objective - 1e-9) return true;
+        if (Math.abs(cand.objective - cur.objective) < 1e-9) {
+          if (cand.overshootNorm < cur.overshootNorm - 1e-9) return true;
+          if (Math.abs(cand.overshootNorm - cur.overshootNorm) < 1e-9 &&
+              cand.totContratti < cur.totContratti) return true;
+        }
+        return false;
+      }
+
+      /****************************
+       * RICERCA MIGLIORE SOLUZIONE
+       ****************************/
+      let best = null;
+
+      const skyRowCached = SKY_PRODUCTS[cfg.skyTipo] || SKY_PRODUCTS["3p"];
+      const skyGroupCached = skyRowCached.group || "standby";
+
+      // Settembre 2026: bonus tier FW Mobile/HO calcolato dinamicamente in main loop
+      // (dipende da punti = fw.fm × 1 + rs.ho × 0,5). Aggiungo overhead all'upper bound.
+      const hoRowGlobal =
+        (HO_TABLES[cfg.hoMode] || HO_TABLES.auto)[cfg.hoTier] || HO_TABLES.auto.lt6MainMpd;
+      const hoBaseUnitMain = hoRowGlobal.values?.[0] || 0;
+      const fmTierMaxVal = Math.max(...fwMobileRowGlobal.values);
+      const hoTierMaxVal = Math.max(...hoRowGlobal.values);
+      // Settembre 2026: base = 5€ contrattuale (sotto 3 punti)
+      const fmTierDelta = Math.max(0, fmTierMaxVal - fmBaseUnit);
+      const hoTierDelta = Math.max(0, hoTierMaxVal - hoBaseUnitMain);
+
+      // Settembre 2026: soglie ENERGIA UNIFICATE (1/7/18/35/60) su totale ACEA + FW Energy + Alperia.
+      // Precompute valori ACEA e FW Energy per ogni tier (indice 0..4).
+      const plenRowMain = PLEN_TABLE[cfg.plenTipo] || PLEN_TABLE.fv;
+      const plenBaseUnitMain = Math.max(0,
+        (plenRowMain.flat != null ? plenRowMain.flat : (plenRowMain.values?.[0] || 0)) - plenMinus(cfg));
+      const plenValByTier = new Array(5).fill(0);
+      const feValByTier = new Array(5).fill(0);
+      if (hasPlen) {
+        const bollMinus = plenMinus(cfg);
+        for (let t = 0; t < 5; t++) {
+          const vt = plenRowMain.flat != null ? plenRowMain.flat : (plenRowMain.values?.[t] || 0);
+          plenValByTier[t] = Math.max(0, vt - bollMinus);
+        }
+      }
+      if (hasFw) {
+        for (let t = 0; t < 5; t++) {
+          feValByTier[t] = fwEnergyRowGlobal.values?.[t] || 0;
+        }
+      }
+      const plenTierDelta = hasPlen
+        ? Math.max(0, Math.max(...plenValByTier) - plenBaseUnitMain)
+        : 0;
+      const feTierDelta = hasFw
+        ? Math.max(0, Math.max(...feValByTier) - feBaseUnit)
+        : 0;
+
+      // Settembre 2026: NUOVO brand Sorgenia (energia, tier unificato)
+      const sorgeniaRowMain = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
+      const sorgeniaBaseUnitMain = sorgeniaRowMain.values?.[0] || 0;
+      const sorgeniaValByTier = new Array(5).fill(0);
+      if (hasSorgenia) {
+        for (let t = 0; t < 5; t++) sorgeniaValByTier[t] = sorgeniaRowMain.values?.[t] || 0;
+      }
+      const sorgeniaTierDelta = hasSorgenia
+        ? Math.max(0, Math.max(...sorgeniaValByTier) - sorgeniaBaseUnitMain)
+        : 0;
+
+      // Upper bound bonus Multibrand (max e3 = 1100).
+      const BONUS_UPPER = 1100;
+
+      // Precompute max per sum: FW rev, rest rev, fm, ho, plen, fe
+      const maxFwRevBySum = new Map();
+      const maxFmBySum = new Map();
+      const maxFeBySum = new Map();
+      for (const [s, list] of fwBySum.entries()) {
+        let m = -Infinity, mf = 0, mfe = 0;
+        for (const x of list) {
+          if (x.rev > m) m = x.rev;
+          if (x.fm > mf) mf = x.fm;
+          if (x.fe > mfe) mfe = x.fe;
+        }
+        maxFwRevBySum.set(s, m === -Infinity ? 0 : m);
+        maxFmBySum.set(s, mf);
+        maxFeBySum.set(s, mfe);
+      }
+
+      const maxRestRevBySum = new Array(maxTotal + 1).fill(-Infinity);
+      const maxHoBySum = new Array(maxTotal + 1).fill(0);
+      const maxPlenBySum = new Array(maxTotal + 1).fill(0);
+      const maxSorgBySum = new Array(maxTotal + 1).fill(0);
+      for (let s = 0; s <= maxTotal; s++) {
+        const list = restBySum[s];
+        if (!list) continue;
+        for (const rs of list) {
+          if (rs.rev > maxRestRevBySum[s]) maxRestRevBySum[s] = rs.rev;
+          if (rs.ho > maxHoBySum[s]) maxHoBySum[s] = rs.ho;
+          if ((rs.plen || 0) > maxPlenBySum[s]) maxPlenBySum[s] = rs.plen;
+          if ((rs.sorgenia || 0) > maxSorgBySum[s]) maxSorgBySum[s] = rs.sorgenia;
+        }
+        if (maxRestRevBySum[s] === -Infinity) maxRestRevBySum[s] = 0;
+        // PERFORMANCE: ordino per ricavo DESC così nel main loop posso usare
+        // "break" (invece di "continue") appena il bound non è più raggiungibile.
+        list.sort((a, b) => b.rev - a.rev);
+      }
+
+      // PERFORMANCE: stessa cosa per gli stati Fastweb.
+      for (const list of fwBySum.values()) list.sort((a, b) => b.rev - a.rev);
+
+      // PERFORMANCE: budget massimo di combinazioni valutate. Evita il freeze del
+      // browser su configurazioni con tutti i brand attivi. Il pruning Pareto
+      // garantisce che le combinazioni migliori vengano viste per prime.
+      let evalBudget = 2500000;
+      // Una volta trovata la prima soluzione valida, esploro ancora pochi "tot"
+      // superiori e poi mi fermo: il loop è ascendente sul numero di contratti,
+      // quindi le soluzioni successive sono via via più costose.
+      let firstFoundTot = -1;
+
+      /****************************
+       * COSTRUZIONE GUIDATA DALLE PERCENTUALI
+       ****************************/
+      // Settembre 2026 — la ricerca DP ottimizza il ricavo e fatica a rispettare un mix
+      // preciso su 10 prodotti. Qui costruisco la soluzione PARTENDO dalle percentuali
+      // richieste (metodo del resto maggiore), poi la raffino con una hill-climbing.
+      // Il risultato viene poi confrontato con quello della ricerca DP.
+      const FIELD_OF = {
+        plen: "plen", sky: "sky",
+        fwsim: "fm", fwfisso: "ff", fwenergy: "fe",
+        ho: "ho", tiscsim: "tmob", tiscfisso: "tfix",
+        alperia: "alperia", sorgenia: "sorgenia",
+        plenfibra: "pfib"
+      };
+
+      // Settembre 2026: ogni prodotto ha il proprio minimo, senza vincoli incrociati.
+      function clampMins(q) {
+        if (wantFm) q.fm = Math.max(1, q.fm);
+        if (wantFf) q.ff = Math.max(1, q.ff);
+        if (wantFe) q.fe = Math.max(1, q.fe);
+        if (wantHo) q.ho = Math.max(1, q.ho);
+        if (wantPlen) q.plen = Math.max(1, q.plen);
+        if (wantSky) q.sky = Math.max(1, q.sky);
+        if (wantTMob) q.tmob = Math.max(1, q.tmob);
+        if (wantTFix) q.tfix = Math.max(1, q.tfix);
+        if (wantAlp) q.alperia = Math.max(1, q.alperia);
+        if (wantSor) q.sorgenia = Math.max(1, q.sorgenia);
+        if (wantPfib) q.pfib = Math.max(1, q.pfib);
+        return q;
+      }
+
+      function allocateByTargets(N) {
+        const q = { plen:0, pfib:0, sky:0, fm:0, ff:0, fe:0, ho:0, tmob:0, tfix:0,
+                    alperia:0, sorgenia:0 };
+        const vb = getVirtualBrands();
+        const items = vb.map((k) => {
+          const exact = N * (brandTargets.normalized[k] || 0);
+          const base = Math.floor(exact);
+          return { field: FIELD_OF[k], base, rem: exact - base };
+        });
+        let assigned = items.reduce((a, it) => a + it.base, 0);
+        items.sort((a, b) => b.rem - a.rem);
+        for (let i = 0; i < items.length && assigned < N; i++, assigned++) items[i].base++;
+        for (const it of items) if (it.field) q[it.field] += it.base;
+        return clampMins(q);
+      }
+
+      // Hill-climbing: piccole variazioni (+/-1) su ogni prodotto finché migliora.
+      function refineCombo(q0, c0) {
+        let bq = Object.assign({}, q0);
+        let bc = c0;
+        const fields = ["plen","pfib","sky","fm","ff","fe","ho","tmob","tfix","alperia","sorgenia"];
+        for (let iter = 0; iter < 60; iter++) {
+          let improved = false;
+          for (const f of fields) {
+            for (const d of [1, -1]) {
+              const q = Object.assign({}, bq);
+              q[f] = (q[f] || 0) + d;
+              if (q[f] < 0) continue;
+              clampMins(q);
+              const c = evaluateCombo(q);
+              if (c && isBetter(c, bc)) { bc = c; bq = q; improved = true; }
+            }
+          }
+          if (!improved) break;
+        }
+        return bc;
+      }
+
+      // Scansione su N: cerco il primo N che copre il target, poi raffino attorno.
+      {
+        const nStart = Math.max(minTotal, 4);
+        const nEnd = Math.min(maxTotal, nStart + 220);
+        let seeded = null;
+        let seededQ = null;
+        for (let N = nStart; N <= nEnd; N++) {
+          const q = allocateByTargets(N);
+          const c = evaluateCombo(q);
+          if (c) { seeded = c; seededQ = q; break; }
+        }
+        if (seeded) {
+          best = refineCombo(seededQ, seeded);
+          // provo anche qualche N successivo: a volte un totale leggermente più alto
+          // permette un mix più aderente alle percentuali.
+          const nSeed = seeded.totContratti;
+          for (let N = nSeed + 1; N <= Math.min(nEnd, nSeed + 12); N++) {
+            const q = allocateByTargets(N);
+            const c = evaluateCombo(q);
+            if (!c) continue;
+            const r = refineCombo(q, c);
+            if (isBetter(r, best)) best = r;
+          }
+        }
+      }
+
+      for (let tot = minTotal; tot <= maxTotal; tot++) {
+        if (evalBudget <= 0) break;
+        for (let fwSum = 0; fwSum <= tot; fwSum++) {
+          if (evalBudget <= 0) break;
+          const fwStates = fwBySum.get(fwSum);
+          if (!fwStates || fwStates.length === 0) continue;
+
+          const restSum = tot - fwSum;
+          const restStates = restBySum[restSum];
+          if (!restStates || restStates.length === 0) continue;
+
+          // Bonus tier max per questa coppia (SIM + energia unificata)
+          const pairSimBonusUpper =
+            (maxFmBySum.get(fwSum) || 0) * fmTierDelta +
+            (maxHoBySum[restSum] || 0) * hoTierDelta;
+          const pairEnergyBonusUpper =
+            (maxPlenBySum[restSum] || 0) * plenTierDelta +
+            (maxFeBySum.get(fwSum) || 0) * feTierDelta +
+            (maxSorgBySum[restSum] || 0) * sorgeniaTierDelta;
+
+          const pairUpper =
+            (maxFwRevBySum.get(fwSum) || 0) +
+            (maxRestRevBySum[restSum] || 0) +
+            pairSimBonusUpper +
+            pairEnergyBonusUpper +
+            BONUS_UPPER;
+          if (pairUpper < targetRev) continue;
+
+          const maxHoForRest = maxHoBySum[restSum] || 0;
+          const maxPlenForRest = maxPlenBySum[restSum] || 0;
+          const maxSorgForRest = maxSorgBySum[restSum] || 0;
+
+          // Bonus max costante per questo restSum (indipendente dal singolo rs):
+          // serve per poter usare "break" sulla lista ordinata per rev DESC.
+          const restMaxBonusConst =
+            maxHoForRest * hoTierDelta +
+            maxPlenForRest * plenTierDelta +
+            maxSorgForRest * sorgeniaTierDelta;
+
+          for (const fw of fwStates) {
+            if (evalBudget <= 0) break;
+
+            // Bonus tier max per questo fw
+            const fwOwnBonus = fw.fm * fmTierDelta + fw.fe * feTierDelta;
+            const fwUpper =
+              fw.rev + (maxRestRevBySum[restSum] || 0) + fwOwnBonus + restMaxBonusConst + BONUS_UPPER;
+            // fwStates è ordinato per rev DESC: se questo non ce la fa, nemmeno i successivi
+            // (fwOwnBonus non è monotono, quindi resto conservativo con "continue").
+            if (fwUpper < targetRev) continue;
+
+            const fwHeadroom = fw.rev + fwOwnBonus + restMaxBonusConst + BONUS_UPPER;
+
+            for (const rs of restStates) {
+              // restStates ordinato per rev DESC → se il bound cade qui, cade per tutti i successivi
+              if (fwHeadroom + rs.rev < targetRev) break;
+              if (--evalBudget <= 0) break;
+
+              // Settembre 2026: la valutazione è delegata a evaluateCombo (stessa
+              // funzione usata dalla costruzione guidata dalle percentuali).
+              const cand = evaluateCombo({
+                plen: rs.plen, sky: rs.sky,
+                fm: fw.fm, ff: fw.ff, fe: fw.fe,
+                ho: rs.ho, tmob: rs.tmob, tfix: rs.tfix,
+                alperia: rs.alperia, sorgenia: rs.sorgenia, pfib: rs.pfib
+              });
+              if (cand && isBetter(cand, best)) best = cand;
+            }
+          }
+        }
+
+        if (best && firstFoundTot < 0) firstFoundTot = tot;
+
+        // Uscita anticipata solo con una soluzione DAVVERO buona anche come distribuzione.
+        if (
+          best &&
+          best.overshootNorm < 0.05 &&
+          best.dist < 0.12 &&
+          best.shortfall < 0.05 &&
+          tot > (minTotal + 8)
+        ) {
+          break;
+        }
+        // Altrimenti continuo a esplorare: la finestra è più ampia se la distribuzione
+        // trovata finora è ancora scadente (serve tempo per trovare mix bilanciati).
+        if (firstFoundTot >= 0) {
+          const finestra = best && best.dist < 0.30 ? 18 : 40;
+          if (tot > firstFoundTot + finestra) break;
+        }
+      }
+
+      // Raffinamento finale: se il DP ha trovato una struttura diversa, provo comunque
+      // a migliorarne l'aderenza alle percentuali con la stessa hill-climbing.
+      if (best) {
+        const bq = {
+          plen: best.plen, sky: best.sky, fm: best.fm, ff: best.ff, fe: best.fe,
+          ho: best.ho, tmob: best.tmob, tfix: best.tfix,
+          alperia: best.alperia, sorgenia: best.sorgenia, pfib: best.pfib
+        };
+        const r = refineCombo(bq, best);
+        if (isBetter(r, best)) best = r;
+      }
+
+      renderOutput(best, {
+        cfg,
+        costi,
+        targetRev,
+        useMarg,
+        pct,
+        requireMBAccess,
+        requiredPoints,
+        brandTargets
+      });
+    }
+
+    /****************************************************************
+     * RENDER OUTPUT
+     ****************************************************************/
+    function renderOutput(best, meta) {
+      const { cfg, costi, targetRev, useMarg, pct, requireMBAccess, requiredPoints, brandTargets } = meta;
+
+      const out = document.getElementById("output");
+      const btnDett = document.getElementById("btnDettaglio");
+      const dettPanel = document.getElementById("dettaglioPanel");
+      const waBtn = document.getElementById("waBtn");
+
+      if (!best) {
+        out.innerText =
+          `❌ Nessuna combinazione copre il target nei limiti di ricerca attuali.\n\n` +
+          `Suggerimenti:\n` +
+          `- riduci i costi o la marginalità\n` +
+          `- attiva più brand principali\n` +
+          `- rivedi le percentuali obiettivo per prodotto\n` +
+          `- usa una combinazione più remunerativa su SKY / FASTWEB / TISCALI`;
+
+        out.classList.remove("hidden");
+        btnDett.classList.add("hidden");
+        dettPanel.style.display = "none";
+        waBtn.classList.add("hidden");
+        document.getElementById("pdfBtn")?.classList.add("hidden");
+        window._lastOutput = out.innerText;
+        _bestDettaglio = null;
+        return;
+      }
+
+      const hasPlen = brandAttivi.includes("plen");
+      const hasSky = brandAttivi.includes("sky");
+      const hasFw = brandAttivi.includes("fastweb");
+      const hasHo = brandAttivi.includes("ho");
+      const hasTisc = brandAttivi.includes("tiscali");
+      const hasAlperia = brandAttivi.includes("alperia");
+      const hasSorgenia = brandAttivi.includes("sorgenia");
+      const hasPlenFibra = brandAttivi.includes("plenfibra");
+
+      // Dicembre 2026: prodotti attivi (9 in 3 categorie, Tiscali fuori)
+      const prodEnergia = [];
+      if (hasPlen && best.plen >= 1) prodEnergia.push("ENI PLENITUDE");
+      if (hasFw && best.fe >= 1) prodEnergia.push("FW Energia");
+      if (hasSorgenia && (best.sorgenia || 0) >= 1) prodEnergia.push("SORGENIA");
+      if (hasAlperia && (best.alperia || 0) >= 1) prodEnergia.push("ALPERIA");
+      const prodTelco = [];
+      if (hasFw && (best.fm + best.ff) >= 1) prodTelco.push("FASTWEB");
+      if (hasHo && best.ho >= 1) prodTelco.push("HO Mobile");
+      if ((best.skyTelco || 0) >= 1) prodTelco.push("SKY WiFi");
+      if (hasPlenFibra && (best.pfib || 0) >= 1) prodTelco.push("FIBRA PLENITUDE");
+      const prodIntratt = [];
+      if ((best.skyIntratt || 0) >= 1) prodIntratt.push("SKY 3P/TV/Glass");
+      const brandList = [...prodEnergia, ...prodTelco, ...prodIntratt];
+
+      const pctFmt = (v) => `${Math.round((v || 0) * 100)}%`;
+
+      let txt = "";
+      const nomeNegozio = (document.getElementById("nomeNegozio")?.value || "").trim();
+      if (nomeNegozio) {
+        txt += `*🏬 NEGOZIO*: ${nomeNegozio}\n`;
+      }
+      txt += `*📅 MESE*: Dicembre 2026\n\n`;
+
+      txt += `*🎯 OBIETTIVO*: €${costi}`;
+      if (useMarg) txt += ` + *MARGINALITÀ ${pct}%*`;
+      txt += `\n`;
+
+      if (useMarg) txt += `*📌 Target ricavi*: €${targetRev}\n`;
+
+      const nomeChip = (k) =>
+        (document.querySelector(`.chip[data-brand="${k}"]`)?.textContent || k).trim().toUpperCase();
+      txt += `\n*📌 Prodotti selezionati*: ${brandAttivi.map(nomeChip).join(", ")}\n`;
+      txt += `*🏷 Prodotti attivi Multibrand* (${best.nProdotti}): ${brandList.join(", ") || "NESSUNO"}\n`;
+      txt += ` • ENERGIA: ${best.nEnergia} · TELCO: ${best.nTelco} · INTRATT.: ${best.nIntratt}\n`;
+
+      const colLbl = best.colonna === "e3" ? "Energia + Telco + Intrattenimento"
+                   : best.colonna === "e2" ? "Energia + Telco/Intrattenimento"
+                   : (COMPENSI.multibrand.e1_label || "Energia");
+      txt += `*✅ Accesso Multibrand*: ${best.nProdotti}/${best.minRichiesti} prodotti · ${best.puntiMB.toFixed(2)} punti (min ${requiredPoints})\n`;
+      txt += `*🎫 Colonna gettone*: ${best.colonna.toUpperCase()} — ${colLbl}\n`;
+      if (best.jenio) {
+        txt += `*🏪 Negozio JENIO*: tabella gettoni dedicata (soglie ${getMBSoglie(true).join("/")})\n`;
+      }
+
+      if (best.boostActive) {
+        txt += `*⚡ Extra energy dicembre ATTIVO*: Plenitude e Sorgenia con ≥10 contratti (ENERGIA 1,25 · MOBILE 0,75 · FISSO 1,25 · 3P/TV/Glass 2)\n`;
+      }
+      if (best.isDealerEnergy) {
+        txt += `*🔋 DEALER ENERGY*: ≥2 FW Energia → soglie SIM t20/t30 sbloccate\n`;
+      }
+
+      const virtualBrandsOut = getVirtualBrands();
+
+      txt += `\n*📊 Distribuzione prodotti impostata*:\n`;
+      virtualBrandsOut.forEach((brand) => {
+        const label = BRAND_PERCENT_CONFIG[brand].label;
+        txt += `• ${label}: ${Math.round((brandTargets.normalized[brand] || 0) * 100)}%\n`;
+      });
+
+      txt += `\n*📊 Distribuzione prodotti reale proposta*:\n`;
+      virtualBrandsOut.forEach((brand) => {
+        const label = BRAND_PERCENT_CONFIG[brand].label;
+        txt += `• ${label}: ${pctFmt(best.brandShares?.[brand])}\n`;
+      });
+
+      txt += `\n*📈 Produzione consigliata* (totale pratiche/contratti: ${best.totContratti})\n\n`;
+
+      if (hasPlen) {
+        txt += `• *ENI PLENITUDE* → ${best.plen} contratti (${PLEN_TABLE[cfg.plenTipo]?.name || "Plenitude"})\n`;
+        txt += ` - €/contratto: €${plenUnitValue(best.plen, cfg.plenTipo, cfg.plenBollettino, best.totalEnergy)}\n`;
+        txt += ` - provvigioni: €${best.rPlen}\n`;
+        txt += ` - punti MB (energia): ${(best.plen * (best.boostActive ? 1.25 : 1)).toFixed(2)}\n\n`;
+      }
+
+      if (hasSky) {
+        txt += `• *SKY* → ${best.sky} contratti (${(SKY_PRODUCTS[cfg.skyTipo] || SKY_PRODUCTS["3p"]).name})\n`;
+        txt += ` - €/contratto: €${best.sky > 0 ? Math.round(best.rSky / best.sky) : 0}\n`;
+        txt += ` - provvigioni: €${best.rSky}\n`;
+        txt += ` - multibrand: ${skyCategoriaLabel(cfg.skyTipo)} · punti MB: ${skyPuntiSoluzione(best).toFixed(2)}\n\n`;
+      }
+
+      if (hasFw) {
+        txt += `• *FASTWEB Mobile (AUTO ${cfg.fwMobilePiano})* → ${best.fm} SIM\n`;
+        txt += ` - €/SIM: €${fwMobileUnitValue(best.fm, best.ho, cfg.fwMobilePiano)}\n`;
+        txt += ` - provvigioni: €${best.rFm}\n`;
+
+        txt += `• *FASTWEB Fisso (${(FW_FISSO[cfg.fwFissoTipo] || FW_FISSO.casa_start).name})* → ${best.ff} linee\n`;
+        txt += ` - €/linea: €${fwFissoUnitValue(best.ff, cfg.fwFissoTipo)}\n`;
+        txt += ` - provvigioni: €${best.rFf}\n`;
+
+        txt += `• *FASTWEB Energy (${(FW_ENERGY[cfg.fwEnergyTipo] || FW_ENERGY.lfm).name})* → ${best.fe} contratti\n`;
+        txt += ` - €/contratto: €${fwEnergyUnitValue(best.fe, cfg.fwEnergyTipo, best.totalEnergy)}\n`;
+        txt += ` - provvigioni: €${best.rFe}\n`;
+
+        if (hasHo) {
+          txt += `• *HO Mobile (${cfg.hoMode.toUpperCase()} / ${cfg.hoTier})* → ${best.ho} SIM\n`;
+          txt += ` - €/SIM: €${hoUnitValue(best.fm, best.ho, cfg.hoMode, cfg.hoTier)}\n`;
+          txt += ` - provvigioni: €${best.rHo}\n`;
+        }
+
+        txt += ` 👉 Totale FASTWEB${hasHo ? "+HO" : ""}: €${best.rFm + best.rFf + best.rFe + best.rHo}\n`;
+        const bMul = best.boostActive ? 1 : 1;
+        const ptMob = best.boostActive ? 0.75 : 0.5;
+        const ptFis = best.boostActive ? 1.25 : 1;
+        const ptEne = best.boostActive ? 1.25 : 1;
+        txt += ` 👉 Punti MB FASTWEB${hasHo ? "+HO" : ""}: ${
+          ((best.fm + best.ho) * ptMob + best.ff * ptFis + best.fe * ptEne).toFixed(2)
+        }\n\n`;
+      } else if (hasHo) {
+        txt += `• *HO Mobile* selezionato senza FASTWEB → contribuisce a ricavi, ma non attiva brand MB separato\n`;
+        txt += ` - SIM: ${best.ho}\n`;
+        txt += ` - provvigioni: €${best.rHo}\n\n`;
+      }
+
+      if (hasTisc) {
+        txt += `• *TISCALI Mobile (${(TISC_MOBILE[cfg.tiscMobileTipo] || TISC_MOBILE.mobile_200).name})* → ${best.tmob} contratti\n`;
+        txt += ` - €/contratto: €${tiscMobileUnitValue(best.tmob, cfg.tiscMobileTipo)}\n`;
+        txt += ` - provvigioni: €${best.rTMob}\n`;
+
+        txt += `• *TISCALI Fisso (${(TISC_FIXED[cfg.tiscFissoTipo] || TISC_FIXED.res_fibra).name})* → ${best.tfix} contratti\n`;
+        txt += ` - €/contratto: €${tiscFixedUnitValue(best.tfix, cfg.tiscFissoTipo)}\n`;
+        txt += ` - provvigioni: €${best.rTFix}\n`;
+
+        txt += ` 👉 Totale TISCALI: €${best.rTMob + best.rTFix}\n`;
+        txt += ` 👉 Tiscali è fuori dalla multibrand: nessun punto MB\n\n`;
+      }
+
+      if (hasAlperia) {
+        const alpName = (ALPERIA_TABLE[cfg.alperiaTipo] || ALPERIA_TABLE.premium).name;
+        txt += `• *ALPERIA (${alpName})* → ${best.alperia} contratti\n`;
+        txt += ` - €/contratto (FLAT): €${alperiaUnitValue(cfg.alperiaTipo)}\n`;
+        txt += ` - provvigioni: €${best.rAlperia}\n`;
+        txt += ` - punti MB (energia): ${(best.alperia * (best.boostActive ? 1.25 : 1)).toFixed(2)}\n\n`;
+      }
+
+      if (hasSorgenia) {
+        const sorgName = (SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile).name;
+        txt += `• *SORGENIA (${sorgName})* → ${best.sorgenia} contratti\n`;
+        txt += ` - €/contratto: €${best.unitSorgenia}\n`;
+        txt += ` - provvigioni: €${best.rSorgenia}\n`;
+        txt += ` - punti MB (energia): ${(best.sorgenia * (best.boostActive ? 1.25 : 1)).toFixed(2)}\n\n`;
+      }
+
+      if (hasPlenFibra) {
+        txt += `• *FIBRA PLENITUDE* (in convergenza) → ${best.pfib || 0} fibre\n`;
+        txt += ` - €/fibra: €${plenFibraUnitValue(best.pfib || 0)}\n`;
+        txt += ` - provvigioni: €${best.rPfib || 0}\n`;
+        txt += ` - punti MB (fisso): ${((best.pfib || 0) * (best.boostActive ? 1.25 : 1)).toFixed(2)}\n\n`;
+      }
+
+      if (hasPlen || hasFw || hasAlperia || hasSorgenia) {
+        const totE = best.totalEnergy || 0;
+        const tierLabels = ["t1 (1)", "t7 (7)", "t18 (18)", "t35 (35)", "t60 (60)"];
+        txt += `*⚡ Tier ENERGIA unificato* (Plenitude + FW Energia + Sorgenia + Alperia): ${totE} contratti → *${tierLabels[best.energyTierIdx || 0]}*\n\n`;
+      }
+
+      txt += `*🔥 Punti Multibrand totali*: ${best.puntiMB.toFixed(2)}\n`;
+      txt += `*💶 Bonus Multibrand base*: €${best.bonusMB}\n`;
+
+      txt += `*💶 Bonus Multibrand totale*: €${best.bonusTotal}\n`;
+      txt += `\n*💰 TOTALE RICAVI*: €${best.totRev}\n`;
+      txt += `*📊 Margine vs costi*: €${best.marginVsCosti}\n`;
+
+      if (useMarg) {
+        txt += `*📈 Margine vs target*: €${best.marginVsTarget}\n`;
+      }
+
+      txt += `\n*💡 Convergenze*: se fai contratti in convergenza puoi guadagnare da +10€ a +40€ per ogni combinazione.\n`;
+
+      txt += `\n✔ Combinazione *realistica e pronta all’uso* aggiornata a Dicembre 2026.`;
+
+      out.innerText = txt;
+      out.classList.remove("hidden");
+      btnDett.classList.remove("hidden");
+      waBtn.classList.remove("hidden");
+      document.getElementById("pdfBtn")?.classList.remove("hidden");
+      dettPanel.style.display = "none";
+
+      window._lastOutput = txt;
+      _bestDettaglio = {
+        best,
+        cfg,
+        costi,
+        targetRev,
+        useMarg,
+        pct,
+        requireMBAccess,
+        requiredPoints,
+        brandTargets
+      };
+    }
+
+    /****************************************************************
+     * DETTAGLIO
+     ****************************************************************/
+    function toggleDettaglio() {
+      const panel = document.getElementById("dettaglioPanel");
+
+      if (panel.style.display === "block") {
+        panel.style.display = "none";
+        return;
+      }
+
+      if (!_bestDettaglio) {
+        panel.style.display = "none";
+        return;
+      }
+
+      const {
+        best,
+        cfg,
+        costi,
+        targetRev,
+        useMarg,
+        pct,
+        requireMBAccess,
+        requiredPoints,
+        brandTargets
+      } = _bestDettaglio;
+
+      let d = "🔍 Dettaglio provvigioni e punti:\n\n";
+
+      d += `Costi: €${costi}\n`;
+      if (useMarg) d += `Marginalità: ${pct}% → Target: €${targetRev}\n`;
+      if (requireMBAccess) {
+        d += `Accesso Multibrand richiesto: >=${requiredPoints} punti (attuali: ${best.puntiMB.toFixed(2)})\n`;
+      }
+      d += `Prodotti attivi: ${best.nProdotti}/${best.minRichiesti} (ENERGIA ${best.nEnergia} · TELCO ${best.nTelco} · INTRATT ${best.nIntratt})\n`;
+      d += `Colonna gettone: ${(best.colonna || "-").toUpperCase()}\n`;
+      d += `Tabella gettoni: ${best.jenio ? "JENIO" : "STANDARD E2K"}\n`;
+      if (best.boostActive) {
+        d += `Maggiorazione punti ATTIVA (3+ prodotti energia con >=5 contratti)\n`;
+      }
+      if (best.isDealerEnergy) {
+        d += `DEALER ENERGY attivo (>=2 FW Energia): soglie SIM t20/t30 disponibili\n`;
+      }
+
+      const virtualBrandsDett = getVirtualBrands();
+
+      d += "\nDistribuzione prodotti impostata:\n";
+      virtualBrandsDett.forEach((brand) => {
+        d += `- ${BRAND_PERCENT_CONFIG[brand].label}: ${Math.round((brandTargets.normalized[brand] || 0) * 100)}%\n`;
+      });
+
+      d += "\nDistribuzione prodotti reale:\n";
+      virtualBrandsDett.forEach((brand) => {
+        d += `- ${BRAND_PERCENT_CONFIG[brand].label}: ${Math.round((best.brandShares?.[brand] || 0) * 100)}%\n`;
+      });
+
+      d += "\n";
+
+      if (brandAttivi.includes("plen") && best.plen > 0) {
+        d += `• ENI PLENITUDE — ${(PLEN_TABLE[cfg.plenTipo] || PLEN_TABLE.fv).name}\n`;
+        d += `- contratti: ${best.plen}\n`;
+        d += `- €/contratto: €${plenUnitValue(best.plen, cfg.plenTipo, cfg.plenBollettino, best.totalEnergy).toFixed(2)}\n`;
+        d += `- punti MB/contratto (energia): ${best.boostActive ? "1,25" : "1"}\n\n`;
+      }
+
+      if (brandAttivi.includes("sky") && best.sky > 0) {
+        const row = SKY_PRODUCTS[cfg.skyTipo] || SKY_PRODUCTS["3p"];
+        d += `• SKY — ${row.name}\n`;
+        d += `- contratti: ${best.sky}\n`;
+        d += `- punti gara Sky: ${(best.sky * row.points).toFixed(2)}\n`;
+        d += `- €/contratto: €${(best.sky > 0 ? best.rSky / best.sky : 0).toFixed(2)}\n`;
+        d += `- multibrand: ${skyCategoriaLabel(cfg.skyTipo)} · punti MB totali: ${skyPuntiSoluzione(best).toFixed(2)}\n\n`;
+      }
+
+      if (brandAttivi.includes("plenfibra") && (best.pfib || 0) > 0) {
+        d += `• FIBRA PLENITUDE in convergenza\n`;
+        d += `- fibre: ${best.pfib}\n`;
+        d += `- €/fibra: €${plenFibraUnitValue(best.pfib).toFixed(2)}\n`;
+        d += `- punti MB/fibra (fisso): ${best.boostActive ? "1,25" : "1"}\n\n`;
+      }
+
+      if (brandAttivi.includes("fastweb")) {
+        if (best.fm > 0) {
+          d += `• FASTWEB Mobile AUTO ${cfg.fwMobilePiano}\n`;
+          d += `- SIM: ${best.fm}\n`;
+          d += `- Protect: non incluso (eventuali +15€/SIM da aggiungere a parte)\n`;
+          d += `- €/SIM: €${fwMobileUnitValue(best.fm, best.ho, cfg.fwMobilePiano).toFixed(2)}\n`;
+          d += `- punti MB/SIM (mobile): ${best.boostActive ? "0,75" : "0,5"}\n\n`;
+        }
+
+        if (best.ff > 0) {
+          const row = FW_FISSO[cfg.fwFissoTipo] || FW_FISSO.casa_start;
+          d += `• FASTWEB Fisso — ${row.name}\n`;
+          d += `- linee: ${best.ff}\n`;
+          d += `- €/linea: €${fwFissoUnitValue(best.ff, cfg.fwFissoTipo).toFixed(2)}\n`;
+          d += `- punti MB/linea (fisso): ${best.boostActive ? "1,25" : "1"}\n\n`;
+        }
+
+        if (best.fe > 0) {
+          const row = FW_ENERGY[cfg.fwEnergyTipo] || FW_ENERGY.lfm;
+          d += `• FASTWEB Energy — ${row.name}\n`;
+          d += `- contratti: ${best.fe}\n`;
+          d += `- €/contratto: €${fwEnergyUnitValue(best.fe, cfg.fwEnergyTipo, best.totalEnergy).toFixed(2)}\n`;
+          d += `- punti MB/contratto (energia): ${best.boostActive ? "1,25" : "1"}\n\n`;
+        }
+      }
+
+      if (brandAttivi.includes("ho") && best.ho > 0) {
+        d += `• HO Mobile\n`;
+        d += `- SIM: ${best.ho}\n`;
+        d += `- modalità: ${cfg.hoMode.toUpperCase()} / ${cfg.hoTier}\n`;
+        d += `- €/SIM: €${hoUnitValue(best.fm, best.ho, cfg.hoMode, cfg.hoTier).toFixed(2)}\n`;
+        d += `- punti MB/SIM (mobile): ${best.boostActive ? "0,75" : "0,5"}\n\n`;
+      }
+
+      if (brandAttivi.includes("tiscali")) {
+        if (best.tmob > 0) {
+          d += `• TISCALI Mobile — ${(TISC_MOBILE[cfg.tiscMobileTipo] || TISC_MOBILE.mobile_200).name}\n`;
+          d += `- contratti: ${best.tmob}\n`;
+          d += `- €/contratto: €${tiscMobileUnitValue(best.tmob, cfg.tiscMobileTipo).toFixed(2)}\n`;
+          d += `- punti MB/contratto (mobile): ${best.boostActive ? "0,75" : "0,5"}\n\n`;
+        }
+
+        if (best.tfix > 0) {
+          const row = TISC_FIXED[cfg.tiscFissoTipo] || TISC_FIXED.res_fibra;
+          d += `• TISCALI Fisso — ${row.name}\n`;
+          d += `- contratti: ${best.tfix}\n`;
+          d += `- €/contratto: €${tiscFixedUnitValue(best.tfix, cfg.tiscFissoTipo).toFixed(2)}\n`;
+          d += `- punti MB/contratto (fisso): ${best.boostActive ? "1,25" : "1"}\n\n`;
+        }
+      }
+
+      if (brandAttivi.includes("alperia") && best.alperia > 0) {
+        const alpRow = ALPERIA_TABLE[cfg.alperiaTipo] || ALPERIA_TABLE.premium;
+        d += `• ALPERIA — ${alpRow.name}\n`;
+        d += `- contratti: ${best.alperia}\n`;
+        d += `- €/contratto (FLAT): €${alperiaUnitValue(cfg.alperiaTipo).toFixed(2)}\n`;
+        d += `- punti MB/contratto (energia): ${best.boostActive ? "1,25" : "1"}\n\n`;
+      }
+
+      if (brandAttivi.includes("sorgenia") && best.sorgenia > 0) {
+        const sr = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
+        d += `• SORGENIA — ${sr.name}\n`;
+        d += `- contratti: ${best.sorgenia}\n`;
+        d += `- €/contratto: €${(best.unitSorgenia || 0).toFixed(2)}\n`;
+        d += `- punti MB/contratto (energia): ${best.boostActive ? "1,25" : "1"}\n\n`;
+      }
+
+      if (best.totalEnergy != null) {
+        const tierLbls = ["t1 (1)", "t7 (7)", "t18 (18)", "t35 (35)", "t60 (60)"];
+        d += `Tier ENERGIA unificato: ${best.totalEnergy} contratti totali → ${tierLbls[best.energyTierIdx || 0]}\n\n`;
+      }
+
+      d += `Totale punti MB: ${best.puntiMB.toFixed(2)}\n`;
+      d += `Bonus base: €${best.bonusMB}\n`;
+
+      d += `Bonus totale: €${best.bonusTotal}\n\n`;
+      d += `💡 Convergenze: se fai contratti in convergenza puoi guadagnare da +10€ a +40€ per ogni combinazione.`;
+
+      panel.innerText = d;
+      panel.style.display = "block";
+    }
+
+    /****************************************************************
+     * WHATSAPP
+     ****************************************************************/
+    function whatsapp() {
+      if (!window._lastOutput) {
+        alert("Prima esegui un calcolo.");
+        return;
+      }
+
+      const text = encodeURIComponent(window._lastOutput);
+      window.open("https://wa.me/?text=" + text, "_blank");
+    }
+
+    function stampaPdf() {
+      if (!window._lastOutput || !_bestDettaglio) {
+        alert("Prima esegui un calcolo.");
+        return;
+      }
+
+      const { best, cfg, costi, targetRev, useMarg, pct, requireMBAccess, requiredPoints, brandTargets } = _bestDettaglio;
+
+      const nomeNegozio = (document.getElementById("nomeNegozio")?.value || "").trim();
+      const dataOggi = new Date().toLocaleDateString("it-IT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+      const oraOggi = new Date().toLocaleTimeString("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const titolo = nomeNegozio || "Dealer E2K";
+
+      const fmtEuro = (n) => "€ " + (Number(n) || 0).toLocaleString("it-IT", { maximumFractionDigits: 0 });
+      const fmtNum = (n) => (Number(n) || 0).toLocaleString("it-IT", { maximumFractionDigits: 2 });
+      const fmtPct = (v) => Math.round((v || 0) * 100) + "%";
+
+      const BRAND_COLOR = {
+        plen: "#05a8b0",
+        sky: "#cf01cf",
+        fastweb: "#e4b002",
+        ho: "#5f58a1",
+        tiscali: "#3b2783",
+        alperia: "#12a56b",
+        sorgenia: "#e8410a"
+      };
+
+      const VIRTUAL_COLOR = {
+        plen: "#05a8b0",
+        plenfibra: "#05a8b0",
+        sky: "#cf01cf",
+        fwsim: "#e4b002",
+        fwfisso: "#e4b002",
+        fwenergy: "#e4b002",
+        ho: "#5f58a1",
+        tiscsim: "#3b2783",
+        tiscfisso: "#3b2783",
+        alperia: "#12a56b",
+        sorgenia: "#e8410a"
+      };
+
+      const virtualBrands = getVirtualBrands();
+
+      const hasPlen = brandAttivi.includes("plen");
+      const hasSky = brandAttivi.includes("sky");
+      const hasFw = brandAttivi.includes("fastweb");
+      const hasHo = brandAttivi.includes("ho");
+      const hasTisc = brandAttivi.includes("tiscali");
+      const hasAlperia = brandAttivi.includes("alperia");
+      const hasSorgenia = brandAttivi.includes("sorgenia");
+      const hasPlenFibra = brandAttivi.includes("plenfibra");
+
+      // Dicembre 2026: prodotti attivi (9 in 3 categorie, Tiscali fuori)
+      const mbBrandList = [];
+      if (hasPlen && best.plen >= 1) mbBrandList.push("ENI PLENITUDE");
+      if (hasFw && best.fe >= 1) mbBrandList.push("FW Energia");
+      if (hasSorgenia && (best.sorgenia || 0) >= 1) mbBrandList.push("SORGENIA");
+      if (hasAlperia && (best.alperia || 0) >= 1) mbBrandList.push("ALPERIA");
+      if (hasFw && (best.fm + best.ff) >= 1) mbBrandList.push("FASTWEB");
+      if (hasHo && best.ho >= 1) mbBrandList.push("HO Mobile");
+      if ((best.skyTelco || 0) >= 1) mbBrandList.push("SKY WiFi");
+      if (hasPlenFibra && (best.pfib || 0) >= 1) mbBrandList.push("FIBRA PLENITUDE");
+      if ((best.skyIntratt || 0) >= 1) mbBrandList.push("SKY 3P/TV/Glass");
+      const ptMobPdf = best.boostActive ? 0.75 : 0.5;
+      const ptFisPdf = best.boostActive ? 1.25 : 1;
+      const ptEnePdf = best.boostActive ? 1.25 : 1;
+      const ptSkyPdf = best.boostActive ? 1.25 : 1;
+
+      // KPI cards
+      const margineColor = best.marginVsCosti >= 0 ? "#059669" : "#dc2626";
+
+      // Distribuzione table rows
+      const distRows = virtualBrands.map((b) => {
+        const lbl = BRAND_PERCENT_CONFIG[b]?.label || b;
+        const tgt = Math.round((brandTargets.normalized[b] || 0) * 100);
+        const real = Math.round((best.brandShares?.[b] || 0) * 100);
+        const color = VIRTUAL_COLOR[b] || "#6b7280";
+        return `
+          <tr>
+            <td><span class="dot" style="background:${color}"></span>${escapeHtml(lbl)}</td>
+            <td class="num">${tgt}%</td>
+            <td class="num">${real}%</td>
+          </tr>`;
+      }).join("");
+
+      // Produzione rows
+      const prodRows = [];
+
+      if (hasPlen) {
+        const name = (PLEN_TABLE[cfg.plenTipo] || PLEN_TABLE.fv).name;
+        const unit = plenUnitValue(best.plen, cfg.plenTipo, cfg.plenBollettino, best.totalEnergy);
+        prodRows.push({
+          color: BRAND_COLOR.plen,
+          brand: "ENI PLENITUDE",
+          subtitle: name,
+          qty: best.plen,
+          qtyLabel: "contratti",
+          unit,
+          totale: best.rPlen,
+          punti: best.plen * ptEnePdf
+        });
+      }
+
+      if (hasSky) {
+        const skyName = (SKY_PRODUCTS[cfg.skyTipo] || SKY_PRODUCTS["3p"]).name;
+        const unit = best.sky > 0 ? Math.round(best.rSky / best.sky) : 0;
+        prodRows.push({
+          color: BRAND_COLOR.sky,
+          brand: "SKY",
+          subtitle: skyName,
+          qty: best.sky,
+          qtyLabel: "contratti",
+          unit,
+          totale: best.rSky,
+          punti: skyPuntiSoluzione(best)
+        });
+      }
+
+      if (hasFw) {
+        prodRows.push({
+          color: BRAND_COLOR.fastweb,
+          brand: "FASTWEB Mobile",
+          subtitle: `AUTO ${cfg.fwMobilePiano}`,
+          qty: best.fm,
+          qtyLabel: "SIM",
+          unit: fwMobileUnitValue(best.fm, best.ho, cfg.fwMobilePiano),
+          totale: best.rFm,
+          punti: best.fm * ptMobPdf
+        });
+        const fissoRow = FW_FISSO[cfg.fwFissoTipo] || FW_FISSO.casa_start;
+        prodRows.push({
+          color: BRAND_COLOR.fastweb,
+          brand: "FASTWEB Fisso",
+          subtitle: fissoRow.name,
+          qty: best.ff,
+          qtyLabel: "linee",
+          unit: fwFissoUnitValue(best.ff, cfg.fwFissoTipo),
+          totale: best.rFf,
+          punti: best.ff * ptFisPdf
+        });
+        prodRows.push({
+          color: BRAND_COLOR.fastweb,
+          brand: "FASTWEB Energy",
+          subtitle: (FW_ENERGY[cfg.fwEnergyTipo] || FW_ENERGY.lfm).name,
+          qty: best.fe,
+          qtyLabel: "contratti",
+          unit: fwEnergyUnitValue(best.fe, cfg.fwEnergyTipo, best.totalEnergy),
+          totale: best.rFe,
+          punti: best.fe * ptEnePdf
+        });
+      }
+
+      if (hasHo) {
+        prodRows.push({
+          color: BRAND_COLOR.ho,
+          brand: "HO Mobile",
+          subtitle: `${cfg.hoMode.toUpperCase()} / ${cfg.hoTier}`,
+          qty: best.ho,
+          qtyLabel: "SIM",
+          unit: hoUnitValue(best.fm, best.ho, cfg.hoMode, cfg.hoTier),
+          totale: best.rHo,
+          punti: best.ho * ptMobPdf
+        });
+      }
+
+      if (hasTisc) {
+        const tFissoRow = TISC_FIXED[cfg.tiscFissoTipo] || TISC_FIXED.res_fibra;
+        prodRows.push({
+          color: BRAND_COLOR.tiscali,
+          brand: "TISCALI Mobile",
+          subtitle: (TISC_MOBILE[cfg.tiscMobileTipo] || TISC_MOBILE.mobile_200).name,
+          qty: best.tmob,
+          qtyLabel: "contratti",
+          unit: tiscMobileUnitValue(best.tmob, cfg.tiscMobileTipo),
+          totale: best.rTMob,
+          punti: 0   // dicembre 2026: Tiscali fuori dalla multibrand
+        });
+        prodRows.push({
+          color: BRAND_COLOR.tiscali,
+          brand: "TISCALI Fisso",
+          subtitle: tFissoRow.name,
+          qty: best.tfix,
+          qtyLabel: "contratti",
+          unit: tiscFixedUnitValue(best.tfix, cfg.tiscFissoTipo),
+          totale: best.rTFix,
+          punti: 0
+        });
+      }
+
+      if (hasAlperia) {
+        const alpRow = ALPERIA_TABLE[cfg.alperiaTipo] || ALPERIA_TABLE.premium;
+        prodRows.push({
+          color: BRAND_COLOR.alperia,
+          brand: "ALPERIA",
+          subtitle: alpRow.name + " · FLAT",
+          qty: best.alperia || 0,
+          qtyLabel: "contratti",
+          unit: alperiaUnitValue(cfg.alperiaTipo),
+          totale: best.rAlperia,
+          punti: (best.alperia || 0) * ptEnePdf
+        });
+      }
+
+      if (hasSorgenia) {
+        const sorgRow = SORGENIA_TABLE[cfg.sorgeniaTipo] || SORGENIA_TABLE.fissa_variabile;
+        prodRows.push({
+          color: BRAND_COLOR.sorgenia,
+          brand: "SORGENIA",
+          subtitle: sorgRow.name,
+          qty: best.sorgenia || 0,
+          qtyLabel: "contratti",
+          unit: best.unitSorgenia || 0,
+          totale: best.rSorgenia || 0,
+          punti: (best.sorgenia || 0) * ptEnePdf
+        });
+      }
+
+      if (hasPlenFibra) {
+        prodRows.push({
+          color: BRAND_COLOR.plen,
+          brand: "FIBRA PLENITUDE",
+          subtitle: "In convergenza · soglie base/2/4/7/10",
+          qty: best.pfib || 0,
+          qtyLabel: "fibre",
+          unit: plenFibraUnitValue(best.pfib || 0),
+          totale: best.rPfib || 0,
+          punti: (best.pfib || 0) * ptFisPdf
+        });
+      }
+
+      const prodHtml = prodRows.map((r) => `
+        <tr>
+          <td>
+            <div class="brand-cell">
+              <span class="dot" style="background:${r.color}"></span>
+              <div>
+                <div class="brand-name">${escapeHtml(r.brand)}</div>
+                <div class="brand-sub">${escapeHtml(r.subtitle)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="num"><strong>${r.qty}</strong> <span class="unit-label">${escapeHtml(r.qtyLabel)}</span></td>
+          <td class="num">${fmtEuro(r.unit)}</td>
+          <td class="num strong">${fmtEuro(r.totale)}</td>
+          <td class="num">${fmtNum(r.punti)}</td>
+        </tr>
+      `).join("");
+
+      // Sub-totals
+      const totaleProvvigioni =
+        (best.rPlen || 0) + (best.rSky || 0) + (best.rFm || 0) + (best.rFf || 0) +
+        (best.rFe || 0) + (best.rHo || 0) + (best.rTMob || 0) + (best.rTFix || 0) +
+        (best.rAlperia || 0) + (best.rSorgenia || 0) + (best.rPfib || 0);
+
+      const html = `<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(titolo)} - Cost Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #111827;
+      background: #fff;
+      font-size: 11.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { padding: 24px 28px 32px; }
+
+    .topbar {
+      background: linear-gradient(135deg, #d6006b 0%, #5f58a1 100%);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .topbar .left .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+    .topbar .left h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-top: 2px;
+    }
+    .topbar .left .sub {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    .topbar .right {
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+    .topbar .right .label { opacity: 0.8; }
+    .topbar .right .val { font-weight: 700; font-size: 12px; }
+
+    h2.section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #6b7280;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .kpi {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .lbl {
+      font-size: 9.5px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      font-weight: 600;
+    }
+    .kpi .val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: #111827;
+      letter-spacing: -0.4px;
+    }
+    .kpi.accent { background: #fdf2f8; border-color: #fbcfe8; }
+    .kpi.accent .val { color: #be185d; }
+    .kpi.success { background: #ecfdf5; border-color: #a7f3d0; }
+    .kpi.success .val { color: #047857; }
+    .kpi.warn { background: #fef2f2; border-color: #fecaca; }
+    .kpi.warn .val { color: #b91c1c; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .info-box {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .info-box .lbl {
+      font-size: 9.5px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+    .badge.muted { background: #e5e7eb; color: #374151; }
+
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table.data thead {
+      background: #f9fafb;
+    }
+    table.data th {
+      text-align: left;
+      font-weight: 700;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: #6b7280;
+      padding: 9px 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    table.data td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+    table.data tr:last-child td { border-bottom: none; }
+    table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.data .strong { font-weight: 700; color: #111827; }
+    table.data .unit-label { color: #6b7280; font-weight: 500; font-size: 10px; }
+    table.data tfoot td {
+      background: #f9fafb;
+      font-weight: 800;
+      font-size: 11.5px;
+      border-top: 2px solid #e5e7eb;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .brand-cell { display: flex; align-items: center; gap: 4px; }
+    .brand-cell .dot { margin-right: 4px; }
+    .brand-name { font-weight: 700; color: #111827; }
+    .brand-sub { font-size: 9.5px; color: #6b7280; font-weight: 500; margin-top: 1px; }
+
+    .mb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .mb-cell {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #fff;
+    }
+    .mb-cell .lbl {
+      font-size: 9.5px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .mb-cell .val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #111827;
+    }
+    .mb-cell.highlight { background: #fffbeb; border-color: #fde68a; }
+    .mb-cell.highlight .val { color: #b45309; }
+
+    .conv-note {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .conv-icon {
+      font-size: 18px;
+      line-height: 1;
+      margin-top: 1px;
+    }
+    .conv-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 3px;
+    }
+    .conv-text {
+      font-size: 11px;
+      color: #78350f;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .conv-text strong { color: #b45309; font-weight: 700; }
+
+    .total-strip {
+      margin-top: 14px;
+      background: #111827;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .total-strip .lbl {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      font-weight: 600;
+    }
+    .total-strip .val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-top: 2px;
+    }
+    .total-strip .right .val { color: ${best.marginVsCosti >= 0 ? "#34d399" : "#fca5a5"}; }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 9.5px;
+      color: #9ca3af;
+      text-align: center;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      body { padding: 0; }
+      .topbar, .total-strip, .conv-note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kpi, .mb-cell, .info-box, table.data, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left">
+      <div class="eyebrow">Cost Management • Dicembre 2026</div>
+      <h1>${escapeHtml(titolo)}</h1>
+      <div class="sub">Report produzione brand multibrand</div>
+    </div>
+    <div class="right">
+      <div class="label">Generato il</div>
+      <div class="val">${escapeHtml(dataOggi)} · ${escapeHtml(oraOggi)}</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Sintesi economica</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Costi mensili</div>
+      <div class="val">${fmtEuro(costi)}</div>
+    </div>
+    <div class="kpi accent">
+      <div class="lbl">Target ricavi${useMarg ? ` (+${pct}%)` : ""}</div>
+      <div class="val">${fmtEuro(targetRev)}</div>
+    </div>
+    <div class="kpi success">
+      <div class="lbl">Totale ricavi proposti</div>
+      <div class="val">${fmtEuro(best.totRev)}</div>
+    </div>
+    <div class="kpi ${best.marginVsCosti >= 0 ? "success" : "warn"}">
+      <div class="lbl">Margine vs costi</div>
+      <div class="val">${fmtEuro(best.marginVsCosti)}</div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="lbl">Prodotti selezionati</div>
+      <div class="badges">
+        ${brandAttivi.map(b => {
+          const lbl = (BRAND_PERCENT_CONFIG[b]?.label) || b.toUpperCase();
+          const c = BRAND_COLOR[b] || "#6b7280";
+          return `<span class="badge" style="background:${c}">${escapeHtml(lbl)}</span>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="lbl">Prodotti attivi Multibrand</div>
+      <div class="badges">
+        ${mbBrandList.length
+          ? mbBrandList.map(b => `<span class="badge" style="background:#111827">${escapeHtml(b)}</span>`).join("")
+          : `<span class="badge muted">Nessuno</span>`}
+        <span class="badge" style="background:#059669">Accesso MB OK · ${best.nProdotti}/${best.minRichiesti} prodotti · ${fmtNum(best.puntiMB)} pt</span>
+        ${best.boostActive
+          ? `<span class="badge" style="background:#f59e0b">Punti maggiorati ×1,25</span>`
+          : ""}
+        ${best.isDealerEnergy
+          ? `<span class="badge" style="background:#0891b2">Dealer Energy</span>`
+          : ""}
+        <span class="badge" style="background:#7c3aed">Colonna ${(best.colonna || "-").toUpperCase()}</span>
+        ${best.jenio ? `<span class="badge" style="background:#db2777">JENIO</span>` : ""}
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Distribuzione produzione per prodotto</h2>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Brand</th>
+        <th class="num">% Target</th>
+        <th class="num">% Reale proposta</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${distRows}
+    </tbody>
+  </table>
+
+  <h2 class="section-title">Produzione consigliata · Totale ${best.totContratti} pratiche/contratti</h2>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Brand · Profilo</th>
+        <th class="num">Quantità</th>
+        <th class="num">€ / Unità</th>
+        <th class="num">Provvigioni</th>
+        <th class="num">Punti MB</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${prodHtml}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Totale provvigioni brand</td>
+        <td class="num">${best.totContratti}</td>
+        <td class="num">—</td>
+        <td class="num">${fmtEuro(totaleProvvigioni)}</td>
+        <td class="num">${fmtNum(best.puntiMB)}</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <h2 class="section-title">Multibrand · Punti & Bonus</h2>
+  <div class="mb-grid">
+    <div class="mb-cell highlight">
+      <div class="lbl">Punti MB totali</div>
+      <div class="val">${fmtNum(best.puntiMB)}</div>
+    </div>
+    <div class="mb-cell">
+      <div class="lbl">Bonus base</div>
+      <div class="val">${fmtEuro(best.bonusMB)}</div>
+    </div>
+    <div class="mb-cell">
+      <div class="lbl">Colonna gettone</div>
+      <div class="val">${(best.colonna || "-").toUpperCase()}</div>
+    </div>
+    <div class="mb-cell highlight">
+      <div class="lbl">Bonus Multibrand totale</div>
+      <div class="val">${fmtEuro(best.bonusTotal)}</div>
+    </div>
+  </div>
+
+  <div class="conv-note">
+    <span class="conv-icon">💡</span>
+    <div>
+      <div class="conv-title">Bonus Convergenze</div>
+      <div class="conv-text">Se fai contratti in convergenza puoi guadagnare da <strong>+10€ a +40€</strong> per ogni combinazione. Questo bonus non è incluso nel calcolo qui sopra.</div>
+    </div>
+  </div>
+
+  <div class="total-strip">
+    <div class="left">
+      <div class="lbl">Totale ricavi proposti</div>
+      <div class="val">${fmtEuro(best.totRev)}</div>
+    </div>
+    <div class="right" style="text-align:right;">
+      <div class="lbl">${useMarg ? `Margine vs target (${pct}%)` : "Margine vs costi"}</div>
+      <div class="val">${fmtEuro(useMarg ? best.marginVsTarget : best.marginVsCosti)}</div>
+    </div>
+  </div>
+
+  <footer>
+    Cost Management Dealer E2K · Dicembre 2026 · Documento generato automaticamente${nomeNegozio ? ` per ${escapeHtml(nomeNegozio)}` : ""}
+  </footer>
+
+  <script>
+    window.addEventListener("load", function () {
+      setTimeout(function () { window.print(); }, 450);
+    });
+  <\/script>
+</body>
+</html>`;
+
+      const w = window.open("", "_blank");
+      if (!w) {
+        alert("Abilita i popup per stampare il PDF.");
+        return;
+      }
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /****************************************************************
+     * INIT
+     ****************************************************************/
+    initCompensi();
+    initBrandEvents();
+    initCostEvents();
+    refreshConfigVisibility();
+    renderPercentualiInputs();
+  </script>
+</body>
+</html>

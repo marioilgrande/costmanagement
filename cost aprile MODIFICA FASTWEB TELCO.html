@@ -7,6 +7,7 @@
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
   />
   <title>GESTIONE COSTI – DICEMBRE 2026</title>
+  <meta name="app-version" content="2026.12.2">
   <meta name="theme-color" content="#d6006b" />
   <link rel="icon" href="icons/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
@@ -346,12 +347,82 @@
       background: #fff7ed;
       color: #9a3412;
     }
+    /* ===== Trascina giù per aggiornare + Novità ===== */
+    html, body { overscroll-behavior-y: contain; }
+    .ptr {
+      position: fixed; left: 50%; top: 0; z-index: 9999;
+      width: 44px; height: 44px; margin-left: -22px; border-radius: 50%;
+      background: #fff; box-shadow: 0 6px 20px rgba(17,24,39,.18);
+      display: flex; align-items: center; justify-content: center;
+      transform: translateY(-60px); opacity: 0; pointer-events: none;
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .ptr.dragging { transition: none; }
+    .ptr svg { width: 22px; height: 22px; color: #d6006b; transition: transform .2s ease; }
+    .ptr.ready svg { transform: rotate(180deg); }
+    .ptr.loading svg { animation: ptrSpin .8s linear infinite; }
+    @keyframes ptrSpin { to { transform: rotate(360deg); } }
+    .ptr-label {
+      position: fixed; left: 50%; top: 0; z-index: 9998; transform: translateX(-50%);
+      background: rgba(17,24,39,.85); color: #fff; padding: 7px 12px; border-radius: 999px;
+      font: 600 12px/1 ui-sans-serif, system-ui, -apple-system, sans-serif; white-space: nowrap;
+      opacity: 0; transition: opacity .2s ease; pointer-events: none;
+    }
+    .app-version {
+      margin-left: auto; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.15);
+      color: #fff; font: 600 11px/1 ui-sans-serif, system-ui, -apple-system, sans-serif;
+      padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .app-version:hover { background: rgba(255,255,255,.28); }
+    .upd-overlay {
+      position: fixed; inset: 0; z-index: 10000; background: rgba(17,24,39,.45);
+      display: none; align-items: flex-end; justify-content: center; padding: 16px;
+    }
+    .upd-overlay.show { display: flex; }
+    .upd-sheet {
+      background: #fff; color: #111827; width: 100%; max-width: 520px; max-height: 80vh; overflow: auto;
+      border-radius: 18px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 20px 50px rgba(17,24,39,.3); animation: updUp .25s ease;
+    }
+    @media (min-width: 700px) { .upd-overlay { align-items: center; } }
+    @keyframes updUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .upd-sheet h3 { margin: 0 0 4px; font-size: 18px; }
+    .upd-sheet .upd-sub { margin: 0 0 14px; color: #6b7280; font-size: 13px; }
+    .upd-rel { border-top: 1px solid #eef0f4; padding: 12px 0 4px; }
+    .upd-rel b { font-size: 14px; }
+    .upd-rel .upd-date { color: #6b7280; font-size: 12px; margin-left: 6px; }
+    .upd-rel ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+    .upd-new { display: inline-block; margin-left: 6px; background: #d6006b; color: #fff; font-size: 10px;
+      font-weight: 700; padding: 3px 7px; border-radius: 999px; vertical-align: middle; }
+    .upd-close { margin-top: 14px; width: 100%; border: 0; border-radius: 12px; padding: 12px;
+      background: linear-gradient(135deg, #d6006b 0%, #5f58a1 100%); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .upd-toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 10001;
+      transform: translate(-50%, 20px); opacity: 0; transition: all .25s ease;
+      background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(17,24,39,.25); pointer-events: none; white-space: nowrap;
+    }
+    .upd-toast.show { transform: translate(-50%, 0); opacity: 1; }
   </style>
 </head>
 <body>
+  <div class="ptr" id="ptr" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+  <div class="ptr-label" id="ptrLabel">Trascina giù per aggiornare</div>
+  <div class="upd-overlay" id="updOverlay" role="dialog" aria-modal="true" aria-labelledby="updTitle">
+    <div class="upd-sheet">
+      <h3 id="updTitle">Novità</h3>
+      <p class="upd-sub" id="updSub"></p>
+      <div id="updList"></div>
+      <button type="button" class="upd-close" id="updClose">Ho capito</button>
+    </div>
+  </div>
+  <div class="upd-toast" id="updToast"></div>
   <div class="topbar">
     <div class="topbar-inner">
       <div class="brand-title">Cost Management - Dealer E2K • Dicembre 2026</div>
+      <button type="button" class="app-version" id="appVersionBtn" title="Novità e aggiornamenti">v2026.12.2</button>
     </div>
   </div>
 
@@ -3419,6 +3490,182 @@
     initCostEvents();
     refreshConfigVisibility();
     renderPercentualiInputs();
+
+    /****************************************************************
+     * AGGIORNAMENTI: trascina giù per aggiornare + Novità
+     ****************************************************************/
+    const APP_VERSION = "2026.12.2";
+    const CHANGELOG = [
+      { v: "2026.12.2", data: "01/12/2026", note: [
+        "Trascina giù dall'alto della pagina per aggiornare l'app: i dati inseriti restano.",
+        "Dopo ogni aggiornamento compaiono qui le novità (tocca la versione in alto per rivederle).",
+        "Tiscali e Alperia rimossi: escono dalla gara da dicembre.",
+        "Percentuali di produzione di default riportate al 100%."
+      ]},
+      { v: "2026.12.1", data: "01/12/2026", note: [
+        "Gara E2K di dicembre 2026: nuove tabelle Plenitude, Fibra Plenitude, Sorgenia, Fastweb e Sky.",
+        "Multibrand dicembre: punti per tipo offerta, boost Extra energy (Plenitude e Sorgenia ≥10) e tabella JENIO.",
+        "Nuova icona: l'app si può aggiungere alla schermata Home."
+      ]}
+    ];
+    const LS_VER = "cm_app_version";
+    const SS_STATE = "cm_ptr_state";
+
+    // store = "localStorage" | "sessionStorage": l'accesso avviene dentro il try (alcuni browser lo bloccano)
+    function lsGet(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+    function lsSet(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }
+    function lsDel(store, k) { try { window[store].removeItem(k); } catch (e) {} }
+
+    function updToast(msg) {
+      const t = document.getElementById("updToast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(updToast._t);
+      updToast._t = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function mostraNovita(daVersione) {
+      const list = document.getElementById("updList");
+      const nuove = [];
+      for (const r of CHANGELOG) { if (r.v === daVersione) break; nuove.push(r.v); }
+      list.innerHTML = CHANGELOG.map(r =>
+        '<div class="upd-rel"><b>Versione ' + escapeHtml(r.v) + '</b>' +
+        '<span class="upd-date">' + escapeHtml(r.data) + '</span>' +
+        (daVersione && nuove.includes(r.v) ? '<span class="upd-new">NUOVO</span>' : '') +
+        '<ul>' + r.note.map(n => '<li>' + escapeHtml(n) + '</li>').join("") + '</ul></div>'
+      ).join("");
+      document.getElementById("updTitle").textContent = daVersione ? "App aggiornata 🎉" : "Novità";
+      document.getElementById("updSub").textContent = daVersione
+        ? "Ora sei alla versione " + APP_VERSION + " (prima " + daVersione + ")."
+        : "Versione installata: " + APP_VERSION + ". Trascina giù dall'alto per controllare gli aggiornamenti.";
+      document.getElementById("updOverlay").classList.add("show");
+    }
+    function chiudiNovita() { document.getElementById("updOverlay").classList.remove("show"); }
+
+    // Salva/ripristina quello che l'utente ha inserito, così l'aggiornamento non fa perdere i dati
+    function salvaStatoForm() {
+      const chips = [...document.querySelectorAll(".chip.active")].map(c => c.dataset.brand);
+      const fields = [];
+      document.querySelectorAll("input[id], select[id], textarea[id]").forEach(el => {
+        if (el.type === "file") return;
+        fields.push([el.id, (el.type === "checkbox" || el.type === "radio") ? el.checked : el.value]);
+      });
+      lsSet("sessionStorage", SS_STATE, JSON.stringify({ chips, fields, y: 0 }));
+    }
+    function ripristinaStatoForm() {
+      const raw = lsGet("sessionStorage", SS_STATE);
+      if (!raw) return false;
+      lsDel("sessionStorage", SS_STATE);
+      let st; try { st = JSON.parse(raw); } catch (e) { return false; }
+      try {
+        document.querySelectorAll(".chip").forEach(c => {
+          if (st.chips.includes(c.dataset.brand) !== c.classList.contains("active")) c.click();
+        });
+        // due passate: alcuni campi (es. percentuali) compaiono solo dopo aver scelto i prodotti/le opzioni
+        for (let pass = 0; pass < 2; pass++) {
+          for (const [id, val] of st.fields) {
+            const el = document.getElementById(id);
+            if (!el) continue;
+            if (el.type === "checkbox" || el.type === "radio") {
+              if (el.checked !== val) { el.checked = val; el.dispatchEvent(new Event("change", { bubbles: true })); }
+            } else if (el.value !== val) {
+              el.value = val;
+              el.dispatchEvent(new Event("input", { bubbles: true }));
+              el.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+        }
+      } catch (e) { console.warn("Ripristino dati non riuscito:", e); }
+      return true;
+    }
+
+    async function aggiornaApp() {
+      salvaStatoForm();
+      lsSet("sessionStorage", "cm_ptr_done", "1");
+      try { await fetch(location.href.split("#")[0], { cache: "no-store" }); } catch (e) {}
+      location.reload();
+    }
+
+    function initPullToRefresh() {
+      const ptr = document.getElementById("ptr");
+      const label = document.getElementById("ptrLabel");
+      const SOGLIA = 80, MAX = 130;
+      let startY = 0, startX = 0, dist = 0, tracking = false, pulling = false, busy = false;
+
+      function render(d) {
+        const y = Math.min(d, MAX);
+        ptr.style.transform = "translateY(" + (y * 0.6 + 6) + "px)";
+        ptr.style.opacity = Math.min(1, y / 40);
+        ptr.classList.toggle("ready", d >= SOGLIA);
+        label.style.top = (y * 0.6 + 58) + "px";
+        label.style.opacity = Math.min(1, y / 60);
+        label.textContent = d >= SOGLIA ? "Rilascia per aggiornare" : "Trascina giù per aggiornare";
+      }
+      function reset() {
+        ptr.classList.remove("dragging", "ready");
+        ptr.style.transform = ""; ptr.style.opacity = "";
+        label.style.opacity = "0";
+      }
+      const overlayAperto = () => document.getElementById("updOverlay").classList.contains("show");
+
+      document.addEventListener("touchstart", e => {
+        if (busy || e.touches.length !== 1 || overlayAperto()) return;
+        if ((window.scrollY || document.documentElement.scrollTop) > 0) return;
+        startY = e.touches[0].clientY; startX = e.touches[0].clientX;
+        tracking = true; pulling = false; dist = 0;
+      }, { passive: true });
+
+      document.addEventListener("touchmove", e => {
+        if (!tracking) return;
+        const dy = e.touches[0].clientY - startY;
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        if (!pulling) {
+          if (dy > 8 && dy > dx && (window.scrollY || document.documentElement.scrollTop) <= 0) {
+            pulling = true; ptr.classList.add("dragging");
+          } else if (dy < 0 || dx > 12) { tracking = false; return; }
+          else return;
+        }
+        dist = Math.max(0, dy) * 0.55;   // resistenza, come le app native
+        if (e.cancelable) e.preventDefault();
+        render(dist);
+      }, { passive: false });
+
+      function fine() {
+        if (!tracking) return;
+        tracking = false;
+        if (!pulling) return;
+        pulling = false;
+        ptr.classList.remove("dragging");
+        if (dist >= SOGLIA) {
+          busy = true;
+          ptr.classList.remove("ready"); ptr.classList.add("loading");
+          ptr.style.transform = "translateY(54px)"; ptr.style.opacity = "1";
+          label.textContent = "Controllo aggiornamenti…"; label.style.top = "106px"; label.style.opacity = "1";
+          if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+          aggiornaApp();
+        } else reset();
+      }
+      document.addEventListener("touchend", fine, { passive: true });
+      document.addEventListener("touchcancel", fine, { passive: true });
+    }
+
+    function initAggiornamenti() {
+      document.getElementById("appVersionBtn").addEventListener("click", () => mostraNovita(null));
+      document.getElementById("updClose").addEventListener("click", chiudiNovita);
+      document.getElementById("updOverlay").addEventListener("click", e => { if (e.target.id === "updOverlay") chiudiNovita(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiNovita(); });
+      initPullToRefresh();
+
+      const ripristinato = ripristinaStatoForm();
+      const daPull = lsGet("sessionStorage", "cm_ptr_done") === "1";
+      lsDel("sessionStorage", "cm_ptr_done");
+      const vecchia = lsGet("localStorage", LS_VER);
+      lsSet("localStorage", LS_VER, APP_VERSION);
+      if (vecchia && vecchia !== APP_VERSION) mostraNovita(vecchia);
+      else if (daPull && !vecchia) mostraNovita("2026.12.1");   // chi usava l'app prima che esistesse il controllo versione
+      else if (daPull) updToast(ripristinato ? "✓ Hai già l'ultima versione" : "✓ App aggiornata");
+    }
+    initAggiornamenti();
   </script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+{
+  "name": "Cost Management — Dealer E2K",
+  "short_name": "Cost E2K",
+  "description": "Calcolo dei contratti necessari a coprire i costi del punto vendita con la gara E2K",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#d6006b",
+  "icons": [
+    { "src": "icons/icon-192.png",          "sizes": "192x192", "type": "image/png",     "purpose": "any" },
+    { "src": "icons/icon-512.png",          "sizes": "512x512", "type": "image/png",     "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png",     "purpose": "maskable" },
+    { "src": "icons/icon.svg",              "sizes": "any",     "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

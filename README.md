@@ -7,13 +7,15 @@ aggiornata mensilmente in base alla gara ufficiale.
 
 ## Stato gara
 
-Aggiornato a **Settembre 2026** secondo la gara ufficiale E2K.
+Aggiornato a **Dicembre 2026** secondo la gara ufficiale E2K (standard + JENIO).
 
 ## Funzionalità
 
-- Selezione brand attivi: ACEA, SKY, FASTWEB (+HO opzionale), TISCALI, EFFICIENCY, RENT.
+- Prodotti: ENI Plenitude, Fibra Plenitude, SKY, FASTWEB (SIM, Fisso, Energia), HO Mobile,
+  TISCALI (fuori multibrand), ALPERIA, SORGENIA. Flag negozio JENIO.
 - Configurazione percentuali di produzione personalizzate per ogni brand virtuale
   (FW Sim / Fisso / Energia separate, Tiscali Sim / Fisso separate).
+- Web app installabile (manifest + icone in `icons/`).
 - Calcolo automatico della combinazione ottimale di contratti per coprire i costi
   + marginalità desiderata, rispettando i vincoli di brand Multibrand e i punti minimi.
 - Output WhatsApp + esportazione **PDF professionale** con font Montserrat.
